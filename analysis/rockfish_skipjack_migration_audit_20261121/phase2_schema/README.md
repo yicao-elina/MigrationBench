@@ -532,3 +532,13 @@ identity, receipt, and an independent 8/8 post-delete lstat source. The queue
 check is recorded only in the receipt summary; no raw queue snapshot exists.
 Logical bytes freed are zero; allocated bytes and quota delta are unknown and
 stored as `NULL`. Queries 15–16 retrieve the path-level state and receipt.
+
+The Rockfish catalog snapshot transfer cleanup is imported by
+`import_catalog_snapshot_partial_cleanup_20261124.py`. Its default mode is a
+read-only SQL preflight. It requires exact captures under the registered
+`/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261124`
+root, a validated replacement snapshot, and a receipt that distinguishes the
+one verified removal from an unattributed sibling path. `--apply` writes the
+idempotent batch and source links in one transaction; it does not modify
+Rockfish files. The six compact JSON inputs are registered as audit
+deliverables. The 3.97 GB SQLite database remains in the Rockfish archive.

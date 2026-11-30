@@ -1,0 +1,89 @@
+{
+  "active_writer_check": "No active archive snapshot or matching rsync writer observed on Rockfish.",
+  "captured_utc": "2026-11-24T10:07:30Z",
+  "external_deletion_receipt": "/Users/alina/.codex/worktrees/migrationbench-unified-20261121/analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/provenance_catalog_snapshot_20261124/ROCKFISH_PARTIAL_PURGE_RECEIPT.json",
+  "files": [
+    {
+      "current_content_hash": null,
+      "deletion_attribution": "NOT_ATTRIBUTED",
+      "historical_observation": {
+        "allocated_bytes": 3968663552,
+        "device": 50,
+        "gid": 3001,
+        "inode": 556664153,
+        "mode": "0o644",
+        "mtime_ns": 1795504707000000000,
+        "nlink": 1,
+        "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261124/provenance_catalog_20261124.sqlite.partial",
+        "sha256": "a5b0281ff62362d7ba1fbff523e279282eb0fdbd22e5792a70767d4101013305",
+        "size_bytes": 3968626688,
+        "state": "PRESENT",
+        "uid": 3901
+      },
+      "intervening_stat_observation": {
+        "comparison_to_initial_capture": {
+          "content_hash_at_this_observation": "NOT_CAPTURED",
+          "initial_inode_matches": true,
+          "initial_mtime_ns": 1795504707000000000,
+          "initial_sha256": "a5b0281ff62362d7ba1fbff523e279282eb0fdbd22e5792a70767d4101013305",
+          "initial_size_bytes": 3968626688
+        },
+        "deletion_attribution": "NOT_ATTRIBUTED",
+        "device": 50,
+        "group_name": "pclancy3",
+        "inode": 556664153,
+        "later_observation": {
+          "observed_utc": "2026-11-24T10:08:04Z",
+          "source": "partial_files_postcleanup_observation_20261124.json",
+          "state": "ABSENT_AT_REFRESH"
+        },
+        "mode": "0o644",
+        "mtime_ns": 1795512978293650598,
+        "nlink": 1,
+        "notes": "The same inode was observed at a larger size and newer mtime than the initial capture, but no hash was taken at this intermediate state. The path was later absent. No deletion is attributed to the separate transfer2.partial purge receipt.",
+        "observed_utc": "2026-11-24T09:46:32Z",
+        "observer": "Codex read-only remote stat",
+        "owner_name": "ycao73",
+        "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261124/provenance_catalog_20261124.sqlite.partial",
+        "schema": "rockfish_snapshot_partial_intervening_stat_observation_v1",
+        "sha256": null,
+        "size_bytes": 3970707456,
+        "state": "PRESENT"
+      },
+      "observed_absent_utc": "2026-11-24T10:08:04Z",
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261124/provenance_catalog_20261124.sqlite.partial",
+      "state": "ABSENT_AFTER_ARCHIVE_REPLACEMENT"
+    },
+    {
+      "allocated_bytes": null,
+      "device": 50,
+      "gid": 3001,
+      "inode": 556664165,
+      "mode": "0o644",
+      "mtime_ns": 0,
+      "nlink": 1,
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261124/provenance_catalog_20261124.sqlite.transfer2.partial",
+      "predelete_inode_reverified": false,
+      "predelete_reverified_by_external_receipt": true,
+      "predelete_verified_utc": "2026-11-24T10:07:30Z",
+      "sha256": "9b08146cac92151082dca72162bcc28ada19aba6e5b8c39d0a9161d8008f6d5f",
+      "size_bytes": 1966440448,
+      "stat_captured_utc": "2026-11-24T09:27:56Z",
+      "state": "PRESENT",
+      "uid": 3901
+    }
+  ],
+  "historical_initial_capture": "/Users/alina/.codex/worktrees/migrationbench-unified-20261121/analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/catalog_snapshot_recovery_20261124/partial_files_predelete_20261124.json",
+  "intervening_stat_observation": "/Users/alina/.codex/worktrees/migrationbench-unified-20261121/analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/catalog_snapshot_recovery_20261124/partial_files_intervening_observation_20261124.json",
+  "postcleanup_observation": "/Users/alina/.codex/worktrees/migrationbench-unified-20261121/analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/catalog_snapshot_recovery_20261124/partial_files_postcleanup_observation_20261124.json",
+  "queue_check": {
+    "matching_workdirs": null,
+    "note": "The external receipt records an active writer/rsync process check, not an all-user Slurm queue snapshot.",
+    "raw_full_queue_retained": false,
+    "status": "NOT_RETAINED"
+  },
+  "schema": "rockfish_snapshot_partial_refreshed_predelete_v2",
+  "scope_root": "/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261124",
+  "uid": 3901,
+  "user": "ycao73"
+}
