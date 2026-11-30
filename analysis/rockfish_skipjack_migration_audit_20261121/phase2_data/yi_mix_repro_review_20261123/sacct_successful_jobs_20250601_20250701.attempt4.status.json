@@ -1,0 +1,19 @@
+{
+  "capture_utc": "2026-11-23T07:25:12Z",
+  "remote_command": "source /data/apps/go.sh; module load slurm/19.05.7; TZ=UTC sacct -X -j 6567243,5990677,5614979,6181656 -S 2025-06-01T00:00:00 -E 2025-07-01T00:00:00 --parsable2 --noheader --format=JobID,JobName%40,State,ExitCode,Start,End",
+  "exit_code": 0,
+  "stdout": "TIMEZONE=UTC\n5614979|workflow-rf|COMPLETED|0:0|2025-06-18T14:26:14|2025-06-20T14:21:13\n5990677|workflow-rf|COMPLETED|0:0|2025-06-20T15:03:07|2025-06-21T08:25:50\n6181656|pbs|COMPLETED|0:0|2025-06-22T03:31:06|2025-06-22T03:52:51\n6567243|sl-emr.scr|COMPLETED|0:0|2025-06-25T21:24:36|2025-06-27T07:19:16\n",
+  "stderr": "",
+  "ssh_command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "rockfish",
+    "bash",
+    "-s"
+  ],
+  "stdin_script": "source /data/apps/go.sh\nmodule load slurm/19.05.7\nexport TZ=UTC\nprintf 'TIMEZONE='; date +%Z\nsacct -X -j 6567243,5990677,5614979,6181656 -S 2025-06-01T00:00:00 -E 2025-07-01T00:00:00 --parsable2 --noheader --format=JobID,JobName%40,State,ExitCode,Start,End\n",
+  "timezone_method": "export TZ=UTC; --utc unsupported by sacct client"
+}

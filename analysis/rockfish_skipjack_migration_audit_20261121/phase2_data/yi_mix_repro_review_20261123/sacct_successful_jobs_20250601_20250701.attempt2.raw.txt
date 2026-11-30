@@ -1,0 +1,19 @@
+capture_utc=2026-11-23T07:24:26Z
+command=source /data/apps/go.sh; module load slurm/current; sacct -X -j 6567243,5990677,5614979,6181656 -S 2025-06-01T00:00:00 -E 2025-07-01T00:00:00 --utc --parsable2 --noheader --format=JobID,JobName%40,State,ExitCode,Start,End
+exit_code=127
+--- stdout ---
+
+--- stderr ---
+Lmod has detected the following error: The following module(s) are unknown:
+"slurm/current"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore_cache load "slurm/current"
+
+Also make sure that all modulefiles written in TCL start with the string
+#%Module
+
+
+
+bash: line 3: sacct: command not found

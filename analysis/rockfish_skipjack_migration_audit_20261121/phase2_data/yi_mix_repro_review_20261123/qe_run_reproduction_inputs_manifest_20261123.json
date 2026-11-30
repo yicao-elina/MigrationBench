@@ -1,0 +1,261 @@
+{
+  "created_utc": "2026-11-23T08:12:57Z",
+  "independent_review_status": "REVIEWED_NOT_EXECUTED",
+  "manifest_id": "YI-QE-RUN-INPUTS-RUNTIME-AND-RERUN-RECIPE-20261123",
+  "notes": [
+    "Completed Slurm accounting does not establish scientific acceptance or publication quality.",
+    "For edge-move2 and edge-move-up, relax.xyz is retained but not produced by the selected QE batch script; its derivation remains partial.",
+    "The raw-discovery-relax-cr candidate group is excluded because its current candidate path does not match the recorded sacct WorkDir.",
+    "No rerun was submitted as part of cleanup preparation."
+  ],
+  "runs": [
+    {
+      "candidate_mix_allocated_bytes": 515899392,
+      "candidate_mix_count": 96,
+      "candidate_mix_logical_bytes": 511786080,
+      "completion_output": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/0.benchmark/0-size-effect/1.PBE/441/relax.out",
+        "sha256": "26d2bf8b021bea0e076032aab360c25df7a995aabadc64db948a7ccbd9b90ba6",
+        "size_bytes": 6261995
+      },
+      "environment_description": "source /data/apps/go.sh; ml szip intel/2023a; export OMP_NUM_THREADS=1; prepend /scratch16/jcombar1/QE731/2023/qe-emr/bin to PATH; mpirun -np 96 pw.x. The QE binary target was SHA-256 captured, but --version was not run; its version label is partially verified.",
+      "exact_launch_command": "cd <new-empty-workdir> && mkdir -p out && sbatch sl-emr.scr",
+      "fresh_run_procedure": "Create a brand-new empty work directory on Rockfish. Copy only the exact input and the successful Slurm script into it, create an empty out/ directory, cd into that directory, and submit with sbatch <script basename>. The scripts use the submit directory as their working directory, write ./out/, use prefix sb2te3, and do not set restart_mode. The old out/ tree and .mixN files are not inputs to this fresh-start recipe.",
+      "group_id": "benchmark-441",
+      "input": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/0.benchmark/0-size-effect/1.PBE/441/supercell_4x4x1.in",
+        "sha256": "c8010bb0d9086b40b1ededea4ed8a03d209e6bff574cbac14d1e2cf1eed8e045",
+        "size_bytes": 11669
+      },
+      "module_bootstrap": {
+        "gid": 1002,
+        "mode_octal": "0644",
+        "path": "/data/apps/go.sh",
+        "resolved_path": "/data/apps/go.sh",
+        "sha256": "5d8b0eae9e2b756456aff3359b926d8eda424eee101a88bf65c45dab70b87d77",
+        "size_bytes": 2884,
+        "uid": 1005
+      },
+      "module_list": [
+        "szip",
+        "intel/2023a"
+      ],
+      "pseudopotentials": [],
+      "recipe_status": "REVIEWED_NOT_EXECUTED",
+      "retained_derived_outputs": [],
+      "run_id": "RF-MB-CR-SB2TE3-BENCHMARK-441-J6567243",
+      "runtime_executable": {
+        "gid": 0,
+        "mode_octal": "0755",
+        "path": "/scratch16/jcombar1/QE731/2023/qe-emr/PW/src/pw.x",
+        "resolved_path": "/scratch16/jcombar1/QE731/2023/qe-emr/PW/src/pw.x",
+        "sha256": "3dbd5ddd59833bcc22f123e9b79ed734a287eed3ec140900c94309dbdce845e7",
+        "size_bytes": 95592408,
+        "uid": 1003
+      },
+      "scientific_status": "PROVENANCE_PARTIAL",
+      "slurm_job": {
+        "account": null,
+        "end_utc": "2025-06-27T07:19:16Z",
+        "exit_code": "0:0",
+        "job_id": "6567243",
+        "job_name": "sl-emr.scr",
+        "partition": "emr",
+        "start_utc": "2025-06-25T21:24:36Z",
+        "state": "COMPLETED",
+        "submit_line": "sbatch sl-emr.scr",
+        "workdir": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/0.benchmark/0-size-effect/1.PBE/441"
+      },
+      "successful_job_log": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/0.benchmark/0-size-effect/1.PBE/441/slurm-6567243.out",
+        "sha256": "176072161192aab87f831247a07e4157ca061f965e750eb16f49cb473b8d6eef",
+        "size_bytes": 2563
+      },
+      "successful_slurm_script": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/0.benchmark/0-size-effect/1.PBE/441/sl-emr.scr",
+        "sha256": "51a2c86fc80e286530e15131ca39a3ccdd8f8b817a7dc36927b60fc4860a7b5b",
+        "size_bytes": 614
+      }
+    },
+    {
+      "candidate_mix_allocated_bytes": 4202692608,
+      "candidate_mix_count": 192,
+      "candidate_mix_logical_bytes": 4192995456,
+      "completion_output": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move2/relax.out",
+        "sha256": "789663dd20b8d5fde231e943dc50d9dca3c34a9effa5277237750355d91de2e9",
+        "size_bytes": 156287
+      },
+      "environment_description": "module reset; source /data/apps/go.sh; ml intel; ml qe/7.2; mpirun -np 96 /data/apps/extern/qe/7.2/bin/pw.x. The shared executable is pinned by SHA-256.",
+      "exact_launch_command": "cd <new-empty-workdir> && mkdir -p out && sbatch sbatch-workflow-rf.slurm",
+      "fresh_run_procedure": "Create a brand-new empty work directory on Rockfish. Copy only the exact input and the successful Slurm script into it, create an empty out/ directory, cd into that directory, and submit with sbatch <script basename>. The scripts use the submit directory as their working directory, write ./out/, use prefix sb2te3, and do not set restart_mode. The old out/ tree and .mixN files are not inputs to this fresh-start recipe.",
+      "group_id": "edge-move2",
+      "input": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move2/relax.in",
+        "sha256": "fe8527a74c1ad6caf254aaba5ad044e6e8643b25e86e15ff42ed0d37488a8d57",
+        "size_bytes": 4215
+      },
+      "module_bootstrap": {
+        "gid": 1002,
+        "mode_octal": "0644",
+        "path": "/data/apps/go.sh",
+        "resolved_path": "/data/apps/go.sh",
+        "sha256": "5d8b0eae9e2b756456aff3359b926d8eda424eee101a88bf65c45dab70b87d77",
+        "size_bytes": 2884,
+        "uid": 1005
+      },
+      "module_list": [
+        "intel",
+        "qe/7.2"
+      ],
+      "pseudopotentials": [],
+      "recipe_status": "REVIEWED_NOT_EXECUTED",
+      "retained_derived_outputs": [
+        {
+          "evidence_method": "sha256sum on Rockfish",
+          "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+          "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move2/relax.xyz",
+          "sha256": "b249a9c9d953fb50c031356e85f67a490e6c5882ece136011c5e78ccbd4b506d",
+          "size_bytes": 7185
+        }
+      ],
+      "run_id": "RF-MB-CR-SB2TE3-EDGE-MOVE2-J5990677",
+      "runtime_executable": {
+        "gid": 1002,
+        "mode_octal": "0755",
+        "path": "/data/apps/extern/qe/7.2/bin/pw.x",
+        "resolved_path": "/data/apps/extern/qe/7.2/bin/pw.x",
+        "sha256": "e893e4835199422ac09218709bab451b6d47620fdfaa873d135c582da028cb81",
+        "size_bytes": 32383312,
+        "uid": 1218
+      },
+      "scientific_status": "PROVENANCE_PARTIAL",
+      "slurm_job": {
+        "account": "pclancy3",
+        "end_utc": "2025-06-21T08:25:50Z",
+        "exit_code": "0:0",
+        "job_id": "5990677",
+        "job_name": "workflow-rf",
+        "partition": "parallel",
+        "start_utc": "2025-06-20T15:03:07Z",
+        "state": "COMPLETED",
+        "submit_line": "sbatch sbatch-workflow-rf.slurm",
+        "workdir": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move2"
+      },
+      "successful_job_log": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move2/slurm.5990677",
+        "sha256": "b08b452f8bc9856a7825d10a26f5f0ffb87896f1e10be99b5ff3b63284c45530",
+        "size_bytes": 2163
+      },
+      "successful_slurm_script": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move2/sbatch-workflow-rf.slurm",
+        "sha256": "5aa7f604cf42c772a46f8fe7517ab0023c4b0f7d1976b62765506f90ff1c0dff",
+        "size_bytes": 1733
+      }
+    },
+    {
+      "candidate_mix_allocated_bytes": 2799697920,
+      "candidate_mix_count": 96,
+      "candidate_mix_logical_bytes": 2795387616,
+      "completion_output": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move_up/relax.out",
+        "sha256": "51b138b2720a7d60eb06515b2bb84cc838a7bd1806cf522c629226cd5377c409",
+        "size_bytes": 3606892
+      },
+      "environment_description": "module reset; source /data/apps/go.sh; ml intel; ml qe/7.2; mpirun -np 96 /data/apps/extern/qe/7.2/bin/pw.x. The shared executable is pinned by SHA-256.",
+      "exact_launch_command": "cd <new-empty-workdir> && mkdir -p out && sbatch sbatch-workflow-rf.slurm",
+      "fresh_run_procedure": "Create a brand-new empty work directory on Rockfish. Copy only the exact input and the successful Slurm script into it, create an empty out/ directory, cd into that directory, and submit with sbatch <script basename>. The scripts use the submit directory as their working directory, write ./out/, use prefix sb2te3, and do not set restart_mode. The old out/ tree and .mixN files are not inputs to this fresh-start recipe.",
+      "group_id": "edge-move-up",
+      "input": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move_up/relax.in",
+        "sha256": "29b0d1eb13db91f829543a8fbf629d8d14fd7391a8b1006048623b1a8c078cea",
+        "size_bytes": 4200
+      },
+      "module_bootstrap": {
+        "gid": 1002,
+        "mode_octal": "0644",
+        "path": "/data/apps/go.sh",
+        "resolved_path": "/data/apps/go.sh",
+        "sha256": "5d8b0eae9e2b756456aff3359b926d8eda424eee101a88bf65c45dab70b87d77",
+        "size_bytes": 2884,
+        "uid": 1005
+      },
+      "module_list": [
+        "intel",
+        "qe/7.2"
+      ],
+      "pseudopotentials": [],
+      "recipe_status": "REVIEWED_NOT_EXECUTED",
+      "retained_derived_outputs": [
+        {
+          "evidence_method": "sha256sum on Rockfish",
+          "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+          "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move_up/relax.xyz",
+          "sha256": "b59524f2609f5288896ee13717c9947198beaba794b0129972ef1d63f5838d02",
+          "size_bytes": 7185
+        }
+      ],
+      "run_id": "RF-MB-CR-SB2TE3-EDGE-MOVE-UP-J5614979",
+      "runtime_executable": {
+        "gid": 1002,
+        "mode_octal": "0755",
+        "path": "/data/apps/extern/qe/7.2/bin/pw.x",
+        "resolved_path": "/data/apps/extern/qe/7.2/bin/pw.x",
+        "sha256": "e893e4835199422ac09218709bab451b6d47620fdfaa873d135c582da028cb81",
+        "size_bytes": 32383312,
+        "uid": 1218
+      },
+      "scientific_status": "PROVENANCE_PARTIAL",
+      "slurm_job": {
+        "account": "pclancy3",
+        "end_utc": "2025-06-20T14:21:13Z",
+        "exit_code": "0:0",
+        "job_id": "5614979",
+        "job_name": "workflow-rf",
+        "partition": "parallel",
+        "start_utc": "2025-06-18T14:26:14Z",
+        "state": "COMPLETED",
+        "submit_line": "sbatch sbatch-workflow-rf.slurm",
+        "workdir": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move_up"
+      },
+      "successful_job_log": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move_up/slurm.5614979",
+        "sha256": "9d8205a0eb070e4a6a29bf0010a7f2ba8defae8f834d4b513208d2cbe7c459d9",
+        "size_bytes": 2357
+      },
+      "successful_slurm_script": {
+        "evidence_method": "sha256sum on Rockfish",
+        "hash_scope": "IN_AUTHORIZED_DATA_YI_SCOPE",
+        "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/1.pwrelax/3-2.2-layer_CrSb2Te3/edge/2L_octo_Cr1_edge_move_up/sbatch-workflow-rf.slurm",
+        "sha256": "5aa7f604cf42c772a46f8fe7517ab0023c4b0f7d1976b62765506f90ff1c0dff",
+        "size_bytes": 1733
+      }
+    }
+  ],
+  "source_candidate_manifest_sha256": "9089bc32072df080f309865f766df9b5e940cf21e41a4d813a3bac596bd292cc",
+  "source_current_dependency_identity_sha256": "9f6334bae503b84c38d962d06b788b4b9ae9117f3335b4773a7057dbe441adc4",
+  "source_sacct_workdir_submitline_tsv_sha256": "2ab6b0f3b377ed36e871643b9fd48f6165122e28a8362f43527071856254c7a4",
+  "source_small_evidence_sha256_tsv_sha256": "1568650c9e13a3f78139930ea60cfb3f018bc8fd83edaabe5cf3776665c79f38"
+}
