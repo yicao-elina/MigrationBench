@@ -158,7 +158,7 @@ Those large files include band-projection XMLs, collaborator perovskite data,
 a NEB trajectory, and a Git pack, so they remain pending ownership and
 paper-role review. A complete traversal of `/data/pclancy3/yi` was not
 completed at the phase-1 cutoff; no `/data` or `/scratch4` files had yet been
-deleted at that cutoff. Phase 2 now records 14 cleanup batches: 13 completed
+deleted at that cutoff. Phase 2 now records 15 cleanup batches: 14 completed
 and one historical Conda index-cache batch marked `PARTIAL`. They include the
 `/scratch4` WSe₂ WFC cleanup, the 12-file Cr-in-gap mixing-history cleanup,
 and a later eight-file zero-byte placeholder follow-up. The broader group
@@ -189,7 +189,7 @@ batch are also registered in the provenance catalog.
   artifact-to-claim lineage database.
 - At the phase-1 cutoff, Rockfish `/data` and `/scratch4` content and Skipjack
   scratch content with active jobs had not been deleted or relocated. Phase 2
-  now records 14 cleanup batches, including evidence-cleared WSe₂ WFC and QE
+  now records 15 cleanup batches, including evidence-cleared WSe₂ WFC and QE
   mixing-history cleanup. The remaining mount
   inventory, deduplication, job-history joins, and paper-role mapping are
   tracked in `PHASE2_REPORT.md`.

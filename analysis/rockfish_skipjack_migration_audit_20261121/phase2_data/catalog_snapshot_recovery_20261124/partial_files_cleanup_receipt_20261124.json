@@ -1,0 +1,49 @@
+{
+  "allocated_bytes_by_predelete_stat": null,
+  "candidate_paths": 2,
+  "captured_utc": "2026-11-24T10:07:30Z",
+  "external_sources": {
+    "manifest": "/Users/alina/.codex/worktrees/migrationbench-unified-20261121/analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/provenance_catalog_snapshot_20261124/DB_SNAPSHOT_MANIFEST.json",
+    "purge_receipt": "/Users/alina/.codex/worktrees/migrationbench-unified-20261121/analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/provenance_catalog_snapshot_20261124/ROCKFISH_PARTIAL_PURGE_RECEIPT.json"
+  },
+  "files": [
+    {
+      "allocated_bytes": null,
+      "external_receipt_path": "/Users/alina/.codex/worktrees/migrationbench-unified-20261121/analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/provenance_catalog_snapshot_20261124/ROCKFISH_PARTIAL_PURGE_RECEIPT.json",
+      "logical_bytes": 1966440448,
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261124/provenance_catalog_20261124.sqlite.transfer2.partial",
+      "pre_delete_sha256": "9b08146cac92151082dca72162bcc28ada19aba6e5b8c39d0a9161d8008f6d5f",
+      "state": "ABSENT"
+    }
+  ],
+  "files_absent_before_cleanup": [],
+  "files_deleted": 1,
+  "logical_bytes_freed": 1966440448,
+  "post_delete_check": "ABSENT_VERIFIED",
+  "process_check": {
+    "detail": "No active archive snapshot or matching rsync writer observed on Rockfish.",
+    "status": "PASSED"
+  },
+  "queue_check": {
+    "matching_workdirs": null,
+    "note": "The external receipt records an active writer/rsync process check, not an all-user Slurm queue snapshot.",
+    "raw_full_queue_retained": false,
+    "status": "NOT_RETAINED"
+  },
+  "quota_delta": "UNAVAILABLE",
+  "schema": "rockfish_sqlite_snapshot_partial_cleanup_receipt_v2_external",
+  "scope_root": "/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261124",
+  "uid": 3901,
+  "unattributed_absent_paths": [
+    "/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261124/provenance_catalog_20261124.sqlite.partial"
+  ],
+  "user": "ycao73",
+  "verified_replacement_snapshot": {
+    "foreign_key_violations": 0,
+    "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261124/provenance_catalog_20261124.sqlite",
+    "permissions": "0600",
+    "quick_check": "ok",
+    "sha256": "2a46a3380ea291db3fc02dc0f148931eba40297ada670ab773ddcab8fe75d053",
+    "size_bytes": 3970719744
+  }
+}

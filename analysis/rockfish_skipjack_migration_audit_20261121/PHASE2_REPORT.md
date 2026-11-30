@@ -40,8 +40,9 @@ no separate alumni retention rule.
 | `RF-SCRATCH16-YI-REV1-QE-RESTART-CLEANUP-20261123` | 4,298 | 1,036,297,176,856 | — | Exact revision1 WFC/mix restart cleanup; paths were verified absent. Inputs, scripts, logs, XML, charge density, and fresh-start recipes remain; allocated-byte total is unavailable. |
 | `RF-YI-QE-RESTART-CLEANUP-20261123` | 7,581 | 1,225,323,826,928 | 1,225,535,520,768 | Exact restart receipt with pre-delete `stat` allocation and post-delete verification; no personal quota-after read. |
 | `RF-YI-QE-ZERO-MIX-CLEANUP-20261124` | 8 | 0 | — | Eight zero-byte `.mixN` placeholders removed; separate direct lstat check found all eight absent. Queue evidence is summary-only; allocated bytes and quota delta were not measured. |
+| `RF-SCRATCH16-SQLITE-PARTIAL-SNAPSHOT-CLEANUP-20261124` | 1 | 1,966,440,448 | NULL | The preserved Rockfish receipt verifies removal of the exact-hash `transfer2.partial` after the replacement snapshot was validated. Allocated bytes, personal quota delta, and a full Slurm queue snapshot are unavailable. The sibling `.partial` was later absent without a deletion receipt and is not attributed to this batch. |
 
-The cleanup receipt table records all fourteen batches: thirteen are
+The cleanup receipt table records all fifteen batches: fourteen are
 `COMPLETED` and the Conda index-cache row remains `PARTIAL`. Evidence detail
 differs by batch; historical restart rows with no payload hashes or allocation
 measurements remain explicitly limited. The Conda index-cache row is marked
@@ -52,6 +53,8 @@ its missing-hash and missing-queue limitations. The original ten `/data` and
 bytes across `/data` and `/scratch4`, including path-entry directory allocation;
 this excludes the later `/scratch16` batches and the cross-root restart batch.
 The eight-file zero-byte follow-up adds no logical bytes.
+The `/scratch16` snapshot cleanup adds 1,966,440,448 logical bytes; allocated
+bytes and quota delta were not measured.
 The removed Conda tree had 90 guarded file/symlink receipt rows and 15
 verified-missing directories.
 

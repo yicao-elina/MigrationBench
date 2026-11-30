@@ -77,7 +77,7 @@ coordinates, and deletion receipts remain. False-positive projwfc/PDOS and
 software-name matches are retained. The Daily DFT tree has no per-run
 manifest, so its scientific lineage remains partial.
 
-The local provenance catalog records 14 cleanup batches (13 `COMPLETED`, one
+The local provenance catalog records 15 cleanup batches (14 `COMPLETED`, one
 historical Conda index-cache batch `PARTIAL`) and typed figure/claim records.
 The accessible personal roots, including `/data/pclancy3/ycao73_home`,
 `for-victor`, `for-yuqi`, `MHP_defect`, `/data/pclancy3/yi`, and
@@ -120,3 +120,12 @@ is in `phase2_schema/revision1_catalog_queries.sql`; the importer is
 `phase2_schema/import_revision1_md_fig6_archive_20261124.py`.
 
 The final snapshot upload also exposed a stale 1,966,440,448-byte `provenance_catalog_20261124.sqlite.transfer2.partial` from an abandoned transfer. Its SHA-256 was `9b08146cac92151082dca72162bcc28ada19aba6e5b8c39d0a9161d8008f6d5f`; it had an epoch-era timestamp and no active snapshot/rsync writer remained. After verifying the complete current database (3,970,719,744 bytes; SHA-256 `2a46a3380ea291db3fc02dc0f148931eba40297ada670ab773ddcab8fe75d053`; SQLite `quick_check` `ok`; zero foreign-key violations), the partial was deleted and verified absent. Its receipt is `phase2_data/provenance_catalog_snapshot_20261124/ROCKFISH_PARTIAL_PURGE_RECEIPT.json`.
+
+The cleanup is recorded as one `COMPLETED` catalog batch with one `DELETE/VERIFIED`
+item and 1,966,440,448 logical bytes. Allocated bytes and personal quota impact
+were not measured, and the external receipt contains no full Slurm queue
+snapshot. The sibling `.partial` path was later observed absent after its
+metadata and size changed; no deletion is attributed to this cleanup. Its
+pre-delete and intervening observations remain `HOLD`/unattributed in the SQL
+catalog. See `phase2_schema/import_catalog_snapshot_partial_cleanup_20261124.py`
+for the read-only preflight and idempotent evidence importer.
