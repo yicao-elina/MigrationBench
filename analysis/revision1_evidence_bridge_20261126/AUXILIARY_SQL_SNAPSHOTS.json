@@ -267,6 +267,45 @@
       "snapshot_manifest_path": "analysis/revision1_evidence_bridge_20261126/revision1_table_cell_source_inventory_r1/snapshot_manifest.json",
       "snapshot_manifest_sha256": "21fd51b3de0ffba8034f6cbd810bde15ecc420e30597dd5ce8c27e6c7a89db03",
       "source_repo_commit": "30e99406086aaec85a35ae9867f692e889986dce"
+    },
+    "r4_model_task_matrix_r1": {
+      "archive_path": "/scratch16/pclancy3/yi/MigrationBench/analysis/revision1_evidence_bridge_20261126/r4_model_task_matrix_r1/r4_model_task_matrix_r1.sqlite",
+      "bytes": 626688,
+      "foreign_key_violations": 0,
+      "query_package": "analysis/revision1_evidence_bridge_20261126/r4_model_task_matrix_r1/queries.sql",
+      "quick_check": "ok",
+      "role": "Registered 44x16 (704) model/task cross-product plus exact R4 coverage, summary, run, and result-run-link observations. Coverage rows are metadata; only 3 model/task result summaries exist and all 3 are excluded terminal-failure records with explicit failed-run links. Missing rows are not imputed.",
+      "row_counts": {
+        "model_registry": 44,
+        "task_registry": 16,
+        "design_cell": 704,
+        "coverage_metadata": 110,
+        "coverage_rows_null_model_id": 16,
+        "coverage_pairs_exact_model_task": 52,
+        "result_summary": 229,
+        "result_summaries_exact_model_task": 3,
+        "lineage_run": 16,
+        "result_run_link": 3
+      },
+      "checkpoint_hash_status": {
+        "valid_sha256": 10,
+        "missing_or_empty": 33,
+        "malformed_nonempty": 1
+      },
+      "schema_version": "1",
+      "sha256": "ae25c61a456d14943601053f737c0ab0062a0004325e17ee434f9e9be36b3e45",
+      "snapshot_manifest_path": "analysis/revision1_evidence_bridge_20261126/r4_model_task_matrix_r1/snapshot_manifest.json",
+      "snapshot_manifest_sha256": "cd25aef4f5fc9ad65ff2dc855db89104a6d2323d6c48a778791c53441c52ac6b",
+      "source_repo": "MigrationBench",
+      "source_repo_commit": "7e540ccbe7c96b7e5dff6f9c89fd69bf4cd52b84",
+      "source_database_sha256": "d033f47913eaf33d61a2ce7b0b0281b90b385d23190890a97f477e2f901896d7",
+      "external_consumer_pin": "analysis/revision1_evidence_bridge_20261126/r4_model_task_matrix_r1/XFORCE_MATRIX_SOURCE_PIN.json",
+      "exact_model_task_result_status": {
+        "result_summaries": 3,
+        "scientific_status": "EXCLUDED",
+        "linked_run_status": "FAILED",
+        "interpretation": "terminal-failure provenance only; no performance result accepted"
+      }
     }
   }
 }
