@@ -12,6 +12,24 @@
 
 The `/data` and `/scratch4` catalog is a metadata-only snapshot captured at 03:25–03:34 UTC on Dec 1, not a live view. It did not hash file contents or follow symlinks. Its queue receipt only checked work-directory overlap at 03:44 UTC; it did not establish open-file or external-process absence.
 
+### First-level logical-size rollup
+
+The following uses the archived SQLite snapshot's read-only directory rollup, not a new filesystem crawl. Bytes are logical regular-file path sums, so hardlinks/duplicate paths can be counted more than once and these values are not quota release estimates.
+
+| `/data/pclancy3/yi` folder | Files | Logical GB | `/scratch4/pclancy3/yi` folder | Files | Logical MB |
+|---|---:|---:|---|---:|---:|
+| `flare-data` | 48,025 | 202.55 | `2.Cr-Sb2Te3` | 2,843 | 378.59 |
+| `.conda` | 598,792 | 45.72 | `3.WSe2` | 31 | 4.37 |
+| `cyqe` | 2,786 | 2.22 | `cluster_recipes` | 1 | 0.002 |
+| `26ICLR` | 2,512 | 1.60 | | | |
+| `LLM` | 1,589 | 1.48 | | | |
+| `mylammps` | 16,230 | 1.47 | | | |
+| `other` | 465 | 1.33 | | | |
+| `ONCVPseudoPack` | 905 | 0.50 | | | |
+| `ycao-pip` | 606 | 0.45 | | | |
+
+Within `.conda`, the index attributes about 34.01 GB to `envs/` and 11.71 GB to `pkgs/`. These are environment/cache contents, not confirmed stale data; use Conda-aware dependency and active-job checks before any reclamation. `flare-data` dominates the durable research tree and needs campaign-level subfolder classification before any broad movement.
+
 ## Scratch16 project/folder map
 
 ```text
