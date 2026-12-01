@@ -23,7 +23,7 @@ R4 source-native lineage overlay 的 pinned database SHA-256 为 `d033f47913eaf3
 
 | 粒度 | 可核验数量 | 当前可说的内容 | 未闭合部分 |
 |---|---:|---|---|
-| model × task 设计目录 | 44 × 16 = 704 design cells | 这是预期设计空间 | R4 只有 110 coverage rows；32 个非空 model IDs × 12 个 task IDs；52 个唯一非空 model×task pairs，另有 16 行 model ID 为空；594 个设计格没有 coverage row。44 个 registry models 中只有 10 个有 64 字符 checkpoint SHA、33 个为空、1 个格式异常。coverage 只代表 coverage metadata，不代表结果。 |
+| model × task 设计目录 | 44 × 16 = 704 design cells | 这是预期设计空间 | R4 有 110 条原始 coverage rows，但只形成 52 个唯一非空 model×task pairs（散布于 32 个 model IDs × 12 个 task IDs）；16 行 `model_id` 为空，部分 scope 重复，不能把 110 rows 当 110 个唯一测量格。因此 652 个设计 pair 未被这 52 个唯一 pair 覆盖。只有 11 个 pair 带 checkpoint SHA。44 个 registry models 中只有 10 个有 64 字符 checkpoint SHA、33 个为空、1 个格式异常。coverage 只代表 coverage metadata，不代表结果。 |
 | R4 lineage | 229 `lineage_results`、16 runs | 存在稀疏 source-native result/run 记录；226 个 object→result links（其中 30 个 figure panels） | 不代表 16 个 run 覆盖或接受了哪些具体论文数值；仍需 exact protocol、attempt、artifact、科学状态 |
 | R4 表格 cell→result objects | 76 | R4 有 S3 24、S4 28、S5 24 个 source-native cell objects | R4 中 0 个表格 cell→run/attempt links。只有 S3 的 24 个可按精确行/列/值候选 crosswalk 到 R1 claim rows：18 `R05_MATCH`、6 `GROUP_RECLASSIFICATION_CONFLICT`。S4/S5 的 52 个对象在 639 行 claim TSV 中没有对应 `sql_item_id`，需先核 manuscript 版本和 label。 |
 | 227 个 numeric claim cells 的 R4 crosswalk | 24 个候选可 crosswalk；其余 203 尚未完成 | R1 claim matrix 中 227 个 numeric cells 当前均为 `PARTIAL`；24 个 S3 可按上述候选对上 | 6 个 S3 conflict 仍保留冲突；S4/S5 52 个结果对象待 claim-ID crosswalk；另 151 个 numeric cells 目前无 R4 table-cell result object。不能按数值相似度推断。 |
