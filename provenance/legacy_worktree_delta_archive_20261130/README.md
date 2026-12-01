@@ -18,7 +18,7 @@ The manuscript subtree is labeled `UNVERIFIED_LOCAL_VARIANT`. Its `sn-article-fi
 
 ## SQL catalog snapshot
 
-R16 is an additive chain; prior snapshots remain unchanged.
+R17 is an additive chain; prior snapshots remain unchanged.
 
 - Snapshot: `/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261130_legacy_delta_r13/provenance_catalog_20261130_r13.sqlite`
 - SHA-256: `99f85a2c07dee7d8674fae440b28302ffd6059b4f377e1fa5d9169af27c2280e`
@@ -36,7 +36,7 @@ R15 adds the remaining owner-scoped candidate/restart audit metadata and paths f
 - R15 manifest: `provenance_catalog_snapshots/20261130_legacy_delta_r15/DB_SNAPSHOT_MANIFEST.json`; receipt: `legacy_worktree_deltas_20261130/R15_IMPORT_RECEIPT.json`.
 - The original local clean-up candidate list and Scratch16 restart-name inventory are preserved under `owner_scoped_remainder_20261130/`, alongside source code and six nested Git-candidate metadata files.
 
-Run [`archive_query.sql`](archive_query.sql) against R15 to retrieve the mapped paths, hashes, status, and manifest-source registry records.
+Run [`archive_query.sql`](archive_query.sql) against R17 to retrieve the mapped paths, hashes, status, and manifest-source registry records.
 
 ## Additional source-root coverage (R14)
 
@@ -55,4 +55,21 @@ R16 archives the final seven owner-scoped files from the local `revision1_large_
 - R16 adds 7 storage-path mappings and 4 artifact rows; `quick_check=ok`; foreign-key violations: 0. See `DB_SNAPSHOT_MANIFEST.json` and `R16_IMPORT_RECEIPT.json` beside the snapshot.
 - The 581 nonexact scientific/data outputs are exactly mapped: 529 files (130,860,188 B) in the initial package and 52 files (1,262,179 B) in the residual package; zero remain unmapped.
 
-Run [`archive_query.sql`](archive_query.sql) against R16 to retrieve the mapped paths, hashes, status, and manifest-source registry records. The paper subtree remains an `UNVERIFIED_LOCAL_VARIANT`; no canonical manuscript was rewritten.
+Run [`archive_query.sql`](archive_query.sql) against R17 to retrieve the mapped paths, hashes, status, and manifest-source registry records. The paper subtree remains an `UNVERIFIED_LOCAL_VARIANT`; no canonical manuscript was rewritten.
+
+## Figure 1 R06 rerun outputs (R17)
+
+The canonical-consolidation worktree at `8f0f3c58f9dbcc94d4eb351d3a9f52f6e0cdb712` contained an ignored `Fig1_overview/rerun_output/fig1b/` directory. Its tracked `evidence/Fig1_a-c.json` records the PDF hash below and a 100-dpi pixel comparison against the R06 PDF with zero differing pixels. We archived the exact rerun PDF and SVG. The PNG is omitted because its hash already matches the R06 PNG in current main. These are generated reproduction outputs, not replacements for the submitted Canva composition or scientific claims.
+
+Archive root: `/scratch16/pclancy3/yi/MigrationBench_data_archive/legacy_worktree_deltas_20261130/fig1_r06_rerun_output_20261130/`. The source manifest SHA-256 is `ae5ff2c38ff9e468ec936b6bbb100540956914725bd66d18fba75f1527613c05`; the receipt records source commit, evidence-manifest hash, source paths, payload sizes, and exact hashes.
+
+| Source-relative path | Bytes | SHA-256 |
+|---|---:|---|
+| `release/revision1_submitted_20261110/items/main/Fig1_overview/rerun_output/fig1b/figure01a_clean_raw_pca.pdf` | 346,634 | `22e59bb2001bf80e1d8104bbb845c42bd1df0b928b1fd95261a92a98158f3a38` |
+| `release/revision1_submitted_20261110/items/main/Fig1_overview/rerun_output/fig1b/figure01a_clean_raw_pca.svg` | 1,509,445 | `3610ad396ca06abf1f6510859e0ab5099adf720dc7043510f0760479226c71b0` |
+
+- R17: `/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261130_legacy_delta_r17/provenance_catalog_20261130_r17.sqlite`
+- R17 SHA-256: `58391ca6240ede9d7683e74053a48447c15714c6bcdd43a55367e109bdd610e1`; size: 4,037,926,912 bytes
+- R17 adds 2 locations and 2 artifact rows; `quick_check=ok`; foreign-key violations: 0. See its `DB_SNAPSHOT_MANIFEST.json` and `R17_IMPORT_RECEIPT.json`.
+
+The paper subtree remains an `UNVERIFIED_LOCAL_VARIANT`; no canonical manuscript was rewritten.

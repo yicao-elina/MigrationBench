@@ -1,4 +1,4 @@
--- Run against provenance_catalog_20261130_r16.sqlite.
+-- Run against provenance_catalog_20261130_r17.sqlite.
 -- Returns preserved local deltas plus exact source paths under the authorized
 -- /data/pclancy3/yi scope and two previously archived refresh files.
 SELECT
@@ -33,4 +33,5 @@ SELECT source_key, source_path, registry_kind, sha256, captured_utc,
        immutable_snapshot, authority_note, notes
 FROM registry_source
 WHERE source_key LIKE 'MB-LEGACY-WORKTREE-DELTA-20261130-%'
+   OR source_key = 'MB-CANONICAL-CONSOLIDATION-FIG1-R06-RERUN-20261130'
 ORDER BY source_key;
