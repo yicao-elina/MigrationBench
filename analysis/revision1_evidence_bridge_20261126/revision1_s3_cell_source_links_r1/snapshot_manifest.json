@@ -1,0 +1,104 @@
+{
+  "build_artifacts": {
+    "README.md": {
+      "path": "analysis/revision1_evidence_bridge_20261126/revision1_s3_cell_source_links_r1/README.md",
+      "sha256": "441067de2632e844ca86d2a44a65875b53cdc10575c9a7c6a90951457ec32eef"
+    },
+    "build_s3_cell_source_links.py": {
+      "path": "analysis/revision1_evidence_bridge_20261126/revision1_s3_cell_source_links_r1/build_s3_cell_source_links.py",
+      "sha256": "f7c7913d80cf50e2a98449103926e09eceed2d4f40411a287eb49066939e5b59"
+    },
+    "queries.sql": {
+      "path": "analysis/revision1_evidence_bridge_20261126/revision1_s3_cell_source_links_r1/queries.sql",
+      "sha256": "f6079e7fc1cbeac9a1ad14fe73dcf6200e9d74ce480ac3d5a118676c27e0c434"
+    },
+    "schema.sql": {
+      "path": "analysis/revision1_evidence_bridge_20261126/revision1_s3_cell_source_links_r1/schema.sql",
+      "sha256": "3e9bf61ca02d6bec88c988848b3adc5cc919b517c289122cb8b6ffc22193ab7b"
+    }
+  },
+  "built_from_mb_main": "db71e1ac7a4e21a1b63bd8469c107e8b08fa018b",
+  "counts": {
+    "claim_statuses_not_partial": 0,
+    "group_reclassification_conflict": 6,
+    "linked_cells": 24,
+    "publication_cells": 24,
+    "r02_rows": 24,
+    "r05_match": 18,
+    "r05_rows": 30,
+    "r4_source_rows": 24,
+    "run_attempt_links_not_unlinked": 0,
+    "science_statuses_not_not_assessed": 0
+  },
+  "database": "revision1_s3_cell_source_links_r1.sqlite",
+  "database_bytes": 143360,
+  "database_mode": "0600",
+  "database_sha256": "6f11f07276b8a013d05bc0d332db3f6201662163280b24d69e45fcc51b4adb5e",
+  "explicit_boundaries": [
+    "24 numeric Table S3 cells only; one header-label cell excluded",
+    "all source claim rows remain PARTIAL",
+    "18 R05 same-key matches and 6 scratch_legacy group-reclassification conflicts",
+    "inventory counts only; no measured model-by-task outcome is asserted",
+    "scientific acceptance NOT_ASSESSED; run/attempt linkage NOT_LINKED"
+  ],
+  "foreign_key_violations": 0,
+  "join_key": [
+    "observable",
+    "path_class",
+    "group"
+  ],
+  "quick_check": "ok",
+  "snapshot_id": "revision1_s3_cell_source_links_r1",
+  "source_pins": {
+    "MB_R02_COVERAGE_TSV": {
+      "byte_size": 1533,
+      "grain": "observable \u00d7 path_class \u00d7 group; inventory counts and source status",
+      "sha256": "16413c0831c45205752384945a80d105647ec7e0043672baa819a95f2de0e3c2",
+      "source_id": "MB_R02_COVERAGE_TSV",
+      "source_path": "paper/revision1/data_processed/current_release/cr_three_path_coverage_audit_R02.tsv",
+      "source_role": "Table S3 source count rows",
+      "status_boundary": "counts are inventory metadata, not model-level performance results"
+    },
+    "MB_R05_COVERAGE_TSV": {
+      "byte_size": 2018,
+      "grain": "observable \u00d7 path_class \u00d7 group; used only to classify same-key matches or group reclassification conflicts",
+      "sha256": "753de574b2e73912500385f3edfbbdd088fae95623975a10c3d8ecab93db3cc3",
+      "source_id": "MB_R05_COVERAGE_TSV",
+      "source_path": "paper/revision1/data_processed/current_release/cr_three_path_coverage_audit_R05.tsv",
+      "source_role": "comparison-only R05 coverage rows",
+      "status_boundary": "scratch_legacy is not equated with scratch_600k or scratch_multit by count"
+    },
+    "MB_R1_CLAIM_TSV": {
+      "byte_size": 589522,
+      "grain": "one row per mixed-grain manuscript claim/cell; Table S3 has 24 count cells plus one text header cell",
+      "sha256": "8373598837d3525a0702c2be85954ad2335dadd29cb2878b3aff6bc0389072e0",
+      "source_id": "MB_R1_CLAIM_TSV",
+      "source_path": "analysis/manuscript_claim_evidence_matrix_revision1_20261125/MIGRATIONBENCH_R1_CLAIM_EVIDENCE_MATRIX_20261125.tsv",
+      "source_role": "claim-cell inventory",
+      "status_boundary": "all 24 claim rows remain PARTIAL; this package does not change claim status"
+    },
+    "MB_R4_LINEAGE_SQLITE": {
+      "byte_size": 8921088,
+      "grain": "R4 Table S3 inventory-count result keys; no run/attempt observations are asserted",
+      "sha256": "d033f47913eaf33d61a2ce7b0b0281b90b385d23190890a97f477e2f901896d7",
+      "source_id": "MB_R4_LINEAGE_SQLITE",
+      "source_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_lineage_overlays/20261125_r4/migrationbench_r1_lineage_overlay_20261125_r4.sqlite",
+      "source_role": "R4 source-native lineage snapshot",
+      "status_boundary": "source result and scientific statuses are copied verbatim; no status promotion"
+    },
+    "MB_SI_MANUSCRIPT": {
+      "byte_size": 33697,
+      "grain": "Table S3 row/column layout and labels",
+      "sha256": "2e65eb40ca03c0b90332ae64998447f453e33acdfeabfe51be8dcc66b8226ab5",
+      "source_id": "MB_SI_MANUSCRIPT",
+      "source_path": "paper/revision1/sn-article-SI.tex",
+      "source_role": "submitted SI manuscript source",
+      "status_boundary": "used only to validate the table identity and vocabulary"
+    }
+  },
+  "sqlite_user_version": 1,
+  "status_counts": {
+    "GROUP_RECLASSIFICATION_CONFLICT": 6,
+    "R05_MATCH": 18
+  }
+}
