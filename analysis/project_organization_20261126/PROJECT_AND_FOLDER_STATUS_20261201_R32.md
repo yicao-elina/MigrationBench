@@ -74,7 +74,12 @@ No new payload was deleted, moved or rehashed in this update. The broad cleanup 
 
 ## Other personal storage roots and remaining scope
 
-This R32 update did not rescan `/data` or `/scratch4`. The latest complete personal-subtree snapshots recorded in the Phase 2 report are `/scratch4/pclancy3/yi`: 2,875 files, 59 directories, 382,958,312 logical bytes, no unreadable entries, no file above 100 MiB, and no WFC/mixing basename matches; and `/data/pclancy3/yi`: a 777,719-path composite with zero unexplained path additions/absences, but non-atomic and without a fresh restat of all `.conda` owner metadata. The user clarified the scope: future inventories/cleanup must stay inside these two personal paths, not enumerate other owners or entire mounts. Do not describe the mount-wide permission gaps as a request to scan other users.
+This R32 update did not rescan `/data` or `/scratch4`. The latest exact-personal-subtree records (captured 2026-11-25) are:
+
+- `/scratch4/pclancy3/yi`: complete metadata walk with 2,875 files, 58 directories, zero symlinks/errors, 382,958,312 logical and 403,117,056 allocated bytes; no file at least 100 MiB and no WFC/mixing basename matches. Three incomplete/failed charge densities remain held. The [inventory report](../rockfish_skipjack_migration_audit_20261121/phase2_data/scratch4_yi_refresh_20261125/REPORT.md) did not have a live queue check, so it clears no new cleanup.
+- `/data/pclancy3/yi`: complete non-atomic metadata composite of 673,601 regular-file paths, 79,149 directories and 22,992 symlinks (775,742 descendants), with 257,588,816,651 logical and 270,846,348,800 allocated path-sum bytes. It had 31 paths above 500 MiB (59,142,123,982 B), all matching the previous R04 path/metadata inventory; this refresh recomputed no payload hashes. The [inventory report](../rockfish_skipjack_migration_audit_20261121/phase2_data/data_yi_refresh_20261125/REPORT.md) records that 1,592 `.mixN` paths/9,236,905,920 logical bytes remained after the prior cleanup; candidate groups are restart-mode NEB or unresolved failed runs, and the historical queue preflight was unavailable.
+
+Future inventory/cleanup work remains limited to these two personal paths; do not enumerate other owners or entire mounts. These November 25 records are stale relative to the current date and do not independently clear present-day cleanup candidates.
 
 ## Owner decisions still needed
 
