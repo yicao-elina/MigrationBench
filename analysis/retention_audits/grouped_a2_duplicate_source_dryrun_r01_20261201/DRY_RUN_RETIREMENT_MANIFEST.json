@@ -1,0 +1,145 @@
+{
+  "schema": "migrationbench.exact_path_retirement_dry_run/v1",
+  "manifest_id": "MB-GROUPED-A2-ARCHIVE-DUPLICATES-DRYRUN-R01-20261201",
+  "captured_utc": "2026-12-01T09:33:08Z",
+  "status": "DRY_RUN_HOLD_NO_DELETE",
+  "authorization": {
+    "delete_authorized": false,
+    "reason": "Preparation only. No owner deletion decision was recorded for these three paths; this manifest does not authorize execution."
+  },
+  "scope": {
+    "cluster": "Rockfish",
+    "allowed_root": "/scratch16/pclancy3/yi",
+    "source_root": "/scratch16/pclancy3/yi/grouped_A2_ft_1ns_md_20261025",
+    "archive_root": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_md_fig6_table_s8_20261124",
+    "out_of_scope_roots_scanned": false
+  },
+  "catalog": {
+    "snapshot_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/provenance_catalog_snapshots/20261130_legacy_delta_r17/provenance_catalog_20261130_r17.sqlite",
+    "snapshot_size_bytes": 4037926912,
+    "snapshot_sha256": "58391ca6240ede9d7683e74053a48447c15714c6bcdd43a55367e109bdd610e1",
+    "integrity_check": "ok",
+    "schema_migration_max_version": 16,
+    "pragma_user_version": 0,
+    "mutable": false,
+    "artifact_location_state_as_of": "2026-11-24T09:08:39Z",
+    "cleanup_batch_staged": false
+  },
+  "expected_total": {
+    "file_count": 3,
+    "logical_bytes": 1781506196,
+    "source_allocated_bytes": 1781530624,
+    "archive_allocated_bytes_retained": 1781530624,
+    "nominal_allocated_bytes_reclaimable": 1781530624,
+    "quota_delta_verified": false
+  },
+  "live_preflight": {
+    "lstat_capture_utc": "2026-12-01T09:35:18Z",
+    "owner_queue_capture_utc": "2026-12-01T09:35:32Z",
+    "sacct_capture_utc": "2026-12-01T09:37:53Z",
+    "open_file_capture_utc": "2026-12-01T09:35:32Z",
+    "owner_queue_command": "squeue -u ycao73 -h -o '%i|%j|%T|%Z' filtered to the exact grouped_A2 root and known candidate job IDs",
+    "owner_queue_matching_rows": 0,
+    "candidate_historical_job_statuses": {
+      "32469237": {"state": "COMPLETED", "exit_code": "0:0", "workdir": "/home/ycao73"},
+      "32468881": {"state": "FAILED", "exit_code": "42:0", "workdir": "/home/ycao73"},
+      "32468888": {"state": "FAILED", "exit_code": "42:0", "workdir": "/home/ycao73"}
+    },
+    "candidate_job_linkage": "Candidate linkage from MD15_ATTEMPT_LINEAGE_R01.tsv; that source explicitly says IDs are not confirmed attempt/run foreign keys.",
+    "open_file_checks": {
+      "host": "Rockfish login node only",
+      "lsof_pid_matches": 0,
+      "fuser_matches": 0,
+      "lsof_warning": "lsof could not stat unrelated tracefs/fuse filesystems; output may be incomplete.",
+      "compute_node_processes_excluded": false,
+      "non_slurm_readers_excluded": false
+    },
+    "payload_hashes": {
+      "fresh_source_and_archive_sha256_comparison": "PASS during this audit session",
+      "exact_hash_command_utc_recorded": false,
+      "pre_post_hash_stat_identity_stable": true
+    }
+  },
+  "files": [
+    {
+      "run_label": "FT600K_A2_seed234",
+      "outcome": "TARGET_STEPS_REACHED",
+      "last_step": 1000000,
+      "target_step": 1000000,
+      "historical_continuation_job_id_candidate": "32469237",
+      "artifact_id": 750597,
+      "artifact_key": "MIGRATIONBENCH-R1-MD-ARCHIVE:20261124:FT600K_A2_seed234/trajectory/segment_from_000220000.extxyz",
+      "relative_source_path": "grouped_A2_ft_1ns_md_20261025/runs/FT600K_A2_seed234/segment_from_000220000.extxyz",
+      "absolute_source_path": "/scratch16/pclancy3/yi/grouped_A2_ft_1ns_md_20261025/runs/FT600K_A2_seed234/segment_from_000220000.extxyz",
+      "relative_archive_path": "MigrationBench_data_archive/revision1_md_fig6_table_s8_20261124/FT600K_A2_seed234/trajectory/segment_from_000220000.extxyz",
+      "absolute_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_md_fig6_table_s8_20261124/FT600K_A2_seed234/trajectory/segment_from_000220000.extxyz",
+      "byte_size": 1250031589,
+      "sha256": "051c91a02de2f1f788403eb5256da7d99a4c88172aa429c220388ee6025cf2c6",
+      "source_stat": {"device": 50, "inode": 555222798, "nlink": 1, "mode": "0644", "uid": 3901, "gid": 3001, "allocated_bytes": 1250033664, "mtime_ns": 1793068500659475392},
+      "archive_stat": {"device": 50, "inode": 182967486, "nlink": 1, "mode": "0644", "uid": 3901, "gid": 3001, "allocated_bytes": 1250033664, "mtime_ns": 1793068500659475392},
+      "catalog": {"source_and_archive_locations": "PRESENT", "required_for_reproduction": 0, "role": "ARCHIVED_TRAJECTORY_SEGMENT", "direction": "OUTPUT", "retention_class": "REPRODUCIBLE_INPUT", "cleanup_item_exists": false, "duplicate_group_membership_exists": false}
+    },
+    {
+      "run_label": "FT600K_A2_seed345",
+      "outcome": "SCIENTIFIC_THRESHOLD_BEFORE_TARGET",
+      "last_step": 485000,
+      "target_step": 1000000,
+      "historical_continuation_job_id_candidate": "32468881",
+      "artifact_id": 750603,
+      "artifact_key": "MIGRATIONBENCH-R1-MD-ARCHIVE:20261124:FT600K_A2_seed345/trajectory/segment_from_000220000.extxyz",
+      "relative_source_path": "grouped_A2_ft_1ns_md_20261025/runs/FT600K_A2_seed345/segment_from_000220000.extxyz",
+      "absolute_source_path": "/scratch16/pclancy3/yi/grouped_A2_ft_1ns_md_20261025/runs/FT600K_A2_seed345/segment_from_000220000.extxyz",
+      "relative_archive_path": "MigrationBench_data_archive/revision1_md_fig6_table_s8_20261124/FT600K_A2_seed345/trajectory/segment_from_000220000.extxyz",
+      "absolute_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_md_fig6_table_s8_20261124/FT600K_A2_seed345/trajectory/segment_from_000220000.extxyz",
+      "byte_size": 425116010,
+      "sha256": "8f9571687c0adc91a4b12a44777022a4c86b3a6e58d57f241474efee0c59e4d9",
+      "source_stat": {"device": 50, "inode": 570242264, "nlink": 1, "mode": "0644", "uid": 3901, "gid": 3001, "allocated_bytes": 425132032, "mtime_ns": 1792969467073120452},
+      "archive_stat": {"device": 50, "inode": 182967333, "nlink": 1, "mode": "0644", "uid": 3901, "gid": 3001, "allocated_bytes": 425132032, "mtime_ns": 1792969467073120452},
+      "catalog": {"source_and_archive_locations": "PRESENT", "required_for_reproduction": 0, "role": "ARCHIVED_TRAJECTORY_SEGMENT", "direction": "OUTPUT", "retention_class": "REPRODUCIBLE_INPUT", "cleanup_item_exists": false, "duplicate_group_membership_exists": false}
+    },
+    {
+      "run_label": "FTMultiT_A2_seed345",
+      "outcome": "SCIENTIFIC_THRESHOLD_BEFORE_TARGET",
+      "last_step": 286000,
+      "target_step": 1000000,
+      "historical_continuation_job_id_candidate": "32468888",
+      "artifact_id": 750621,
+      "artifact_key": "MIGRATIONBENCH-R1-MD-ARCHIVE:20261124:FTMultiT_A2_seed345/trajectory/segment_from_000220000.extxyz",
+      "relative_source_path": "grouped_A2_ft_1ns_md_20261025/runs/FTMultiT_A2_seed345/segment_from_000220000.extxyz",
+      "absolute_source_path": "/scratch16/pclancy3/yi/grouped_A2_ft_1ns_md_20261025/runs/FTMultiT_A2_seed345/segment_from_000220000.extxyz",
+      "relative_archive_path": "MigrationBench_data_archive/revision1_md_fig6_table_s8_20261124/FTMultiT_A2_seed345/trajectory/segment_from_000220000.extxyz",
+      "absolute_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_md_fig6_table_s8_20261124/FTMultiT_A2_seed345/trajectory/segment_from_000220000.extxyz",
+      "byte_size": 106358597,
+      "sha256": "16424bebc64877d20a3874cda8a718a88d13a219dde3a095b74780febd612836",
+      "source_stat": {"device": 50, "inode": 572167784, "nlink": 1, "mode": "0644", "uid": 3901, "gid": 3001, "allocated_bytes": 106364928, "mtime_ns": 1792939998493505328},
+      "archive_stat": {"device": 50, "inode": 182967505, "nlink": 1, "mode": "0644", "uid": 3901, "gid": 3001, "allocated_bytes": 106364928, "mtime_ns": 1792939998493505328},
+      "catalog": {"source_and_archive_locations": "PRESENT", "required_for_reproduction": 0, "role": "ARCHIVED_TRAJECTORY_SEGMENT", "direction": "OUTPUT", "retention_class": "REPRODUCIBLE_INPUT", "cleanup_item_exists": false, "duplicate_group_membership_exists": false}
+    }
+  ],
+  "import_and_receipt_conventions": {
+    "archive_import_script": "analysis/rockfish_skipjack_migration_audit_20261121/phase2_schema/import_revision1_md_fig6_archive_20261124.py",
+    "archive_import_inputs": [
+      "analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/revision1_md_fig6_table_s8_20261124/ARCHIVE_MANIFEST.tsv",
+      "analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/revision1_md_fig6_table_s8_20261124/RUN_SUMMARY.tsv",
+      "analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/revision1_md_fig6_table_s8_20261124/VERIFICATION_REPORT.json"
+    ],
+    "schema_files": [
+      "analysis/rockfish_skipjack_migration_audit_20261121/phase2_schema/001_provenance_catalog.sql",
+      "analysis/rockfish_skipjack_migration_audit_20261121/phase2_schema/006_cleanup_execution_receipts.sql",
+      "analysis/rockfish_skipjack_migration_audit_20261121/phase2_schema/015_cleanup_receipt_allocated_bytes_nullable.sql"
+    ],
+    "cleanup_staging_script_reference": "analysis/rockfish_skipjack_migration_audit_20261121/phase2_schema/stage_restart_coordinate_cleanup.py (specialized fixed-batch workflow; not this group's executable staging script)",
+    "cleanup_receipt_importer": "analysis/rockfish_skipjack_migration_audit_20261121/phase2_schema/record_cleanup_execution_receipt.py",
+    "receipt_contract": "JSONL sequence preflight_passed (queue_overlaps=0), per-file deleted_verified (verified_missing=true), final complete with exact count and logical byte sum; alternatively JSON status DELETED_AND_VERIFIED with zero errors, queue_status CHECKED, queue_overlap_count 0, exact verified_count and per-file path/size/allocated_bytes/SHA.",
+    "scratch16_importer_gap": "record_cleanup_execution_receipt.py --quota-root only accepts RF-DATA-FS or RF-SCRATCH4-FS; it requires before/after quota observations and its allocated-byte aggregation defaults missing per-file allocation to logical size. Do not use for Scratch16 until extended to preserve NULL allocation and support a Scratch16 receipt without inventing quota delta.",
+    "immutable_snapshot_rule": "Do not mutate R17; stage and import a new versioned live catalog/database snapshot or a dated sidecar. Preserve source path as REMOVED historical location only after a verified deletion receipt, retaining the archive location as PRESENT."
+  },
+  "required_before_any_execution": [
+    "Owner decision explicitly authorizing retirement of these three exact source paths.",
+    "Refresh lstat identity, source/archive SHA comparison or archive hash verification, owner queue and all feasible open-file checks immediately before deletion.",
+    "Confirm source directories contain no newer/restart/run contract requiring the source path; preserve the failed scientific-threshold status and lineage.",
+    "Implement or select a Scratch16-aware receipt importer that accepts NULL allocated bytes and does not require unavailable quota observations.",
+    "Stage exactly these three paths in a new cleanup_batch; set explicit owner_clearance; keep archive paths PRESENT and source locations historical until post-delete verification.",
+    "Use no-follow exact-path deletion, emit per-file SHA/size/mtime/inode and verified-missing receipt, then update/import only after receipt verification."
+  ]
+}
