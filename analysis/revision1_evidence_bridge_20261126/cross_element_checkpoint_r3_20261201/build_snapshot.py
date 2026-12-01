@@ -62,7 +62,7 @@ def build():
   root=f"{ARCHIVE}/{d['root']}/{d['run']}"
   run_id=f'xe_seed{seed}'
   cfg={'framework':'MACE','num_channels':32,'max_L':1,'r_max_angstrom':6.0,'hidden_irreps':'128x0e + 128x1o','batch_size':32,'valid_batch_size':16,'max_num_epochs':1000,'eval_interval':1,'patience':2000,'ema':True,'ema_decay':0.99,'save_all_checkpoints':True,'keep_checkpoints':True,'save_cpu':True,'energy_key':'energy','forces_key':'forces','forces_weight':10.0,'energy_weight':1.0,'stress_weight':0.0,'device':'cuda','atomic_numbers':[3,11,23,24,25,29,35,42,51,52,55,82],'foundation_sha256':INPUTS[-1][4],'shared_dataset_sha256s':{x[1]:x[4] for x in INPUTS[:3]}}
-  status='PRELIGHT_AND_LOG_SHOW_EPOCH999_EXPORT_AND_DONE_NO_FRESH_SLURM_ACCOUNTING'
+  status='PREFLIGHT_AND_LOG_SHOW_EPOCH999_EXPORT_AND_DONE_NO_FRESH_SLURM_ACCOUNTING'
   jobev='per-run preflight identifies actual job ID; array task from preflight' if seed in (456,789) else 'per-run preflight actual SLURM_JOB_ID'
   c.execute('INSERT INTO run VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',(run_id,'cross_element_broad_roster_20261004',seed,root,d['job'],d['parent'],d['task'],jobev,json.dumps(cfg,sort_keys=True),999,status,'DIAGNOSTIC_ONLY_NOT_SCIENTIFIC_ACCEPTANCE',f'log_seed{seed}'))
   c.executemany('INSERT INTO run_input VALUES(?,?)',[(run_id,x[0]) for x in INPUTS])
@@ -91,7 +91,7 @@ def build():
   con=sqlite3.connect(DB); con.row_factory=sqlite3.Row
   rows=con.execute(f'SELECT * FROM {table} ORDER BY 1').fetchall()
   with (ROOT/f'{table}.tsv').open('w',newline='') as f:
-   w=csv.writer(f,delimiter='\t'); w.writerow(rows[0].keys()); w.writerows([r[k] for k in r.keys()] for r in rows)
+   w=csv.writer(f,delimiter='\t',lineterminator='\n'); w.writerow(rows[0].keys()); w.writerows([r[k] for k in r.keys()] for r in rows)
   con.close()
  manifest={'snapshot_id':'cross_element_campaign_r3_20261201','database':DB.name,'sqlite_user_version':3,'table_counts':counts,'validation':{'quick_check':'ok','foreign_key_violations':0},'payload_policy':'No raw datasets/model/checkpoint payloads copied to Git; each final epoch checkpoint, canonical model alias, log-written run model, and compiled model SHA were checked once; builder reads metadata only.','scope':'3 seeds for one broad-roster task subset; not full matrix and not scientific acceptance.'}
  (ROOT/'snapshot_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
