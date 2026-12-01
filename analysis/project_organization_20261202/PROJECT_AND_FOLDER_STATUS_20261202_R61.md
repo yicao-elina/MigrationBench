@@ -47,7 +47,7 @@ R61 therefore records a mapped hierarchy, not a claim that all large-file cleanu
 
 ## SQL and provenance coverage
 
-The SQL layer remains versioned, source-native SQLite snapshots and sidecars. The 11-source federation is intentionally capped; independent databases stay separate and are indexed by [`AUXILIARY_SQL_SNAPSHOTS.json`](../revision1_evidence_bridge_20261126/AUXILIARY_SQL_SNAPSHOTS.json). This index now includes the S4/S5 containment database, a query-ready one-row legacy-path alias database, and the NEB source reconciliation database. Each package has its own pinned size, SHA-256, query file, and validation boundary.
+The SQL layer remains versioned, source-native SQLite snapshots and sidecars. The 11-source federation is intentionally capped; independent databases stay separate and are indexed by [`AUXILIARY_SQL_SNAPSHOTS.json`](../revision1_evidence_bridge_20261126/AUXILIARY_SQL_SNAPSHOTS.json). This index now includes the S4/S5 containment database, a query-ready one-row legacy-path alias database, the NEB source reconciliation database, a strict panel audit, and a 202-row table-cell source inventory. Each package has its own pinned size, SHA-256, query file, and validation boundary.
 
 ### Claim and table counts
 
@@ -64,12 +64,12 @@ The S4/S5 sidecar has 52 R4 table cells (28 S4 and 24 S5), linked to two parent 
 
 ### Active PR milestones (2026-12-02)
 
-- MigrationBench PR #104 indexes SQL snapshots, adds the query-ready legacy alias database, and publishes R61. Local sidecar validation and `git diff --check` passed; GitHub reported no checks configured.
-- MigrationBench PR #105 adds a queryable strict figure-panel audit: 0 complete / 29 partial / 1 missing. Its SQLite/source-pin/status validator passed; GitHub reported no checks configured.
-- MigrationBench PR #106 adds a queryable inventory of the remaining 202 non-S3 `TABLE_CELL` claims. Builder and validator passed; 180 rows remain generator-rule-only, so this is not a complete cell-to-source crosswalk. GitHub reported no checks configured.
+- MigrationBench PR #104 indexes SQL snapshots, adds the query-ready legacy alias database, and publishes R61 (merged in main commit `8cee3d7`). Local sidecar validation and `git diff --check` passed; GitHub reported no checks configured.
+- MigrationBench PR #105 adds a queryable strict figure-panel audit: 0 complete / 29 partial / 1 missing. Its SQLite/source-pin/status validator passed; merged in `8db2e13`; GitHub reported no checks configured.
+- MigrationBench PR #106 adds a queryable inventory of the remaining 202 non-S3 `TABLE_CELL` claims. Builder and validator passed; 180 rows remain generator-rule-only, so this is not a complete cell-to-source crosswalk. Merged in `21471dd`; GitHub reported no checks configured.
 - X-FORCE PR #41 adds empty schema v10 entities for diagnostic→acquisition→label→training/checkpoint→matched evaluation. Validation passed on a temporary database copy; no event rows or gain claims are added. GitHub reported no checks configured.
 
-These PRs are separate, additive milestones. They do not yet produce one complete paper-to-source-to-attempt database or a closed active-learning evidence loop.
+PRs #104–#106 are separate, additive milestones, now synced to the Scratch16 canonical MigrationBench clone at `21471ddc11cd39422f8e042ee03cc6d56f05fa56` (tree `cfff89a1d3201a572a2bdee7a81fdd5d816c20dd`; R34 receipt). The new table-cell package leaves 180 rows at generator-rule level and 15 input/output pin exceptions queryable. These sidecars still do not produce one complete paper-to-source-to-attempt database or a closed active-learning evidence loop.
 
 ## Decision queue
 
@@ -82,4 +82,4 @@ The 19 old MigrationBench large-file candidates and X-FORCE E3 set are evidence-
 
 ## Validation boundary
 
-The legacy alias package now contains a query-ready `legacy_path_alias.sqlite` (20,480 bytes, SHA-256 `eeb2131aa6c856653b2438a0a509af007f43765a22f43bbc4e1ebe8750084692`), `quick_check=ok`, zero foreign-key violations, and one row. It maps the historical `/data` name to an archive URI by content identity; it does not rewrite run records or confer scientific acceptance. The NEB source reconciliation package contains a 1,429,504-byte SQLite snapshot (SHA-256 `1d88d412ea3e0be8a61c6e46039bf2dc54e1854a69a66ccabc72a8d42b7be736`), `quick_check=ok`, zero foreign-key violations, and pins the three source variants and exact-identity links. The R60 project hierarchy and cleanup figures remain historical at their captured times; refresh the three-root inventory only when a complete personal-root pass can be archived with its receipt.
+The legacy alias package now contains a query-ready `legacy_path_alias.sqlite` (20,480 bytes, SHA-256 `eeb2131aa6c856653b2438a0a509af007f43765a22f43bbc4e1ebe8750084692`), `quick_check=ok`, zero foreign-key violations, and one row. It maps the historical `/data` name to an archive URI by content identity; it does not rewrite run records or confer scientific acceptance. The NEB source reconciliation package contains a 1,429,504-byte SQLite snapshot (SHA-256 `1d88d412ea3e0be8a61c6e46039bf2dc54e1854a69a66ccabc72a8d42b7be736`), `quick_check=ok`, zero foreign-key violations, and pins the three source variants and exact-identity links. Snapshot manifests record the database mode at build time (`0600`); Git checkouts do not retain this Unix permission, so validators check hashes and SQLite integrity rather than checkout mode. The R60 project hierarchy and cleanup figures remain historical at their captured times; refresh the three-root inventory only when a complete personal-root pass can be archived with its receipt.

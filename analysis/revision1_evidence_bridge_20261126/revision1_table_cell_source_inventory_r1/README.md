@@ -39,4 +39,4 @@ python3 analysis/revision1_evidence_bridge_20261126/revision1_table_cell_source_
 shasum -a 256 -c analysis/revision1_evidence_bridge_20261126/revision1_table_cell_source_inventory_r1/SHA256SUMS
 ```
 
-The builder verifies the claim TSV and generator/evidence JSON hashes; source files declared in evidence JSON are compared against their archived hashes. Missing files and mismatched hashes remain queryable exceptions. The SQLite snapshot is an index of provenance metadata, not source payloads or scientific validation.
+The builder verifies the claim TSV and generator/evidence JSON hashes; source files declared in evidence JSON are compared against their archived hashes. Missing files and mismatched hashes remain queryable exceptions. The manifest records the SQLite file's build-time mode (`0600`); Git does not preserve that Unix permission in a checkout. The SQLite snapshot is an index of provenance metadata, not source payloads or scientific validation.
