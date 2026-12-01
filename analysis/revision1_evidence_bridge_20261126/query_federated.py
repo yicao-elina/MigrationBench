@@ -32,6 +32,7 @@ QUERY_SOURCES = {
     "QLM": (HERE / "lmax1_failure_retry_r1" / "queries.sql", "lmax1"),
 }
 ALIASES = ("central", "r4", "sc", "dx", "mb15", "md15a", "fig5", "learning_review", "claim_matrix", "cross_element", "lmax1")
+STANDALONE_SOURCES = ("claim_source_links",)
 
 
 def schema_for(alias):
@@ -61,8 +62,9 @@ def read_manifest(path):
     with open(path, "r") as handle:
         data = json.load(handle)
     sources = data.get("sources", {})
-    if set(sources.keys()) != set(ALIASES):
-        raise ValueError("source manifest must define exactly: " + ", ".join(ALIASES))
+    allowed = set(ALIASES)
+    if not (set(sources.keys()) == allowed or set(sources.keys()) == allowed | set(STANDALONE_SOURCES)):
+        raise ValueError("source manifest must define federation sources, optionally plus: " + ", ".join(STANDALONE_SOURCES))
     return data
 
 
@@ -173,8 +175,11 @@ def builtin_sql(query_id):
     source_file, alias = QUERY_SOURCES[family]
     if family == "QCE" and number == 5:
         source_file = HERE / "claim_matrix_r2" / "queries.sql"
-    elif family == "QCE" and number >= 6:
+    elif family == "QCE" and 6 <= number <= 9:
         source_file = HERE / "claim_matrix_r3" / "queries.sql"
+    elif family == "QCE" and number >= 10:
+        source_file = HERE / "claim_source_link_overlay_r1" / "queries.sql"
+        alias = "claim_source_links"
     content = source_file.read_text()
     marker = re.compile(r"^\s*--\s*{}\d+\s*:".format(re.escape(family)), re.I | re.M)
     matches = list(marker.finditer(content))
@@ -240,6 +245,20 @@ def create_connection(sources, manifest, verify_hash):
                         "sqlite_version": sqlite3.sqlite_version, "query_only": True}
 
 
+def create_single_source_connection(alias, source, verify_hash):
+    """Query one compact sidecar without consuming another SQLite attachment."""
+    checked = check_source(alias, source, verify_hash)
+    connection = sqlite3.connect(file_uri(source["path"]), uri=True)
+    connection.row_factory = sqlite3.Row
+    version = connection.execute("PRAGMA user_version").fetchone()[0]
+    expected = int(source["user_version"])
+    if version != expected:
+        raise ValueError("{} SQLite user_version mismatch: expected {}, found {}".format(alias, expected, version))
+    return connection, {"source_mode": "single_read_only_snapshot", "sources": {alias: checked},
+                        "user_versions": {alias: version}, "sqlite_version": sqlite3.sqlite_version,
+                        "query_only": True}
+
+
 def render_rows(cursor, fmt, metadata, query_id):
     columns = [item[0] for item in cursor.description or []]
     rows = cursor.fetchall()
@@ -281,6 +300,7 @@ def main(argv=None):
         print("QCE01-04   Revision 1 submitted claim-to-evidence inventory, gaps, and source pins")
         print("QCE05      Fig. 4 R4 summary rows to R05 group rows; no run/attempt linkage")
         print("QCE06-09   Manuscript source versions, ledger deltas, and complete PR #10 file reconciliation; not scientific validation")
+        print("QCE10-14   Isolated read-only panel and Fig.4 group-summary source-link overlay (single SQLite source)")
         print("QCK01-06   Cross-element checkpoint inventory, historical job status, and exact-hash joins")
         print("QLM01-07   Lmax1 Tier-1 failure, explicit retry/perturbation links, missing variants, and Tier-2 gates")
         return 0
@@ -298,8 +318,11 @@ def main(argv=None):
         query_id = None
     validate_select(sql)
 
-    connection, metadata = create_connection(sources, manifest, args.verify_hashes)
-    if context_alias:
+    if context_alias == "claim_source_links":
+        connection, metadata = create_single_source_connection(context_alias, sources[context_alias], args.verify_hashes)
+    else:
+        connection, metadata = create_connection(sources, manifest, args.verify_hashes)
+    if context_alias and context_alias != "claim_source_links":
         create_query_context(connection, context_alias)
     connection.execute("PRAGMA query_only=ON")
     connection.set_authorizer(readonly_authorizer)
