@@ -1,0 +1,82 @@
+{
+  "counts": {
+    "data": {
+      "inventory_lines": 775742,
+      "inventory_gzip_sha256": "a4785d6c116a775c43c66c64e1d5a4f674ba3f2bc78c2b8ff9b53061c5c6f185",
+      "summary": {
+        "captured_utc": "2026-12-01T03:25:23Z",
+        "counts": {
+          "directories": 79149,
+          "errors": 0,
+          "other": 0,
+          "regular_files": 673601,
+          "symlinks": 22992
+        },
+        "elapsed_seconds": 1062.437,
+        "errors_file": "errors.tsv",
+        "inventory_file": "inventory.jsonl.gz",
+        "large_file_threshold_bytes": 104857600,
+        "large_files_ge_100MiB": 575,
+        "large_over_500MiB": 31,
+        "method": "Python os.scandir + lstat metadata only; no symlink following, file content reads, or payload hashes",
+        "regular_files_by_gid": {
+          "3001": 673601
+        },
+        "regular_files_by_uid": {
+          "3901": 673601
+        },
+        "root": "/data/pclancy3/yi",
+        "status": "COMPLETE",
+        "totals": {
+          "allocated_all_entry_bytes": 270918409728,
+          "allocated_file_bytes": 270846348800,
+          "logical_bytes": 257588816651
+        },
+        "wfc_mix_basename_matches": 712
+      }
+    },
+    "scratch4": {
+      "inventory_lines": 2933,
+      "inventory_gzip_sha256": "efa8786e12bae017c1060e78ed6c3b34b0b264b4a52ee5b240c0a59981007f76",
+      "summary": {
+        "captured_utc": "2026-12-01T03:34:03Z",
+        "counts": {
+          "directories": 58,
+          "errors": 0,
+          "other": 0,
+          "regular_files": 2875,
+          "symlinks": 0
+        },
+        "elapsed_seconds": 4.725,
+        "errors_file": "errors.tsv",
+        "inventory_file": "inventory.jsonl.gz",
+        "large_file_threshold_bytes": 104857600,
+        "large_files_ge_100MiB": 0,
+        "large_over_500MiB": 0,
+        "method": "Python os.scandir + lstat metadata only; no symlink following, file content reads, or payload hashes",
+        "regular_files_by_gid": {
+          "3001": 2875
+        },
+        "regular_files_by_uid": {
+          "3901": 2875
+        },
+        "root": "/scratch4/pclancy3/yi",
+        "status": "COMPLETE",
+        "totals": {
+          "allocated_all_entry_bytes": 403643904,
+          "allocated_file_bytes": 403117056,
+          "logical_bytes": 382958312
+        },
+        "wfc_mix_basename_matches": 0
+      }
+    }
+  },
+  "queue_snapshot": {
+    "captured_utc": "2026-12-01T03:44:20Z",
+    "query": "squeue -u ycao73",
+    "owner_job_rows": 36,
+    "workdirs_in_exact_authorized_roots": 0,
+    "scope": "Only /data/pclancy3/yi and /scratch4/pclancy3/yi; no other owners included in output",
+    "deletion_candidates_cleared": 0
+  }
+}
