@@ -23,18 +23,19 @@ R4 source-native lineage overlay 的 pinned database SHA-256 为 `d033f47913eaf3
 
 | 粒度 | 可核验数量 | 当前可说的内容 | 未闭合部分 |
 |---|---:|---|---|
-| model × task 设计目录 | 44 × 16 = 704 design cells | 这是预期设计空间 | R4 只有 110 coverage rows，来自 32 个非空 model IDs × 12 个 task IDs；594 个设计格没有 coverage row，不能称完整测量矩阵 |
+| model × task 设计目录 | 44 × 16 = 704 design cells | 这是预期设计空间 | R4 只有 110 coverage rows；32 个非空 model IDs × 12 个 task IDs；52 个唯一非空 model×task pairs，另有 16 行 model ID 为空；594 个设计格没有 coverage row。44 个 registry models 中只有 10 个有 64 字符 checkpoint SHA、33 个为空、1 个格式异常。coverage 只代表 coverage metadata，不代表结果。 |
 | R4 lineage | 229 `lineage_results`、16 runs | 存在稀疏 source-native result/run 记录；226 个 object→result links（其中 30 个 figure panels） | 不代表 16 个 run 覆盖或接受了哪些具体论文数值；仍需 exact protocol、attempt、artifact、科学状态 |
-| numeric table cells 的 result pointer | 76 / 227 | Table S3 24、S4 28、S5 24 都能精确连到 R4 result key | R4 中没有这些表格单元的 cell→run link；S3 24 行为 `CONFLICT`，S4/S5 共 52 行为 `PARTIAL`，不能提升为完整证据链 |
+| R4 表格 cell→result objects | 76 | R4 有 S3 24、S4 28、S5 24 个 source-native cell objects | R4 中 0 个表格 cell→run/attempt links。只有 S3 的 24 个可按精确行/列/值候选 crosswalk 到 R1 claim rows：18 `R05_MATCH`、6 `GROUP_RECLASSIFICATION_CONFLICT`。S4/S5 的 52 个对象在 639 行 claim TSV 中没有对应 `sql_item_id`，需先核 manuscript 版本和 label。 |
+| 227 个 numeric claim cells 的 R4 crosswalk | 24 个候选可 crosswalk；其余 203 尚未完成 | R1 claim matrix 中 227 个 numeric cells 当前均为 `PARTIAL`；24 个 S3 可按上述候选对上 | 6 个 S3 conflict 仍保留冲突；S4/S5 52 个结果对象待 claim-ID crosswalk；另 151 个 numeric cells 目前无 R4 table-cell result object。不能按数值相似度推断。 |
 | 其他 numeric table cells | 151 / 227 | 当前 R4 未发现 exact cell→result key | 可从其他 source-native 表补链的候选需逐个核对；不按数值/标签相似度猜测 |
 | R4 publication-cell links 合计 | 196 | 包含 Figure 5 120 + Table S3/S4/S5 的 76 条 | `cell→result` 不自动意味着 `cell→attempt→raw artifact`，也不等于科学结论接受 |
 
-除此以外，R4 现有 639 条 claim inventory 大量标为 MISSING/PARTIAL；Figure 5 的 120 行仍有 24 个 checkpoint SHA 缺项，并保留 12 组固定路径与跨任务 checkpoint hash 冲突。SQL 侧车当前是保留 source-native identity 的 federation，并非一个已经完整归一、覆盖全文所有结果的中心数据库。
+除此以外，R4 的 120 个 Figure 5 result rows 没有 `task_id`/`model_id`；96 行有 SHA（15 个 distinct digest），24 行 SHA 为空。96 个 SHA 中仅 18 个能精确命中 model registry，且落在 3 个 placeholder model IDs；不能据此补齐 120 个单元身份。24 个缺 SHA 的 fixed-sliding 值已有 sidecar 证明 12 组与同标签/seed 的其他列和 fixed-path checkpoint SHA 冲突，保留 `IDENTITY_UNRESOLVED_DIFFERENT_HASHES`。R4 全库只有 3 个 result→run links，均为排除的 MD terminal-failure summary 到 failed runs；没有 publication cell→attempt links。639 行 claim inventory 大量标为 MISSING/PARTIAL。SQL 侧车是保留 source-native identity 的 federation，并非完整归一、覆盖全文所有结果的中心数据库。
 
 ## 继续工作的次序与真正的决策项
 
 1. 将 MB `MODEL_REGISTRY.tsv` 中仍引用旧 `/data` 的同哈希 MD 输入改为可恢复的 archive pointer；完成路径重跑/读取策略记录后，再评估清理这一个 320.7 MB 源副本。旧 clone 其余 19 个大文件先保留。
-2. 将 76 个已有 result pointer 补到各自原始 attempt/输出，并按冲突/部分状态呈现；再为其余 151 个 numeric cells 查找精确 source row。未找到时保留 `MISSING`。
+2. 下一步可安全建立 additive `revision1_s3_cell_source_links_r1` sidecar，只处理 24 个 `Table S3 / tab:profile_coverage` 数值 cells：以 `matrix_id`、`source_object_id`、row/column、submitted SI/table hash `2e65eb40ca03c0b90332ae64998447f453e33acdfeabfe51be8dcc66b8226ab5` 和 cell value 为来源 pin；按 manuscript object key/cell key 连接 R4 `lineage_results.result_key/source_row_key` 及 `result_artifact_links`，核对 24:24 唯一性和 inventory count/value。另 pin R1 claim TSV SHA `8373598837d3525a0702c2be85954ad2335dadd29cb2878b3aff6bc0389072e0`、R4 DB SHA `d033f47913eaf33d61a2ce7b0b0281b90b385d23190890a97f477e2f901896d7`、R02 coverage TSV SHA `16413c0831c45205752384945a80d105647ec7e0043672baa819a95f2de0e3c2`。保留 18 `R05_MATCH` 和 6 `GROUP_RECLASSIFICATION_CONFLICT`，只表述 `INVENTORY_COUNT` 指针，不补模型身份、attempt 或科学接受。再确认 S4/S5 到 639-claim TSV 的 manuscript version/label key，禁止直接按值 join；R4 中 151 个无 table-cell result object 的 numeric cells 要独立找 source row，找不到时保留 `MISSING`。
 3. 对 594 个无 R4 coverage row 的模型×任务设计单元，区分未执行、失败、未收录、协议不兼容和身份未知，不填零或默认完成。
 4. 运行中的 ws8 终态后再核查 input/output 与 workspace 清单；解释 ws6 缺失。之后才考虑移动 workspace 内容。
 5. 主动学习闭环仍需真实事件链 `diagnostic → decision → selected label → retrained checkpoint → matched held-out gain`；当前只有诊断索引和部分运行记录，不能声称 loop 增益已验证。
