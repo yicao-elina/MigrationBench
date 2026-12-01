@@ -6,7 +6,7 @@ This bundle covers only the user's personal Rockfish roots:
 - `/scratch4/pclancy3/yi`
 - `/scratch16/pclancy3/yi`
 
-No other users' directory trees were scanned. Start with the [R31 project and folder map](PROJECT_AND_FOLDER_STATUS_20261201_R31.md) for the post-R2 Scratch16 additions, intercalation audit hierarchy, cross-element checkpoint boundary, and completed read-only MD path-search audit. The [R30 project and storage map](PROJECT_AND_FOLDER_STATUS_20261201_R30.md) remains the dated recursive inventory baseline. The [R2 Git sync receipt](ROCKFISH_CANONICAL_GIT_SYNC_20261201_R2.md) records both current canonical checkout heads, bundle hashes, and the temporary-tool cleanup; the [R1 Git sync receipt](ROCKFISH_CANONICAL_GIT_SYNC_20261201.md) retains the earlier ref and dangling-commit audit. The [R2 direct-child map](scratch16_top_level_r2/README.md) contains metadata and classification for the 329 direct children present at that snapshot; it does not include the three later Scratch16 additions described in R31.
+No other users' directory trees were scanned. Start with the [R32 project and folder map](PROJECT_AND_FOLDER_STATUS_20261201_R32.md) for the reconciled current Scratch16 root listing, canonical Git heads, QMB08 cross-project query, and current cleanup holds. [R31](PROJECT_AND_FOLDER_STATUS_20261201_R31.md) remains the detailed post-R2 audit delta; [R30](PROJECT_AND_FOLDER_STATUS_20261201_R30.md) remains the dated recursive inventory baseline. The [R3 Git sync receipt](ROCKFISH_CANONICAL_GIT_SYNC_20261201_R3.md) records the current canonical checkout heads, bundle hashes and fast-forward verification; R1/R2 receipts retain earlier ref updates. The [R2 direct-child map](scratch16_top_level_r2/README.md) contains the 329 actual children present at that snapshot; R32 reconciles the four later additions.
 
 ## Canonical Scratch16 layout
 
@@ -18,7 +18,7 @@ No other users' directory trees were scanned. Start with the [R31 project and fo
   X-FORCE_data_archive/         Paper 1, DUAL-X, and X-FORCE payloads and SQL indexes
 ```
 
-As verified on 2026-12-01, the canonical Scratch16 checkouts are synchronized to GitHub `main`: MigrationBench `eb50cc99cb55fc191248218ab6df479ad881e2e0` and X-FORCE `47fa8fd825a426daf75c906059644803cce0275e`. Each canonical checkout is clean and has only its `main` branch. The R30 project map and R31 additions are included in MigrationBench `main`; the separate DUAL-X Safe-core source PR was closed as superseded after its evidence was imported and mapped into X-FORCE. R31 is the current directory-map entry point; R30 remains the dated recursive-inventory baseline, not a live inventory.
+As verified on Rockfish 2026-12-01, the canonical checkouts are synchronized to GitHub `main`: MigrationBench `bceb342aa538d557549f1409c00fb1cac60daecf` and X-FORCE `8e7be2d461152a3c2bfcc7a6a2a3c86fd482f18b`. Each checkout is clean and has only its local `main` branch. The R30 project map, R31 delta, current R32 map, and QMB08 evidence query are included in MigrationBench `main`; X-FORCE consumes the same QMB08 contract while preserving its own evidence snapshots. The separate DUAL-X Safe-core source PR was closed as superseded after its evidence was imported and mapped into X-FORCE.
 
 Git holds code, schemas, compact manifests, queries, reports, and reviewable figures. Large runs, trajectories, model weights, hidden-state arrays, and immutable catalog snapshots stay in the personal Scratch16 archives and are linked by path and SHA-256 where verified.
 
