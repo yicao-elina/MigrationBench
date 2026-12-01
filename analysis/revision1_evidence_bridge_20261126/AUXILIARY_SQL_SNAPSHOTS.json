@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "policy": "Independent read-only SQLite snapshots intentionally kept outside the 11-source attachment federation because Rockfish SQLite is at its attachment limit. Use each package’s versioned query file and verify its pinned size and SHA-256.",
+  "policy": "Independent read-only SQLite snapshots intentionally kept outside the 11-source attachment federation because Rockfish SQLite is at its attachment limit. Use each package’s versioned query file and verify its pinned size and SHA-256. Entries distinguish queryable databases from metadata-only catalogs; a registered path does not imply payload completeness or scientific acceptance.",
   "sources": {
     "claim_source_links_20261201_r1": {
       "archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_claim_matrix_snapshots/20261201_r3/panel_source_links_r1.sqlite",
@@ -148,6 +148,44 @@
       "sha256": "3c1c284bd41e91b1448ffec9569988af51a551f159e2e70c50263983196b4728",
       "snapshot_manifest_path": "analysis/foundation_matpes_md_status_sql_r1_20261201/snapshot_manifest.json",
       "snapshot_manifest_sha256": "1cea64a73f57f54e24ad01af712313e6c49db90f590926bcb8b7ae0c695ec608"
+    },
+    "revision1_s4_s5_cell_source_links_r1": {
+      "archive_path": "/scratch16/pclancy3/yi/MigrationBench/analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/revision1_s4_s5_cell_source_links_r1.sqlite",
+      "bytes": 139264,
+      "foreign_key_violations": 0,
+      "query_package": "analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/queries.sql",
+      "quick_check": "ok",
+      "role": "52 existing R4 S4/S5 table cells linked by containment to two TABLE_OBJECT claims; zero TABLE_CELL claim IDs, zero run/attempt links; preserves R4 evidence/science status and archived Overleaf capture boundary.",
+      "row_counts": {
+        "s4_cells": 28,
+        "s5_cells": 24,
+        "claim_cell_ids": 0,
+        "table_object_anchors": 2,
+        "s5_cells_with_output": 12,
+        "s5_cells_without_output": 12
+      },
+      "schema_version": "1",
+      "sha256": "631de0f4701d77d05d451ff203d8b8a4c9f1df56cb404771cafcd722c18c24a9",
+      "snapshot_manifest_path": "analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/snapshot_manifest.json",
+      "snapshot_manifest_sha256": "6877684b5a3cdfe649fc0f50788e79989b1616a455fcb54dfcc9cd0061436608",
+      "source_repo_commit": "0ed803c3c6e5e12e88befb2d881e12e6f81a25e5"
+    },
+    "legacy_path_alias_20261201_r1": {
+      "archive_path": "/scratch16/pclancy3/yi/MigrationBench/analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/revision1_md_fig6_table_s8_20261124/legacy_path_alias_sidecar_20261201/legacy_path_alias.sqlite",
+      "bytes": 20480,
+      "foreign_key_violations": 0,
+      "query_package": "analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/revision1_md_fig6_table_s8_20261124/legacy_path_alias_sidecar_20261201/queries.sql",
+      "quick_check": "ok",
+      "role": "One-row historical source path to verified Scratch16 archive alias; source_path remains historical, no payload copied and no scientific status changed.",
+      "row_counts": {
+        "legacy_path_alias": 1
+      },
+      "schema_version": "1",
+      "sha256": "eeb2131aa6c856653b2438a0a509af007f43765a22f43bbc4e1ebe8750084692",
+      "snapshot_manifest_path": "analysis/rockfish_skipjack_migration_audit_20261121/phase2_data/revision1_md_fig6_table_s8_20261124/legacy_path_alias_sidecar_20261201/SIDECAR_MANIFEST.json",
+      "snapshot_manifest_sha256": "e326d903ce9c2f832ec4dd78bb6c80fee2b76f50f71c4ad122caec69e4b08806",
+      "archive_manifest_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_md_fig6_table_s8_20261124/ARCHIVE_MANIFEST.tsv",
+      "archive_manifest_sha256": "69d857187e3e99f1ed6fc2ca5190b0bbc7032d6287734821e445a1db31a6cdc0"
     }
   }
 }

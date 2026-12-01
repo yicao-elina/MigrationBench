@@ -18,18 +18,23 @@ The `/data` hardlink relationship is captured by `(device=52, inode=393620412)` 
 ## Files and use
 
 - `LEGACY_PATH_ALIASES.tsv`: one path-to-archive mapping row.
+- `legacy_path_alias.sqlite`: query-ready SQLite database with the one exact alias row (mode `0600`; integrity and foreign-key checks recorded in `SIDECAR_MANIFEST.json`).
 - `schema.sql`: standalone SQLite table matching the TSV columns.
 - `queries.sql`: lookup by alias ID, legacy path, or SHA-256.
 - `SIDECAR_MANIFEST.json`: sidecar identity, referenced archive-manifest identity, and file inventory.
 - `SHA256SUMS`: checksums for all sidecar files except this checksum list.
 - `validate_sidecar.py`: checks the one-row contract, field constraints, URI, and checksum list.
 
-To load the TSV into SQLite, run these shell commands from this directory:
+To rebuild the query-ready database from the pinned TSV, run:
 
 ```text
-sqlite3 legacy_path_alias.db < schema.sql
-sqlite3 legacy_path_alias.db ".mode tabs" ".import --skip 1 LEGACY_PATH_ALIASES.tsv legacy_path_alias"
-sqlite3 legacy_path_alias.db < queries.sql
+python3 build_sqlite.py
+```
+
+Then query it read-only, for example:
+
+```text
+sqlite3 -readonly legacy_path_alias.sqlite < queries.sql
 ```
 
 To recover the data on Rockfish, use the `archive_uri` from the sidecar. Run manifests and the existing registry continue to describe the historical `/data` input path used by the jobs; they are not rewritten to claim that the archive path was used at run time.
