@@ -38,6 +38,7 @@
 ```
 
 The two Git repositories are the only canonical code roots. Their data archives are separate, non-Git roots. Campaign workspaces are not duplicate repositories: preserve them in place and connect them to code, models, jobs, results, manuscript objects, and SQL using source IDs, hashes, and manifests. A SQL pointer does not mean that a payload has been physically moved into an archive.
+The current direct-child scan found 108 regular files at the Scratch16 project root. The older R2 snapshot counted 106 there; two later audit artifacts account for the increase: `.retirement_audit_md_path_search.py` (2,062 B) and `.retirement_audit_md_path_search_manifest.tsv` (340,084 B). They are an audit helper and its generated manifest, not 108 interchangeable data sidecars. They remain in place pending repository/reference checks; no payload content was read for this count.
 
 ## Current canonical Git state
 
@@ -94,7 +95,7 @@ The following exact candidate decisions still determine further storage retireme
 3. Retain or retire three exact-duplicate grouped-A2 MD source paths (~1.78 GB); archive equality and current queue checks pass, but a job launched elsewhere could still open an exact source path.
 4. Confirm the authoritative current Overleaf source; the submitted Nov 9 export is pinned, while the live tip is not verified.
 5. Reconcile selectively or keep separate the dirty desktop `Wiley-MigrationBench` copy.
-6. Map the 108 direct-root Scratch16 sidecar files to their owners/references before moving or deleting them.
+6. Map the 108 direct-root loose files, including the new audit helper and manifest, to their owners/references before moving or deleting them.
 
 Keep the active intercalation workspace, legacy catalog snapshots, raw scientific payloads, and unresolved evidence in place until their path, reuse, job, and provenance relations are resolved. The owner can answer the six choices together; no other-owner scan or unverified payload deletion is needed to make this map reviewable.
 
