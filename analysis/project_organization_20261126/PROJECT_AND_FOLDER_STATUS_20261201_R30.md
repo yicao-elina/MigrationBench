@@ -55,6 +55,28 @@ The two Scratch16 canonical checkouts were clean but stale at the R30 baseline. 
 
 Git carries code, small manifests, schemas, SQL queries, reports, and reviewable figures. Large trajectories, checkpoint arrays, model weights, and full path inventories stay in the personal Scratch16 archive, with path/hash manifests. `/data` remains the user's source-data/software workspace; `/scratch4` remains a small active workspace. This pass did not move files out of either root.
 
+## Scratch16 project-family rollup
+
+The R2 direct-child map assigns all 329 direct children to a project family or an unresolved/utility bucket. This is a path-level planning view: the byte and file sums come from the R2 metadata snapshot, and 328 family labels were carried forward without reassessment. Do not read these rows as a fresh payload audit or scientific classification.
+
+| R2 project family | Direct children | Files | Logical bytes (GB, decimal) |
+|---|---:|---:|---:|
+| Cross-element training and replicas | 4 | 3,107 | 892.24 |
+| X-FORCE / DUAL-X active-learning campaign | 1 | 10,348 | 74.23 |
+| Canonical repositories and archives | 4 | 25,285 | 68.45 |
+| MLIP training and MD campaigns | 102 | 26,595 | 55.19 |
+| MigrationBench NEB / DFT campaigns | 31 | 13,450 | 45.70 |
+| FLARE project | 2 | 4,400 | 42.85 |
+| MigrationBench Revision 1 / model evaluations | 34 | 13,625 | 31.25 |
+| Lmax1 diagnostic campaigns | 55 | 47,963 | 25.97 |
+| Shared tools and HPC environment | 16 | 24,724 | 15.54 |
+| PolymerNetwork / generative projects | 25 | 40,683 | 10.80 |
+| Project governance / archives / smoke tests | 9 | 2,032 | 1.49 |
+| X-FORCE / DUAL-X experiments | 17 | 8,544 | 0.60 |
+| Other small, utility, or unresolved families | 29 | 29 | 0.63 |
+
+The major canonical pattern is code in `MigrationBench/` and `X-FORCE/`, with large payloads and SQL catalogs in the matching `*_data_archive/` roots. The cross-element campaigns, `dualx_al_20261129/`, `FLARE/`, and `revision1_migrationbench_runs/` remain separate sibling campaign directories; they are mapped but not yet consolidated under one archive taxonomy.
+
 ## R2 inventory totals
 
 The root rows include the root directory; directory counts include each root. “Logical bytes” sum file sizes. Allocation figures are filesystem metadata and are not a quota reading or a promise of reclaimable space.
