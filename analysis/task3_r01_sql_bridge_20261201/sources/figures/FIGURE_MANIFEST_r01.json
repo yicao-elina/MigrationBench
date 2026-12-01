@@ -1,0 +1,86 @@
+{
+  "figures": [
+    {
+      "claim_boundary": "Fixed and endpoint-only self-relaxed profiles are separate observables. DFT reference warnings are retained in the matrix and caption.",
+      "figure_id": "A1_TIER1_OPERATOR_PROFILES_r01",
+      "grammar": "Plot Atlas timecourse; family median is descriptive and is not a pooled fixed/self statistic",
+      "inputs": {
+        "matrix": {
+          "path": "derived_r01/TIER1_RESULT_MATRIX.tsv",
+          "sha256": "9c5fcfa7fe6e57bf5c1a37cee57d3f86e2f635d21ad60a834536a9a571711ca2"
+        },
+        "profiles": {
+          "path": "derived_r01/TIER1_IMAGE_PROFILES.tsv",
+          "sha256": "431afb77043fee4104ed691c0de0a46eb8645fa3d21458f167fb4f2ed4bb5a4c"
+        }
+      },
+      "model_count": 19,
+      "observables": [
+        "FIXED_PATH_SINGLE_POINT",
+        "SELF_RELAXED_ENDPOINT_ONLY_NEB"
+      ],
+      "paths": [
+        "cr_canonical_gap_to_ql",
+        "cr_canonical_in_gap",
+        "cr_canonical_within_ql"
+      ],
+      "status": "PROVISIONAL_UNTIL_DFT_REFERENCE_GATE"
+    },
+    {
+      "claim_boundary": "Cell colors show model-observable profile maxima/barrier proxies. DFT SCF-warning status and publication boundaries remain in the row matrix.",
+      "figure_id": "A1_TIER1_BARRIER_MATRIX_r01",
+      "grammar": "Separated observable heatmaps with explicit convergence/failure markers; no pooled ranking",
+      "inputs": {
+        "matrix": {
+          "path": "derived_r01/TIER1_RESULT_MATRIX.tsv",
+          "sha256": "9c5fcfa7fe6e57bf5c1a37cee57d3f86e2f635d21ad60a834536a9a571711ca2"
+        },
+        "profiles": {
+          "path": "derived_r01/TIER1_IMAGE_PROFILES.tsv",
+          "sha256": "431afb77043fee4104ed691c0de0a46eb8645fa3d21458f167fb4f2ed4bb5a4c"
+        }
+      },
+      "model_order": [
+        "foundation_agnesi_large",
+        "foundation_agnesi_medium",
+        "foundation_agnesi_medium_density",
+        "foundation_agnesi_small",
+        "foundation_mh0",
+        "foundation_mh1",
+        "foundation_mp0b3",
+        "foundation_mpa0",
+        "foundation_omat0_medium",
+        "foundation_omat0_small",
+        "from_scratch_seed123",
+        "from_scratch_seed234",
+        "from_scratch_seed345",
+        "ft600k_seed123",
+        "ft600k_seed234",
+        "ft600k_seed345",
+        "ftmultit_seed123",
+        "ftmultit_seed234",
+        "ftmultit_seed345"
+      ],
+      "observables": [
+        "FIXED_PATH_SINGLE_POINT",
+        "SELF_RELAXED_ENDPOINT_ONLY_NEB"
+      ],
+      "paths": [
+        "cr_canonical_gap_to_ql",
+        "cr_canonical_in_gap",
+        "cr_canonical_within_ql"
+      ],
+      "status": "PROVISIONAL_UNTIL_DFT_REFERENCE_GATE"
+    }
+  ],
+  "inputs": {
+    "matrix": {
+      "path": "derived_r01/TIER1_RESULT_MATRIX.tsv",
+      "sha256": "9c5fcfa7fe6e57bf5c1a37cee57d3f86e2f635d21ad60a834536a9a571711ca2"
+    },
+    "profiles": {
+      "path": "derived_r01/TIER1_IMAGE_PROFILES.tsv",
+      "sha256": "431afb77043fee4104ed691c0de0a46eb8645fa3d21458f167fb4f2ed4bb5a4c"
+    }
+  }
+}
