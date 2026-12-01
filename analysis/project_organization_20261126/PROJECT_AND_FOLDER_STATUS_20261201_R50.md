@@ -123,6 +123,22 @@ For reuse, DUAL-X should query the MigrationBench campaign/result registry by im
 
 Git histories `master` vs the stored `github/main` ref have no merge base (10 commits unique on one side and 202 on the other by the legacy clone's own refs). A branch merge is therefore not a valid migration method. The repo's two `git status` read errors were for `analysis/figure1_context_method_result_20261002/figure1_nature.py` and `analysis/mace_endpoint_four_model/raw/scratch16/pclancy3/yi/crsb2te3_endpoint_mace_four_model_20260926/runs/FT-MultiT/epmlff_131_unique_200_perturb_a_dx020/attempt_31265125/mace_relaxed.extxyz`; subsequent `lstat` found both as regular files (10,310 B and 8,815 B), so they are not confirmed missing and should not be restored based on that transient status error. The clone remains unchanged. High-value content candidates for selective migration include Task3 NEB, phase1, SHAP, failure attribution, MatPES, Fig6, and Overleaf/camera-ready evidence; model/raw/trajectory/Blender payloads should be hashed and linked to the relevant run before archiving. The full cross-check against current canonical main is not yet complete.
 
+The complete read-only comparison is saved in [the legacy workspace reconciliation package](legacy_workspace_reconciliation_r50/README.md). Of 12,739 expanded paths, 1,889 selected small text/source files are byte-identical at the same path, 934 text/source files have identical content under another main-tree path, 411 same-path text/source files differ, and 582 same-path overlaps were left unhashed because they are binary/raw or otherwise outside the size policy. A further 8,923 paths are absent at the same relative path; that does not prove their scientific content is unique. Image/PDF and large scientific content still needs targeted hashes and lineage checks.
+
+Recommended selective migration order:
+
+| Legacy group | Assessment | Handling |
+|---|---|---|
+| `analysis/task3_endpoint_only_neb/neb_fixed_vs_self_matrix_20261019` and exploratory audit | 2,199 paths / 4.83 GB; 466 raw payloads and 1,613 code/docs/data/manifest-like paths | Review current claims and manifests; PR only compact, supported code/ledgers; archive raw payloads with hashes and run links.
+| `analysis/from_scratch_failure_attribution_20261011` | 1,540 paths / 436 MB, including 1,314 `.extxyz` raw structures | Promote failure taxonomy, manifests and summary tables after claim audit; archive structures with SQL pointers.
+| `analysis/foundation_matpes_pbe_omat_ft_campaign_20261024` | 695 paths / 793 MB | Candidate for model/run registry, provenance and diagnostic summaries; keep raw outputs in archive.
+| `analysis/task2_cross_element_broad_roster_20261003` | 85 paths / 276 MB | Review as provisional diagnostics; do not call it full matrix coverage.
+| `analysis/legacy_fig6_phate_reproduction_20261101` | 101 paths / 351 MB | Retain crosswalk to accepted/current Figure 6 package; migrate only the needed reproducible source and status record.
+| `output/revision1_camera_ready`, `output/overleaf_current_20261107` | 300 / 144 paths; dated manuscript snapshots | Compare against current Overleaf and the manuscript audit; retain version manifest/diff and attributed final assets, not blanket snapshots in Git.
+| Blender/NEB/model/raw payloads | multi-GB figures/scenes/trajectories and checkpoints | Archive after full hashes and run/input/model/job lineage; file extension alone is not disposition evidence.
+
+`results/plots`, the publication MD figure package, phase2 integrator sensitivity and most grouped interlayer outputs are substantially represented in canonical main. The 411 changed text paths cluster in figure/campaign outputs and ledgers; they must be reconciled by evidence status and accepted manuscript use before copying. Branch histories still have no merge base, so normal narrow PRs remain the appropriate migration path. The legacy checkout has not been modified or deleted.
+
 The only remaining high-impact decisions are:
 
 1. Approve or retain the exact three grouped-A2 source files after considering their exact archived duplicates and current-use check.
