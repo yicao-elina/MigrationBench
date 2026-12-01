@@ -1,0 +1,41 @@
+{
+  "manifest_version": 1,
+  "policy": "Catalog cross-project query packages separately from SQLite snapshot inventory; exact identity pointers do not imply result reuse or scientific equivalence.",
+  "bridges": {
+    "task3_r01_to_dualx_checkpoint_identity_r1": {
+      "bridge_status": "EXACT_CHECKPOINT_IDENTITY_ONLY",
+      "repository": "https://github.com/yicao-elina/X-FORCE.git",
+      "repository_commit": "3588d76a597dcc1215c02fa589617a62848fdb1d",
+      "package_path": "xforce/reproducibility/revision1_dualx_20261123/task3_mb_bridge_r1/",
+      "readme_path": "xforce/reproducibility/revision1_dualx_20261123/task3_mb_bridge_r1/README.md",
+      "query_cli": "xforce/reproducibility/revision1_dualx_20261123/task3_mb_bridge_r1/query_task3_mb_bridge.py",
+      "source_pins_path": "xforce/reproducibility/revision1_dualx_20261123/task3_mb_bridge_r1/SOURCE_PINS.json",
+      "source_databases": {
+        "migrationbench_task3_r01": {
+          "path": "/scratch16/pclancy3/yi/MigrationBench/analysis/task3_r01_sql_bridge_20261201/task3_r01_evidence.sqlite",
+          "bytes": 3817472,
+          "sha256": "aae7873fc366da24e03e58a2120aecad62cfbf763c610a44e6979ff7a127aff2",
+          "user_version": 1,
+          "models": 19,
+          "results": 171
+        },
+        "xforce_model_identity_registry": {
+          "path": "/scratch16/pclancy3/yi/X-FORCE/xforce/reproducibility/revision1_dualx_20261123/registry/revision1_dualx.sqlite",
+          "bytes": 1462272,
+          "sha256": "c54bb28b289aea14d79623e4da3ed116823b5517c31a7ac064151950918ed768",
+          "user_version": 9,
+          "models": 23,
+          "runs": 0
+        }
+      },
+      "identity_join": "case-insensitive equality of source-declared checkpoint SHA-256",
+      "query_rows": {"Q1_crosswalk": 19, "Q2_task3_results_on_shared_identities": 90, "Q3_unmatched_dualx_models": 13},
+      "explicit_boundaries": [
+        "Ten exact checkpoint hash matches; nine Task3 models and thirteen DUAL-X registry models have no match.",
+        "The 90 linked rows remain MigrationBench Task3 results, not DUAL-X run rows.",
+        "Task3 fixed-path, self-relaxed IDPP, and self-relaxed MIC results remain separate and retain DFT warning/provisional statuses.",
+        "No DUAL-X figure, claim, publication acceptance, or active-learning gain is linked or inferred."
+      ]
+    }
+  }
+}

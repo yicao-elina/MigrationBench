@@ -88,6 +88,8 @@ The additive [`cross_element_checkpoint_r2`](cross_element_checkpoint_r2/README.
 
 [`AUXILIARY_SQL_SNAPSHOTS.json`](AUXILIARY_SQL_SNAPSHOTS.json) indexes independent read-only snapshots that stay outside the 11-source federation to respect SQLite's attachment limit. Current entries include the R2 owner-only three-root metadata inventory, the normalized PR #10 screen R4, corrected claim-source-link sidecars, and the X-FORCE DUAL-X workspace-manifest SQL index pinned to X-FORCE main `00882591`. Query each source through its own versioned package. The R4 screen database links source row → candidate/frame/run → source MD checkpoint and separately evaluated checkpoint → figure panel and claim evidence; it does not claim DFT completion or DUAL-X gain. The DUAL-X workspace sidecar indexes seven observed workspaces and 65 path/manifest records; it does not infer v14 attempt, figure, claim, or acceptance links.
 
+The separate [`CROSS_PROJECT_SQL_BRIDGES.json`](CROSS_PROJECT_SQL_BRIDGES.json) catalog points to the X-FORCE [Task3 R01 exact-checkpoint query bridge](https://github.com/yicao-elina/X-FORCE/tree/3588d76a597dcc1215c02fa589617a62848fdb1d/xforce/reproducibility/revision1_dualx_20261123/task3_mb_bridge_r1). It joins the Task3 and X-FORCE model identity databases by source-declared checkpoint SHA only. Q1 returns the 19-row MB roster, with 10 exact matches; Q2 returns 90 MB Task3 result rows on those identities; Q3 lists 13 unmatched DUAL-X registry models. The Task3 rows are not DUAL-X runs, and their protocol and scientific status boundaries remain source-native.
+
 ```sh
 python3 analysis/revision1_evidence_bridge_20261126/query_federated.py \
   --sql-file /path/to/read_only_query.sql
