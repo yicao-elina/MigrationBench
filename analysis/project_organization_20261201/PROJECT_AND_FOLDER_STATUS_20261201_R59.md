@@ -34,6 +34,8 @@ R4 source-native lineage overlay 的 pinned database SHA-256 为 `d033f47913eaf3
 
 S4/S5 的 R4 处理产物当前也不能硬接到 639 TSV：S4 的 28 行可指向 `fig5_corrected_input.tsv`（SHA `ee9d43cbb4f6141fb50730a073b25d0a71f6963379ab54614ebe4b17a5019ead`）和 `current_neb_errors.tex`（SHA `2faaab944be402b919b2c05e5225acf1e603ea3add4bdcbd451523ff6f13dd84`），但 manuscript cell label/version 尚未 crosswalk，也没有 attempt；S5 的 24 个 DFT NEB cells 中 12 行有 `neb.out` path/hash（6 个 unique files）、12 行没有现存 output link，全部没有 run link，状态是 12 `PROVISIONAL` / 12 `PROVENANCE_PARTIAL`。Task3 R01 单独有 171 source-result rows、19 models、3 operators/paths；90 行按 checkpoint SHA 命中 R4 中 10/19 模型，但缺 attempt UUID、trajectory/path SHA 和精确 figure-cell link；DFT 参考保留 `COMPLETED_BUT_SCF_WARNING`。这些都是有限子集，不是完整模型矩阵或接受的科学结论。SQL 侧车是保留 source-native identity 的 federation，并非完整归一、覆盖全文所有结果的中心数据库。
 
+R50 failure-mode register 的 7 类信号在审计库里全部是 `AUDIT_SUMMARY_NOT_FAILURE_EVENT`，且 `benefit_status=NOT_ESTABLISHED_IN_AUDIT`。已观察到的 MACE 终止步数、QE 力残差门槛和协议依赖 NEB 结果只能作为这些具体运行的 QC/诊断，不证明它们触发后续选样或提高收益。DUAL-X v14 有 80 个 run rows、414 个设计单元；其单独 X-FORCE run scaffold SQL 的 `runs/predictions/attributions/artifacts` 仍为空。E2 文档界定为回顾性预测有效性，前瞻性 AL 脚本未执行。因此当前仍缺 event-level `diagnostic → acquisition decision → selected label batch → retrain input/checkpoint → matched holdout pair`，不能宣称 active-learning gain。
+
 ## 继续工作的次序与真正的决策项
 
 1. 将 MB `MODEL_REGISTRY.tsv` 中仍引用旧 `/data` 的同哈希 MD 输入改为可恢复的 archive pointer；完成路径重跑/读取策略记录后，再评估清理这一个 320.7 MB 源副本。旧 clone 其余 19 个大文件先保留。
