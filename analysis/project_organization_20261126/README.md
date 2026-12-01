@@ -6,7 +6,7 @@ This bundle covers only the user's personal Rockfish roots:
 - `/scratch4/pclancy3/yi`
 - `/scratch16/pclancy3/yi`
 
-No other users' directory trees were scanned. Start with the [R33 project and folder map](PROJECT_AND_FOLDER_STATUS_20261201_R33.md) for the consolidated project hierarchy, current Git heads, exact-owner `/data` and `/scratch4` inventories, sidecar SQL snapshot, and cleanup holds. [R32](PROJECT_AND_FOLDER_STATUS_20261201_R32.md) and [R31](PROJECT_AND_FOLDER_STATUS_20261201_R31.md) remain time-stamped historical deltas; [R30](PROJECT_AND_FOLDER_STATUS_20261201_R30.md) remains the dated recursive inventory baseline. The [R3 Git sync receipt](ROCKFISH_CANONICAL_GIT_SYNC_20261201_R3.md) is an earlier checkpoint; R33 records the newer R4 heads. The [R2 direct-child map](scratch16_top_level_r2/README.md) contains the 329 actual children present at that snapshot; R32 reconciles the four later additions.
+No other users' directory trees were scanned. Start with the [R34 consolidation delta](PROJECT_AND_FOLDER_STATUS_20261201_R34.md) for the latest verified canonical heads, R5 Scratch16 sync receipts, sidecar transfer cleanup, and remaining decisions. The [R33 project and folder map](PROJECT_AND_FOLDER_STATUS_20261201_R33.md) has the detailed hierarchy and exact-owner `/data` and `/scratch4` inventory; [R32](PROJECT_AND_FOLDER_STATUS_20261201_R32.md) and [R31](PROJECT_AND_FOLDER_STATUS_20261201_R31.md) remain historical deltas; [R30](PROJECT_AND_FOLDER_STATUS_20261201_R30.md) remains the dated recursive inventory baseline. The [R2 direct-child map](scratch16_top_level_r2/README.md) contains the 329 actual children present at that snapshot; R32 reconciles the four later additions.
 
 ## Canonical Scratch16 layout
 
