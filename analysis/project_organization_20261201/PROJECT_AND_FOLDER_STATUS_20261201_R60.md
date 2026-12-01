@@ -1,9 +1,9 @@
 # 三根个人目录的项目层级与整理状态 — R60
 
-**记录时间：** 2026-12-01 16:13 UTC
+**记录时间：** 2026-12-01 16:43 UTC
 
 **范围：** 仅 `/data/pclancy3/yi`、`/scratch4/pclancy3/yi`、`/scratch16/pclancy3/yi` 这三条用户个人根目录及其已授权项目索引；不遍历其他用户目录或整个挂载点。
-**依据：** R57、R58、R59，PR #100 / PR #39 合并信息，以及 Scratch16 canonical sync R32 / R20 receipts。旧报告保留各自时间点，本文是增量状态图，不重写旧记录。
+**依据：** R57、R58、R59，PR #100–#102 / PR #39 合并信息，以及 Scratch16 canonical sync R32 / R20 receipts。旧报告保留各自时间点，本文是增量状态图，不重写旧记录。
 
 ## 三根目录的职责和快照边界
 
@@ -30,6 +30,8 @@ R58 使用的三根 inventory 是 Rockfish `login02` 在 **2026-12-01 09:53:13�
 | `/scratch16/pclancy3/yi` | 246,336 | 41,467 | 1,273 | 1,438,564,855,420 | R2 早于 cross-element move、后续 Git 和文件操作；旧目录大小不能重复计为当前副本 |
 
 该 inventory 只用 `lstat` 记录目录项，不读取普通文件内容或跟随 symlink。R59 记载 `/data` 后续只删除了明确列出的 44 个 E1 重复文件；不从 R2 总量推算删除后的全根统计。逻辑字节、inode 分配估算和 quota 变化是不同量。
+
+R60 曾尝试一次新的三根 metadata-only `scandir`/`lstat` refresh：约 **2026-12-01 16:18–16:43 UTC**，仅按 `/data/pclancy3/yi` → `/scratch4/pclancy3/yi` → `/scratch16/pclancy3/yi` 顺序访问这三条 allowlist roots；不跟随 symlink、不读或 hash payload。到 25 分钟截止时没有收到任何 per-root JSON summary。login02 上扫描进程曾处于 D/I/O-wait，观察到 CPU 累计 28 秒；截至 16:43:36 UTC 原 PID 已不存在，SSH 会话以无输出退出。故本轮 refresh 没有可发布的新根级计数：`/data` 没有已交付的完成摘要，`/scratch4` 和 `/scratch16` 没有已交付的扫描结果；权限拒绝数未知，不能写成 0。R2 仍是最近的完整、可复核 snapshot，以上 R2 数值不因这次 partial attempt 改写。
 
 ## Scratch16 项目层级
 
@@ -58,12 +60,12 @@ R58 使用的三根 inventory 是 Rockfish `login02` 在 **2026-12-01 09:53:13�
 
 ## Canonical Git refs 与 Scratch16 receipts
 
-| 仓库 | 当前 GitHub `main` 与 Scratch16 HEAD | Rockfish 验收 receipt | 同步状态 |
+| 仓库 | 当前 GitHub `main` | 直接核验的 Scratch16 HEAD | Rockfish 验收 receipt / 状态 |
 |---|---|---|---|
-| MigrationBench | `0ed803c3c6e5e12e88befb2d881e12e6f81a25e5`，PR #100 | `/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/canonical_mainline_sync_20261201_r32/ROCKFISH_SYNC_RECEIPT_R32.json` | R32 记录 verified bundle、fast-forward only、clean `main`、local/origin HEAD 与 tree 相符；PR `test-and-audit` 成功 |
-| X-FORCE | `a1a9ccc1fdbfe066083cfc500fd894d479cd3e5c`，PR #39 | `/scratch16/pclancy3/yi/X-FORCE_data_archive/storage_audits/canonical_mainline_sync_20261201_r20/ROCKFISH_SYNC_RECEIPT_R20.json` | R20 记录 PR #38/#39 后 verified bundle、fast-forward only、clean `main`；PR #39 guardrails 成功，并 pin MB `0ed803c3…` |
+| MigrationBench | `7cd0e23165d5191f0900ffdceaad0c940e3c6c7c`，tree `58cb156d4783f8483eaa6d1aac3c3557d9275978`，PR #102（含 #100/#101） | `0ed803c3c6e5e12e88befb2d881e12e6f81a25e5` | R32 receipt 在 `/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/canonical_mainline_sync_20261201_r32/ROCKFISH_SYNC_RECEIPT_R32.json` 证明 PR #100 后曾 clean/synced 到 `0ed803c3…`; 当前 Rockfish checkout 仍 clean `main` 但落后 GitHub main 的 #101/#102，需后续 verified fast-forward receipt |
+| X-FORCE | `a1a9ccc1fdbfe066083cfc500fd894d479cd3e5`，tree `770ed7690cff82d9eee173f65bf48257d14d1a6f`，PR #39 | `a1a9ccc1fdbfe066083cfc500fd894d479cd3e5` | R20 receipt 在 `/scratch16/pclancy3/yi/X-FORCE_data_archive/storage_audits/canonical_mainline_sync_20261201_r20/ROCKFISH_SYNC_RECEIPT_R20.json` 记录 PR #38/#39 后 verified bundle、fast-forward only、clean `main`；PR #39 guardrails 成功。该 main 的 MB reuse-guide pin 仍是 PR #100 `0ed803c3…`，需要后续 additive X-FORCE 更新到新 MB main `7cd0e231…` |
 
-R32/R20 的 transfer bundles、bundle SHA-256、目标 tree、旧 HEAD 和连接性检查均写在对应 receipts。它们证明这些时间点的两个 Scratch16 canonical checkouts 与各自 GitHub `main` 对齐；不证明非 Git campaign 完整、科学结果被接受或全站 workspace 没有其他内容。
+Rockfish `git/2.42.0` 只读核对显示两个 checkout 都是 clean `main...origin/main`；MB 的本地/remote-tracking HEAD 仍为 `0ed803c3…`，X-FORCE 为 `a1a9ccc1…`。R32/R20 bundle、SHA-256、目标 tree、先前 HEAD 和连接性检查均在各自 receipts。R32 是 MB 在 PR #101/#102 前最后一次 sync，不应引用来声称 checkout 已包含这些 PR；这份状态只标识 stale checkout 与待做 sync。Receipts 不证明非 Git campaign 完整、科学结果被接受或全站 workspace 没有其他内容。
 
 ## Manuscript source identity boundary
 
@@ -81,7 +83,7 @@ A separate read-only Overleaf capture pinned `main` at `de5adab0f53f0161878d12eb
 | 根/层 | 已整理到的状态 | 保留 / 未完成边界 | 下一步 |
 |---|---|---|---|
 | `/data`：旧 X-FORCE checkout | R57 对 E1/E3 archive 候选 561 个文件做精确源端 SHA 对账；R59 删除 E1 44 个文件（678,929,792 logical B），保留 Rockfish receipt 与 X-FORCE PR #38 SQLite cleanup ledger | E3 517 个文件（1,945,876,707 B）仍 HOLD：虽同 archive SHA，job/restart 关系未闭合。旧 `.git` 两个 staged WFC blobs 合计约 9.84 GB、未入 archive，继续保留 | 先查 E3 job/重启与源路径使用；决定 staged WFC blobs 如何归档前不删旧 `.git` |
-| `/data`：旧 MigrationBench checkout | 13 个小型 untracked 项已逐项审阅；未发现独有可直接合入主线的提交 | 19 个 >10 MB 候选没有 exact path+size manifest 命中且未重哈希，保留。另一个 320,656,648 B 轨迹已 exact path/size/SHA 命中 archive，但 canonical `MODEL_REGISTRY.tsv` 仍引用旧 `/data` 路径 | 先把 registry 改成可恢复的 archive pointer，记录读取/重跑策略，再评估该精确源路径；不要删除整个旧 clone |
+| `/data`：旧 MigrationBench checkout | 13 个小型 untracked 项已逐项审阅；未发现独有可直接合入主线的提交。PR #102 增加一个 `shared_initial_structure` 路径别名，指向可恢复的集中 archive URI，320,656,648 B、SHA 与 manifest 匹配 | 19 个 >10 MB 候选没有 exact path+size manifest 命中且未重哈希，保留。Alias sidecar 保留历史 `source_path`，并未改写 archive manifest、run manifest 或 `MODEL_REGISTRY.tsv`；旧 clone 不可整体删除 | 后续查询可用 alias URI 恢复输入；如要改 registry/manifest，另做可审查 provenance 更新并明确它是恢复位置，不是历史作业的实际路径 |
 | `/scratch4` | Cr-Sb₂Te₃ (`2.Cr-Sb2Te3`) 与 WSe₂ (`3.WSe2`) 辅助目录已纳入三根 inventory；R2 约 382.96 MB 逻辑路径字节 | 不并入 MB/X-FORCE data archives；R58 未发现独立 canonical Git 主线需要合入 | 保持原项目边界；只有在出现可复现映射与明确重复证据时再评估迁移 |
 | `/scratch16`：cross-element | 两个 `cross_element_generalization_*` 大目录按同文件系统 move receipt 迁入 MB archive；旧名称是兼容 symlink，不计为第二份副本 | 迁移核验基于 move receipt 与目录 metadata，不是对每个 payload 新算 hash | 保留兼容链接；将归档路径/manifest 用于后续检索 |
 | `/scratch16`：DUAL-X workspace | R57/R58/R59 将 `ws1–ws8` 作为独立 workspace map；R59 15:22 UTC owner-only Slurm 快照见 `ws8/omat0_ft` array `33370192_[3-5]` RUNNING、`_[0-2]` COMPLETED；workspace `ws6` 缺失 | scheduler 是有时间戳的观察，不代表此刻状态；活动输出不可移动。14:20 metadata / 14:43 Slurm 记录分表，不推断 row-level 结果关系 | 等 ws8 所有作业终态后再核对输入/输出和路径；解释/补记 ws6 缺口，之后才讨论 workspace 归档 |
@@ -101,7 +103,7 @@ MigrationBench PR #100 新增独立 `revision1_s3_cell_source_links_r1` sidecar�
 - 24 个链接全部到 R4 inventory-count result 与 R02 source row；R05 比较有 18 个 `R05_MATCH` 和 6 个 `GROUP_RECLASSIFICATION_CONFLICT`（`scratch_legacy` 分组不等同于 R05 的两组）。
 - 24 个 claim rows 仍为 `PARTIAL`；`run_attempt_linkage=NOT_LINKED`、`scientific_acceptance=NOT_ASSESSED`。这证明表格 inventory 来源链接，不证明模型结果、实验 attempt 或科学接受。
 
-R59 记录的 Table S4 / S5 结果对象应与 Table S3 的 24-cell link 分开看。S4 的 28 个对象有处理输入引用，但 manuscript cell label/version 到 claim inventory 的 cell-level key 与 attempt link 未闭合。S5 有 24 个 DFT NEB cells、0 个 run/attempt links：12 行链接至 6 个唯一 `neb.out` 文件，12 行无现存 output link；状态为 12 `PROVISIONAL`、12 `PROVENANCE_PARTIAL`。可能存在的 `TABLE_OBJECT` 容器级 crosswalk 不等于数值 cell→source row→attempt 链；这里仍将细粒度 publication cell lineage 标为 unresolved，不能按相似值补链或提升状态。
+PR #101 随后新增独立 `revision1_s4_s5_cell_source_links_r1` sidecar（SQLite SHA-256 `631de0f4701d77d05d451ff203d8b8a4c9f1df56cb404771cafcd722c18c24a9`，139,264 bytes，`quick_check=ok`、FK violations 0）。它为 52 个既有 R4 cell objects 增加唯一 `TABLE_OBJECT` containment anchors：S4 28、S5 24；claim-cell IDs 为 0、result→run/attempt links 为 0。S4 的 28 个对象仍为 `PROVISIONAL` 且没有 R4 `OUTPUT` artifact。S5 有 24 个 DFT NEB cells：12 行链接至 6 个唯一 `neb.out` 输出，12 行无 linked output；状态为 12 `PROVISIONAL`、12 `PROVENANCE_PARTIAL`。因此 container-level crosswalk 已有，但 52 个 publication cell→claim-cell/source row→attempt 的细粒度链仍未闭合；不能按相似值补键或提升科学状态。
 
 整体数据库仍是版本化 source-native SQLite snapshots、sidecars 与 federation，不是已经归一并覆盖全文的单一数据库。R59 的 639 行 claim inventory 仍为 13 `TRACEABLE` / 313 `PARTIAL` / 313 `MISSING`；227 个 numeric table cells 都是 `PARTIAL`。S3 sidecar 没有提升这些状态。R59 的模型空间为 44×16=704 个设计 cells；R4 的 110 条 coverage rows 只形成 52 个唯一非空 model×task pairs，不能把 coverage rows 当作完成测量。DUAL-X v14 的 414 个 design cells 和 80 个 run rows 也不是完整模型结果矩阵。现有失败模式审阅没有闭合 `diagnostic → decision → selected label → retrain → matched holdout gain` 的事件链。
 
@@ -109,14 +111,16 @@ R59 记录的 Table S4 / S5 结果对象应与 Table S3 的 24-cell link 分开�
 
 ## 有序下一步
 
-1. 完成旧 MigrationBench clone 中那条 320.7 MB 数据路径的 registry/archive-pointer 修正与恢复策略，再评估单路径清理；E3 和 WFC blobs 继续 HOLD。
-2. 等 DUAL-X ws8 终态后做 workspace-level manifest/output reconciliation，解释 ws6 缺失，再移动或归档非活动内容。
-3. 对 grouped-A2 三个源副本补 exact-path 使用/恢复核对与逐项 receipt；不删除历史 provenance 记录。
-4. 将全稿 claim / figure-panel / table-cell 逐项连接到固定 manuscript revision、source snapshot、模型/输入、evaluation attempt、raw/derived artifact hash 与处理版本；无证据行保持 MISSING/PARTIAL。
-5. 补齐 MB model×task 的设计、attempt、metric、失败和未执行状态；区分 coverage metadata 与实际观测，不能补零或推定完成。
-6. 以 checkpoint SHA 建立 MB→DUAL-X identity bridge，再按 task/protocol/input/attempt 判断是否能复用结果；保留 unmatched/conflict，不把模型同一性当作结果等价。
-7. 将诊断、采集决策、选中标签、重训 checkpoint 与匹配 holdout outcome 记录成可审计事件链；在闭环数据存在前不声称主动学习增益。
-8. 仅在恢复、path-use、owner scope、科学 status 和逐项收据完整时清理其他大型候选；逻辑字节不作为 quota 释放证据。
+1. 用 verified bundle/fast-forward 将 Scratch16 MigrationBench 从 R32 的 `0ed803c3…` 同步到 GitHub main `7cd0e231…`，记录新的 Rockfish receipt；此报告不修改远端 checkout。
+2. 更新 X-FORCE reuse guide 的 MB current-main pin 到 `7cd0e231…`，以 additive PR 保持历史 source snapshots 不变，并同步 Rockfish X-FORCE checkout/receipt。
+3. 将 PR #102 的 320.7 MB 历史输入 alias 用于可恢复定位；如要改写 `MODEL_REGISTRY.tsv` 或 run manifest，另行审阅并明确保留历史 source path 与归档恢复 URI 的区别。E3 和 WFC blobs 继续 HOLD。
+4. 等 DUAL-X ws8 终态后做 workspace-level manifest/output reconciliation，解释 ws6 缺失，再移动或归档非活动内容。
+5. 对 grouped-A2 三个源副本补 exact-path 使用/恢复核对与逐项 receipt；不删除历史 provenance 记录。
+6. 将全稿 claim / figure-panel / table-cell 逐项连接到固定 manuscript revision、source snapshot、模型/输入、evaluation attempt、raw/derived artifact hash 与处理版本；无证据行保持 MISSING/PARTIAL。
+7. 补齐 MB model×task 的设计、attempt、metric、失败和未执行状态；区分 coverage metadata 与实际观测，不能补零或推定完成。
+8. 以 checkpoint SHA 建立 MB→DUAL-X identity bridge，再按 task/protocol/input/attempt 判断是否能复用结果；保留 unmatched/conflict，不把模型同一性当作结果等价。
+9. 将诊断、采集决策、选中标签、重训 checkpoint 与匹配 holdout outcome 记录成可审计事件链；在闭环数据存在前不声称主动学习增益。
+10. 仅在恢复、path-use、owner scope、科学 status 和逐项收据完整时清理其他大型候选；逻辑字节不作为 quota 释放证据。
 
 ## 可复核路径
 
@@ -125,5 +129,7 @@ R59 记录的 Table S4 / S5 结果对象应与 Table S3 的 24-cell link 分开�
 - R58 inventory rollup：[个人根一级目录 TSV](root_level_rollup_r58/PERSONAL_ROOTS_TOP_LEVEL_R2.tsv)；扫描数据库与查询见 [R2 inventory bundle](../project_organization_20261126/scoped_personal_inventory_20261201_r2/README.md)。
 - R59 旧副本核验：[E1/E3 hash audit](e1_e3_archive_hash_audit_r57/FILE_HASH_AUDIT.tsv)、[旧 MB 大文件清单](legacy_mb_clone_r2/OLD_MIGRATIONBENCH_CLONE_LARGE_FILES.tsv)。Rockfish 删除回执/44 行 manifest 位于 `/scratch16/pclancy3/yi/X-FORCE_data_archive/storage_audits/legacy_checkout_cleanup_20261201_E1/`。
 - PR #100 S3 sidecar：[README](../revision1_evidence_bridge_20261126/revision1_s3_cell_source_links_r1/README.md)、[queries](../revision1_evidence_bridge_20261126/revision1_s3_cell_source_links_r1/queries.sql)、[snapshot manifest](../revision1_evidence_bridge_20261126/revision1_s3_cell_source_links_r1/snapshot_manifest.json)。
+- PR #101 S4/S5 sidecar：[README](../revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/README.md)、[queries](../revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/queries.sql)、[snapshot manifest](../revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/snapshot_manifest.json)。
+- PR #102 historical input alias sidecar：[README](../rockfish_skipjack_migration_audit_20261121/phase2_data/revision1_md_fig6_table_s8_20261124/legacy_path_alias_sidecar_20261201/README.md)、[TSV](../rockfish_skipjack_migration_audit_20261121/phase2_data/revision1_md_fig6_table_s8_20261124/legacy_path_alias_sidecar_20261201/LEGACY_PATH_ALIASES.tsv)。
 - Scratch16 MB R32 receipt：`/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/canonical_mainline_sync_20261201_r32/ROCKFISH_SYNC_RECEIPT_R32.json`。
 - Scratch16 X-FORCE R20 receipt：`/scratch16/pclancy3/yi/X-FORCE_data_archive/storage_audits/canonical_mainline_sync_20261201_r20/ROCKFISH_SYNC_RECEIPT_R20.json`。
