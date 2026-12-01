@@ -1,7 +1,51 @@
 {
   "manifest_version": 1,
-  "policy": "Independent read-only SQLite snapshots intentionally kept outside the 11-source attachment federation because Rockfish SQLite is at its attachment limit. Use each package’s versioned query file and verify its pinned size and SHA-256.",
+  "policy": "Independent read-only SQLite snapshots intentionally kept outside the 11-source attachment federation because Rockfish SQLite is at its attachment limit. Use each package\u2019s versioned query file and verify its pinned size and SHA-256.",
   "sources": {
+    "claim_source_links_20261201_r1": {
+      "archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_claim_matrix_snapshots/20261201_r3/panel_source_links_r1.sqlite",
+      "bytes": 184320,
+      "foreign_key_violations": 0,
+      "query_package": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r1/queries.sql",
+      "quick_check": "ok",
+      "role": "Historical R1 sidecar retained for audit; superseded by R2 because registry-row grain, run/attempt linkage semantics, and deterministic 0600 build mode were corrected.",
+      "schema_version": "r1",
+      "sha256": "eaa5dbe61935bde242b87cbcd910ca7c368896635c41c65e986b47807420bacc",
+      "snapshot_manifest_path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r1/snapshot_manifest.json",
+      "snapshot_manifest_sha256": "0fc53f84605ced6a9319fb1cb4d0c517b6979a697a71694c245f7b1e1756de1f"
+    },
+    "claim_source_links_20261201_r2": {
+      "archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_claim_matrix_snapshots/20261201_r4/panel_source_links_r2.sqlite",
+      "bytes": 184320,
+      "foreign_key_violations": 0,
+      "query_package": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/queries.sql",
+      "quick_check": "ok",
+      "role": "Corrected isolated read-only sidecar: 13 panel-registry rows (may be ranges) plus 30 Fig.4/R05 summary slots; claim inventory links are NOT_LINKED to run/attempt; scientific acceptance not assessed",
+      "schema_version": "r2",
+      "sha256": "9d88d61477e20c3685d8dead8e54f549ef3fa1fc703956c2994f06bd6f626792",
+      "snapshot_manifest_path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/snapshot_manifest.json",
+      "snapshot_manifest_sha256": "28871d173a380b88dabe3968dc60a4d621af4940b9322d80b1ec85f875453f4c"
+    },
+    "dualx_workspace_index_20261201_r1": {
+      "bytes": 364544,
+      "foreign_key_violations": 0,
+      "path": "/scratch16/pclancy3/yi/X-FORCE/xforce/reproducibility/revision1_dualx_20261123/workspace_index_20261201/workspace_index_r1.sqlite",
+      "query_package": "xforce/reproducibility/revision1_dualx_20261123/workspace_index_20261201/queries.sql",
+      "quick_check": "ok",
+      "role": "X-FORCE ws1-ws8 metadata/manifest index; 7 observed workspaces, ws6 missing, zero payload hashes; no inferred v14 run, attempt, figure, claim, or scientific acceptance links.",
+      "row_counts": {
+        "manifest_field": 456,
+        "workspace": 8,
+        "workspace_expectation": 8,
+        "workspace_record": 65
+      },
+      "schema_version": "1",
+      "sha256": "242a960e09c66cda5cc1099f07389e41dd8570c29732b3545a9ee50e6973642d",
+      "snapshot_manifest_path": "xforce/reproducibility/revision1_dualx_20261123/workspace_index_20261201/SNAPSHOT_MANIFEST.json",
+      "snapshot_manifest_sha256": "5a96133436b63cf8895579d1dfa29261477fe575904ae3b7d8f3815d474dc71a",
+      "source_repo": "X-FORCE",
+      "source_repo_commit": "0088259125e76148291e109f027a50287a96cd4f"
+    },
     "personal_root_inventory_r1": {
       "archive_manifest_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261126_r1/SNAPSHOT_MANIFEST_R1.json",
       "archive_receipt_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261126_r1/ROCKFISH_ARCHIVE_RECEIPT_R1.json",
@@ -15,6 +59,18 @@
       "schema_version": "r1",
       "sha256": "712125e415b6e646f4c27a4971a62e1ffe0afddd182b821cc9068c7749405971",
       "snapshot_manifest_sha256": "d8ac00c28d0149082f8361eb92e798db82f3ed9c567d147386d01ff4031c1427"
+    },
+    "personal_root_inventory_r2": {
+      "archive_manifest_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_r2/SNAPSHOT_MANIFEST_R2.json",
+      "bytes": 518832128,
+      "foreign_key_violations": 0,
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_r2/scoped_personal_root_inventory_r1.sqlite",
+      "query_package": "analysis/project_organization_20261126/scoped_personal_inventory_20261201_r2/queries.sql",
+      "quick_check": "ok",
+      "role": "Fresh sequential metadata-only inventory of exactly /data/pclancy3/yi, /scratch4/pclancy3/yi, and /scratch16/pclancy3/yi; not atomic, not a quota report, no sibling-owner paths scanned.",
+      "schema_version": "r2",
+      "sha256": "496a801ddb9b9b95af8198bede57ac3427abba9cc77ce258062eacbedc42eb4d",
+      "snapshot_manifest_sha256": "aa14ad804e14fd1be296817a92d9d97b0b964984964eb242b73e8acb2263a919"
     },
     "pr10_screen_r4": {
       "archive_manifest_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_pr10_screen_snapshots/20261126_r4/snapshot_manifest.json",
@@ -43,30 +99,6 @@
       "schema_version": "r4",
       "sha256": "35eccb46790ff1d576d8598bade50cff4e1051e1e4b858bb19f8d1a5fa8540ec",
       "source_commit": "19708d74d14103832e4f86b51b8b5d8875175cc3"
-    },
-    "claim_source_links_20261201_r1": {
-      "archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_claim_matrix_snapshots/20261201_r3/panel_source_links_r1.sqlite",
-      "bytes": 184320,
-      "foreign_key_violations": 0,
-      "query_package": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r1/queries.sql",
-      "quick_check": "ok",
-      "role": "Historical R1 sidecar retained for audit; superseded by R2 because registry-row grain, run/attempt linkage semantics, and deterministic 0600 build mode were corrected.",
-      "schema_version": "r1",
-      "sha256": "eaa5dbe61935bde242b87cbcd910ca7c368896635c41c65e986b47807420bacc",
-      "snapshot_manifest_path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r1/snapshot_manifest.json",
-      "snapshot_manifest_sha256": "0fc53f84605ced6a9319fb1cb4d0c517b6979a697a71694c245f7b1e1756de1f"
-    },
-    "claim_source_links_20261201_r2": {
-      "archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_claim_matrix_snapshots/20261201_r4/panel_source_links_r2.sqlite",
-      "bytes": 184320,
-      "foreign_key_violations": 0,
-      "query_package": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/queries.sql",
-      "quick_check": "ok",
-      "role": "Corrected isolated read-only sidecar: 13 panel-registry rows (may be ranges) plus 30 Fig.4/R05 summary slots; claim inventory links are NOT_LINKED to run/attempt; scientific acceptance not assessed",
-      "schema_version": "r2",
-      "sha256": "9d88d61477e20c3685d8dead8e54f549ef3fa1fc703956c2994f06bd6f626792",
-      "snapshot_manifest_path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/snapshot_manifest.json",
-      "snapshot_manifest_sha256": "28871d173a380b88dabe3968dc60a4d621af4940b9322d80b1ec85f875453f4c"
     }
   }
 }
