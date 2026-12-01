@@ -32,6 +32,10 @@ The full MigrationBench central provenance catalog remains an immutable 2026-11-
 - `lmax1_failure_retry_r1/`: QLM01–QLM07 and a source-pinned event-level sidecar for Tier-1, retry, perturbation, and Tier-2 diagnostic collector rows. It preserves the ten missing retry variants and all 90 `PENDING_G3_11` gates and does not claim active-learning benefit.
 - `neb_dft/`: 24 Table S5 cell/output recheck rows and the issue/gap register. Its query source is QL25–QL26 in R4.
 
+## Task3 TIER1 R01 result bridge
+
+`analysis/task3_r01_sql_bridge_20261201/` contains a separate, hash-pinned SQLite bridge for the compact 171-row Task3 R01 result matrix and its per-image profile TSV. It preserves the fixed-path, self-relaxed IDPP, and self-relaxed MIC-linear operators, all source-declared claims and statuses, and the provisional DFT SCF-warning boundary. It is one campaign subset, not the full MigrationBench matrix; run/job records do not contain attempt UUIDs, figure links are manifest-scope only, and the profile TSV has no rows for twelve explicit failure records. The release/local/Rockfish validation-report path-only variant is preserved with both hashes. Use its dedicated read-only query IDs `QTC01`–`QTC10`; this source is intentionally not added to the existing federated attachment list.
+
 ## One read-only SQL entry point
 
 `query_federated.py` opens the immutable central catalog as SQLite `main`, attaches R4, the manifest sidecar, DUAL-X v14, the MB15 model-grain coverage snapshot, the MD15 attempt-lineage audit, the Figure 5 source-cell snapshot, the learning-loop audit index, the claim matrix snapshot, the cross-element inventory, and the Lmax1 event sidecar with URI `mode=ro`, checks exact pinned file sizes and SQLite `user_version`s, and exposes every table/view through source-prefixed temporary views (`central__*`, `r4__*`, `sc__*`, `dx__*`, `mb15__*`, `md15a__*`, `fig5__*`, `learning_review__*`, `claim_matrix__*`, `cross_element__*`, `lmax1__*`). The central snapshot stays at the 2026-11-24 release. Source-native IDs are intentionally kept separate.
