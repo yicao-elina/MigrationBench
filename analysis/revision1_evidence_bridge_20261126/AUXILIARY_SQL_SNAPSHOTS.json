@@ -186,6 +186,47 @@
       "snapshot_manifest_sha256": "e326d903ce9c2f832ec4dd78bb6c80fee2b76f50f71c4ad122caec69e4b08806",
       "archive_manifest_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_md_fig6_table_s8_20261124/ARCHIVE_MANIFEST.tsv",
       "archive_manifest_sha256": "69d857187e3e99f1ed6fc2ca5190b0bbc7032d6287734821e445a1db31a6cdc0"
+    },
+    "neb_data_infra_reconciliation_r1": {
+      "archive_path": "/scratch16/pclancy3/yi/MigrationBench/analysis/neb_data_infra_reconciliation_r1/neb_data_infra_reconciliation_r1.sqlite",
+      "bytes": 1429504,
+      "foreign_key_violations": 0,
+      "query_package": "analysis/neb_data_infra_reconciliation_r1/queries.sql",
+      "quick_check": "ok",
+      "role": "Compact read-only reconciliation of committed, working-tracked, and untracked updated NEB JSON variants; preserves 45 rows per variant, 15 exact QE file identity links, 5 reconstructed input records, unresolved README count and metadata-tally conflicts; scientific validation NOT_ASSESSED.",
+      "row_counts": {
+        "source_variant": 3,
+        "calculation_record": 135,
+        "record_comparison": 135,
+        "record_field_difference": 20,
+        "source_metadata_difference": 7,
+        "input_locator": 2410,
+        "r1_qe_artifact": 15,
+        "r1_qe_identity_bridge": 45,
+        "reconstruction_artifact": 5,
+        "reconciliation_note": 3
+      },
+      "schema_version": "1",
+      "sha256": "1d88d412ea3e0be8a61c6e46039bf2dc54e1854a69a66ccabc72a8d42b7be736",
+      "snapshot_manifest_path": "analysis/neb_data_infra_reconciliation_r1/neb_data_infra_reconciliation_r1.manifest.json",
+      "snapshot_manifest_sha256": "ada8c6a7cc7eacb37ce6f2d2da8c061ff38aa04b837f7e278f3137bc336e6aca",
+      "source_repo": "neb_data_infra",
+      "source_repo_commit": "2c3e46adf17e3c17b0e7695dfbfb330809635827",
+      "source_variants": {
+        "COMMITTED_HEAD": {
+          "rows": 45,
+          "sha256": "09e571828271a81ebcdedc013b434a194243b6f3f60e68c641bc347af2e30e7a"
+        },
+        "WORKING_TRACKED": {
+          "rows": 45,
+          "sha256": "0e11b08022e5c6a8af863bf0ac728996762110b81d54ecef8b57563282f62052"
+        },
+        "UNTRACKED_UPDATED": {
+          "rows": 45,
+          "sha256": "f11208b25bc536259d4709ff6d9ef0e8b7a360561cacc97fb2ceb4f1fe8e1237"
+        }
+      },
+      "source_boundary": "Metadata/summary rows only; full JSON arrays, raw QE payloads, and untracked tutorial outputs remain in the source directory; exact byte identity does not establish convergence or paper acceptance."
     }
   }
 }
