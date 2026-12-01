@@ -178,7 +178,7 @@ def builtin_sql(query_id):
     elif family == "QCE" and 6 <= number <= 9:
         source_file = HERE / "claim_matrix_r3" / "queries.sql"
     elif family == "QCE" and number >= 10:
-        source_file = HERE / "claim_source_link_overlay_r1" / "queries.sql"
+        source_file = HERE / "claim_source_link_overlay_r2" / "queries.sql"
         alias = "claim_source_links"
     content = source_file.read_text()
     marker = re.compile(r"^\s*--\s*{}\d+\s*:".format(re.escape(family)), re.I | re.M)
