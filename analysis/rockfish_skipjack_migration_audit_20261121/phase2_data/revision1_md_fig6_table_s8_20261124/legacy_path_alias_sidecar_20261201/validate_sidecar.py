@@ -4,6 +4,7 @@
 import csv
 import hashlib
 import json
+import stat
 import sqlite3
 from pathlib import Path
 
@@ -60,6 +61,7 @@ def main():
     assert database.stat().st_size == database_info["bytes"]
     assert hashlib.sha256(database.read_bytes()).hexdigest() == database_info["sha256"]
     assert database_info["mode"] == "0600"
+    assert stat.S_IMODE(database.stat().st_mode) == 0o600
     with sqlite3.connect(f"file:{database}?mode=ro", uri=True) as connection:
         assert connection.execute("PRAGMA quick_check").fetchone()[0] == "ok"
         assert connection.execute("PRAGMA foreign_key_check").fetchall() == []

@@ -10,7 +10,7 @@ Only these personal subtrees are in scope: `/data/pclancy3/yi`, `/scratch4/pclan
 |---|---|---|
 | `/data/pclancy3/yi` | Historical inputs, prior checkouts, run outputs, and cleanup candidates | Retain source-native records and unresolved candidates. A path alias to an archive does not rewrite the historical run input or make an entire old checkout deletable. |
 | `/scratch4/pclancy3/yi` | Separate Cr–Sb₂Te₃ and WSe₂ project materials | Keep independent project ownership and provenance; no evidence supports merging these into either main Git repository. |
-| `/scratch16/pclancy3/yi` | Canonical code, organized data archives, and active/revision workspaces | Exactly two canonical Git checkouts: `MigrationBench/` and `X-FORCE/`. Keep `MigrationBench_data_archive/`, `X-FORCE_data_archive/`, and independent campaign workspaces as separate, mapped layers. |
+| `/scratch16/pclancy3/yi` | Canonical code, organized data archives, and active/revision workspaces | Two canonical GitHub main checkouts: `MigrationBench/` and `X-FORCE/`. Keep `MigrationBench_data_archive/`, `X-FORCE_data_archive/`, and independent campaign workspaces as separate, mapped layers. A live check also found `neb_data_infra/` is a separate, noncanonical local Git root with no remote and uncommitted work; map its code/data before deciding whether to import it into MigrationBench or retire its checkout. |
 
 The latest complete metadata inventory is R2, captured sequentially on 2026-12-01 09:53–10:18 UTC: `/data` 673,601 files / 79,150 directories / 22,992 symlinks / 257,588,816,651 logical bytes; `/scratch4` 2,875 files / 59 directories / 382,958,312 logical bytes; `/scratch16` 246,336 files / 41,467 directories / 1,273 symlinks / 1,438,564,855,420 logical bytes. This snapshot is non-atomic and predates subsequent file operations. A later attempted `/data` scan did not produce a summary, so these values are not a current inventory, post-cleanup total, quota, or free-space measurement.
 
@@ -25,12 +25,12 @@ The latest complete metadata inventory is R2, captured sequentially on 2026-12-0
 ├── revision1_migrationbench_runs/  paper/revision campaign workspace; mapped to MB evidence
 ├── dualx_al_20261129/              active DUAL-X campaign workspace; preserve active job inputs
 ├── intercalation_*/                independent task/workspace roots; map before any move
-├── neb_data_infra/                 NEB data/infrastructure workspace
+├── neb_data_infra/                 noncanonical local Git root; mapping/merge decision pending
 ├── FLARE*/, Gen-COMPAS/, Smoke-Tests/ independent project or test roots; retain separate provenance
 └── cross_element_generalization_*  compatibility symlinks after archive mapping, not extra payload copies
 ```
 
-The code repositories are the sole Git mainlines; archive and campaign directories are data/workspace roots, not substitute clones. The PR #103 mainline-sync receipts record the Scratch16 canonical clones at MigrationBench `30e99406086aaec85a35ae9867f692e889986dce` and X-FORCE `935e04ea1811064ad5a6c6abc020a668ef307d3b`, clean and aligned with GitHub main at that check. Recheck before any future update or cleanup.
+The PR #103 mainline-sync receipts record the two canonical GitHub clones at MigrationBench `30e99406086aaec85a35ae9867f692e889986dce` and X-FORCE `935e04ea1811064ad5a6c6abc020a668ef307d3b`, both clean and aligned with GitHub main in a fresh read-only check on 2026-12-02. The older `neb_data_infra/` directory is a third local Git root, not an additional canonical mainline: branch `master` at `2c3e46a`, no remote, 23 tracked files, 5 modified tracked files and 16 untracked paths (21 status entries total). Its commit message indicates a database/tutorial/Hugging Face release, so it needs committed-versus-working database and exact artifact mapping before content is moved or the checkout removed. Recheck all Git state before future cleanup.
 
 ## Cleanup ledger and holds
 
@@ -69,7 +69,7 @@ Only two material storage choices remain grouped for owner direction; keep their
 1. Intercalation's eight WFC files (~38.87 GB): keep all, retain endpoints only, or delete all after job/restart mapping.
 2. Two staged X-FORCE WFC blobs (~9.84 GB): move into the central archive, keep in the old checkout, or discard after exact mapping.
 
-The 19 old MigrationBench large-file candidates and X-FORCE E3 set are evidence-mapping holds, not yet cleanly framed delete choices. The `ws6` workspace remains unexplained; active DUAL-X jobs and their workspaces must remain in place until scheduler state and path lineage are reconciled.
+The 19 old MigrationBench large-file candidates and X-FORCE E3 set are evidence-mapping holds, not yet cleanly framed delete choices. The previous `ws6` workspace remains unexplained. A live 2026-12-02 Slurm read found six running `ws7c` jobs and twelve dependent pending jobs, plus three running `ws8-omat0-ft` tasks and three dependent pending `model_gate` jobs under `/scratch16/pclancy3/yi/dualx_al_20261129`; a separate `xingfei-repair-launch` job is pending on dependencies. The `ws7c` jobs report `/home/ycao73` as Slurm `WorkDir` while their command scripts point into the Scratch16 workspace. Preserve all jobs and workspaces; reconcile their run/manifest path mapping before moving anything. This scheduler snapshot is point-in-time, not a completion claim.
 
 ## Validation boundary
 
