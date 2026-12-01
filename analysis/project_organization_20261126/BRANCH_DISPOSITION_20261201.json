@@ -1,0 +1,443 @@
+{
+  "schema_version": "migrationbench-local-branch-disposition-1.0",
+  "audit_date": "2026-11-30",
+  "canonical_main": {
+    "ref": "main",
+    "commit": "fc6dfc741b6b1677ea17b989b3de78f39a457791",
+    "source": "GitHub API tree at audit time",
+    "tree_blob_entries": 15747
+  },
+  "scope": "Three local-only feature refs requested for disposition; active master and other refs/worktrees excluded.",
+  "method": "Exact Git blob SHA-1 and path comparison of local ref trees against the GitHub canonical main tree. Every noncanonical blob is listed below. Path-absent entries are model files only; all other differences are older blobs at paths present on canonical main.",
+  "summary": {
+    "branches": 3,
+    "tree_differences_by_branch": {
+      "codex/figure-repro-archive-20261101": 21,
+      "codex/from-scratch-ablation-md-20261005": 9,
+      "paper/cr-neb-evidence-workflow-20261016": 11
+    },
+    "safe_unique_source_paths_to_import": 0,
+    "model_payloads_archived_and_hash_verified": 4,
+    "local_refs_to_delete_after_manifest": [
+      "codex/figure-repro-archive-20261101",
+      "codex/from-scratch-ablation-md-20261005",
+      "paper/cr-neb-evidence-workflow-20261016"
+    ]
+  },
+  "rockfish_archive_verification": {
+    "checked_at_utc": "2026-11-30",
+    "root": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models",
+    "files": [
+      {
+        "filename": "FT-600K.model",
+        "bytes": 13075227,
+        "sha256": "6829d16e68bdd1238ee4226363f76ceac936d9e7325c9282283d72093e2bb88a",
+        "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/FT-600K.model",
+        "verified": "remote sha256sum and stat match local source"
+      },
+      {
+        "filename": "FT_Multi_T.model",
+        "bytes": 12984205,
+        "sha256": "f61082f629b1f03db12e9b2f34a525790979d831ada3c895cae48eed18cf7588",
+        "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/FT_Multi_T.model",
+        "verified": "remote sha256sum and stat match local source"
+      },
+      {
+        "filename": "Foundation-MACE-matpes-pbe-omat-ft.model",
+        "bytes": 79471284,
+        "sha256": "e618ad582b84239905b9c3b77ce6e9ce111b0ecd1533223a1a6aac7a696b8aa0",
+        "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/Foundation-MACE-matpes-pbe-omat-ft.model",
+        "verified": "remote sha256sum and stat match local source"
+      },
+      {
+        "filename": "Scratch_Multi_T.model",
+        "bytes": 7616287,
+        "sha256": "0d83b39b8ce81a7b7a4a26e5a3dfe51645aee6ca73180d72da4007d701b70fcf",
+        "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/Scratch_Multi_T.model",
+        "verified": "remote sha256sum and stat match local source"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "branch": "codex/figure-repro-archive-20261101",
+      "tip": "2f4d4acb662b74c0a5e815d0210a2d07ef1a0aa4",
+      "tip_short": "2f4d4acb",
+      "tree_difference_count": 21,
+      "differences": [
+        {
+          "path": ".gitignore",
+          "source_git_blob_sha1": "ab852426094c43c241de802faf258ad365fde2c5",
+          "canonical_main_git_blob_sha1": "0ead95a4dfc4cb235c273bf195d30983c94a5c22",
+          "comparison": "same_path_blob_diff",
+          "bytes": 61,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/cr_interlayer_sliding_grouped_20261025/make_cr_three_path_2x3_R05.py",
+          "source_git_blob_sha1": "08c8ade7d41213488fb1213a48d497de1227bdc1",
+          "canonical_main_git_blob_sha1": "023a07d948fbb1b86c5670947d6e6b50889d2d7b",
+          "comparison": "same_path_blob_diff",
+          "bytes": 27062,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/shap_full_campaign_20261101/figures/fig_shap_full_campaign.pdf",
+          "source_git_blob_sha1": "6085c46ba4c2386a2e52dcd4f7a8da72d4c58c28",
+          "canonical_main_git_blob_sha1": "7acb1fb83f6cd1bdf8c1350f5b486245db8e30af",
+          "comparison": "same_path_blob_diff",
+          "bytes": 37783,
+          "disposition": "superseded_figure_blob"
+        },
+        {
+          "path": "analysis/shap_full_campaign_20261101/figures/fig_shap_full_campaign.png",
+          "source_git_blob_sha1": "dbdfd935f71b7b915f7091709352d01f7964bcca",
+          "canonical_main_git_blob_sha1": "6fcf8e8536b955d74be2132d2c72ce897f9f6955",
+          "comparison": "same_path_blob_diff",
+          "bytes": 315457,
+          "disposition": "superseded_figure_blob"
+        },
+        {
+          "path": "analysis/shap_full_campaign_20261101/figures/fig_shap_full_campaign.svg",
+          "source_git_blob_sha1": "d659124a8195d0647a5caa3d795460330a1f32d4",
+          "canonical_main_git_blob_sha1": "86e5f16c6948d7452fd84a3dda9b8fc7e2133074",
+          "comparison": "same_path_blob_diff",
+          "bytes": 90353,
+          "disposition": "superseded_figure_blob"
+        },
+        {
+          "path": "analysis/shap_full_campaign_20261101/figures/fig_shap_full_campaign_panel_a.pdf",
+          "source_git_blob_sha1": "9a6e25016cabaaa353b2fcfeddf366ca8c7f6852",
+          "canonical_main_git_blob_sha1": "6a6ceaeba2e3875013c1e2e87618d73e01a41894",
+          "comparison": "same_path_blob_diff",
+          "bytes": 29851,
+          "disposition": "superseded_figure_blob"
+        },
+        {
+          "path": "analysis/shap_full_campaign_20261101/figures/fig_shap_full_campaign_panel_a.png",
+          "source_git_blob_sha1": "b51151b06f9e05602807e54b9cb2f4d0017ffa62",
+          "canonical_main_git_blob_sha1": "aeb3c666842aba53faede4c828354776cc806b34",
+          "comparison": "same_path_blob_diff",
+          "bytes": 179843,
+          "disposition": "superseded_figure_blob"
+        },
+        {
+          "path": "analysis/shap_full_campaign_20261101/figures/fig_shap_full_campaign_panel_a.svg",
+          "source_git_blob_sha1": "98c7a2bcaf6393ae2efde854f466d21d9341a310",
+          "canonical_main_git_blob_sha1": "5a1a022b4d6df5c4ed0d4a58e1f93fc169438e18",
+          "comparison": "same_path_blob_diff",
+          "bytes": 68226,
+          "disposition": "superseded_figure_blob"
+        },
+        {
+          "path": "analysis/shap_full_campaign_20261101/figures/fig_shap_full_campaign_panel_b.pdf",
+          "source_git_blob_sha1": "0db693d5259f68fd5715b0895577e8342d3ac946",
+          "canonical_main_git_blob_sha1": "3e465a81ce31b7f4b8482686101a7c93ae5e12ab",
+          "comparison": "same_path_blob_diff",
+          "bytes": 25018,
+          "disposition": "superseded_figure_blob"
+        },
+        {
+          "path": "analysis/shap_full_campaign_20261101/figures/fig_shap_full_campaign_panel_b.png",
+          "source_git_blob_sha1": "3933217feecb0cbe15b5e183bab9b4f51ec6cbb2",
+          "canonical_main_git_blob_sha1": "59686eef7815e73bbf8a221222ba486cc5d196e8",
+          "comparison": "same_path_blob_diff",
+          "bytes": 136210,
+          "disposition": "superseded_figure_blob"
+        },
+        {
+          "path": "analysis/shap_full_campaign_20261101/figures/fig_shap_full_campaign_panel_b.svg",
+          "source_git_blob_sha1": "68b968e3f4268ce79464731dccf51bd98c7930c9",
+          "canonical_main_git_blob_sha1": "d33b536fc621dcc73121b6d4b29770b6a2f71869",
+          "comparison": "same_path_blob_diff",
+          "bytes": 21689,
+          "disposition": "superseded_figure_blob"
+        },
+        {
+          "path": "analysis/shap_full_campaign_20261101/figures/figure_manifest.json",
+          "source_git_blob_sha1": "c70ba050aff14d099c81491f1536906c7f90a488",
+          "canonical_main_git_blob_sha1": "722c2009709bfd3e9a617110e4cd9ff60464a936",
+          "comparison": "same_path_blob_diff",
+          "bytes": 3628,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/shap_full_campaign_20261101/plot_shap_full_campaign.py",
+          "source_git_blob_sha1": "7752d620f7cb984ba2a3f326b29b6e42f1c9c1a6",
+          "canonical_main_git_blob_sha1": "95f54b0305bd76135de1df1833d8247af29b1945",
+          "comparison": "same_path_blob_diff",
+          "bytes": 14188,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/manifests/model_manifest.json",
+          "source_git_blob_sha1": "b90c37645dd8bbd155f44ea6710b8bbdc74900e9",
+          "canonical_main_git_blob_sha1": "6f1b7a1cbc6b7cfa60b3f1ce6a9ed2b62af08ab4",
+          "comparison": "same_path_blob_diff",
+          "bytes": 5957,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/FT-600K.model",
+          "source_git_blob_sha1": "671a4bba6fd517a2f3a303b9dfa012a8fa47a9d6",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 13075227,
+          "sha256": "6829d16e68bdd1238ee4226363f76ceac936d9e7325c9282283d72093e2bb88a",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/FT-600K.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/FT_Multi_T.model",
+          "source_git_blob_sha1": "384bb324503d8340ecd70006acf858f6fabfffef",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 12984205,
+          "sha256": "f61082f629b1f03db12e9b2f34a525790979d831ada3c895cae48eed18cf7588",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/FT_Multi_T.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/Foundation-MACE-matpes-pbe-omat-ft.model",
+          "source_git_blob_sha1": "4a701e1def120a16ad3e0e3d7dbdaa0881d72fa1",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 79471284,
+          "sha256": "e618ad582b84239905b9c3b77ce6e9ce111b0ecd1533223a1a6aac7a696b8aa0",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/Foundation-MACE-matpes-pbe-omat-ft.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/Scratch_Multi_T.model",
+          "source_git_blob_sha1": "8ff3cce4fb68342a32853cf3f11c3e698a7be381",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 7616287,
+          "sha256": "0d83b39b8ce81a7b7a4a26e5a3dfe51645aee6ca73180d72da4007d701b70fcf",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/Scratch_Multi_T.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/scripts/model_smoke.py",
+          "source_git_blob_sha1": "39930fa9084773e07899de573de95d175dc460ac",
+          "canonical_main_git_blob_sha1": "024261aceab5812b1f36ca5c30eac746cbe0bd1f",
+          "comparison": "same_path_blob_diff",
+          "bytes": 8943,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/scripts/package_gate_outputs.py",
+          "source_git_blob_sha1": "9ef5599e8f45337132b9e0eb964e07b7fdfd05b0",
+          "canonical_main_git_blob_sha1": "724ce32193cb0a0db2b9ebd459bc38c6d49d8313",
+          "comparison": "same_path_blob_diff",
+          "bytes": 9007,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/scripts/run_provisional_mace_profiles.py",
+          "source_git_blob_sha1": "785e8a79fb39c4f8ca936360cd01675f63c8df4e",
+          "canonical_main_git_blob_sha1": "c64d9865932d6b1797fee1b75efbf848d13fbc9b",
+          "comparison": "same_path_blob_diff",
+          "bytes": 5282,
+          "disposition": "superseded_source_or_manifest_blob"
+        }
+      ],
+      "disposition": "delete_local_ref_after_manifest"
+    },
+    {
+      "branch": "codex/from-scratch-ablation-md-20261005",
+      "tip": "e9f1d1a1364bf4d9a58e91bd91c82fedf8644392",
+      "tip_short": "e9f1d1a1",
+      "tree_difference_count": 9,
+      "differences": [
+        {
+          "path": ".gitignore",
+          "source_git_blob_sha1": "ab852426094c43c241de802faf258ad365fde2c5",
+          "canonical_main_git_blob_sha1": "0ead95a4dfc4cb235c273bf195d30983c94a5c22",
+          "comparison": "same_path_blob_diff",
+          "bytes": 61,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/manifests/model_manifest.json",
+          "source_git_blob_sha1": "b90c37645dd8bbd155f44ea6710b8bbdc74900e9",
+          "canonical_main_git_blob_sha1": "6f1b7a1cbc6b7cfa60b3f1ce6a9ed2b62af08ab4",
+          "comparison": "same_path_blob_diff",
+          "bytes": 5957,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/FT-600K.model",
+          "source_git_blob_sha1": "671a4bba6fd517a2f3a303b9dfa012a8fa47a9d6",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 13075227,
+          "sha256": "6829d16e68bdd1238ee4226363f76ceac936d9e7325c9282283d72093e2bb88a",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/FT-600K.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/FT_Multi_T.model",
+          "source_git_blob_sha1": "384bb324503d8340ecd70006acf858f6fabfffef",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 12984205,
+          "sha256": "f61082f629b1f03db12e9b2f34a525790979d831ada3c895cae48eed18cf7588",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/FT_Multi_T.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/Foundation-MACE-matpes-pbe-omat-ft.model",
+          "source_git_blob_sha1": "4a701e1def120a16ad3e0e3d7dbdaa0881d72fa1",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 79471284,
+          "sha256": "e618ad582b84239905b9c3b77ce6e9ce111b0ecd1533223a1a6aac7a696b8aa0",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/Foundation-MACE-matpes-pbe-omat-ft.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/Scratch_Multi_T.model",
+          "source_git_blob_sha1": "8ff3cce4fb68342a32853cf3f11c3e698a7be381",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 7616287,
+          "sha256": "0d83b39b8ce81a7b7a4a26e5a3dfe51645aee6ca73180d72da4007d701b70fcf",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/Scratch_Multi_T.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/scripts/model_smoke.py",
+          "source_git_blob_sha1": "39930fa9084773e07899de573de95d175dc460ac",
+          "canonical_main_git_blob_sha1": "024261aceab5812b1f36ca5c30eac746cbe0bd1f",
+          "comparison": "same_path_blob_diff",
+          "bytes": 8943,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/scripts/package_gate_outputs.py",
+          "source_git_blob_sha1": "9ef5599e8f45337132b9e0eb964e07b7fdfd05b0",
+          "canonical_main_git_blob_sha1": "724ce32193cb0a0db2b9ebd459bc38c6d49d8313",
+          "comparison": "same_path_blob_diff",
+          "bytes": 9007,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/scripts/run_provisional_mace_profiles.py",
+          "source_git_blob_sha1": "785e8a79fb39c4f8ca936360cd01675f63c8df4e",
+          "canonical_main_git_blob_sha1": "c64d9865932d6b1797fee1b75efbf848d13fbc9b",
+          "comparison": "same_path_blob_diff",
+          "bytes": 5282,
+          "disposition": "superseded_source_or_manifest_blob"
+        }
+      ],
+      "disposition": "delete_local_ref_after_manifest"
+    },
+    {
+      "branch": "paper/cr-neb-evidence-workflow-20261016",
+      "tip": "d96b4a8e11491cf6e18e636b0bbaec947fe224d6",
+      "tip_short": "d96b4a8e",
+      "tree_difference_count": 11,
+      "differences": [
+        {
+          "path": ".gitignore",
+          "source_git_blob_sha1": "ab852426094c43c241de802faf258ad365fde2c5",
+          "canonical_main_git_blob_sha1": "0ead95a4dfc4cb235c273bf195d30983c94a5c22",
+          "comparison": "same_path_blob_diff",
+          "bytes": 61,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/manifests/model_manifest.json",
+          "source_git_blob_sha1": "b90c37645dd8bbd155f44ea6710b8bbdc74900e9",
+          "canonical_main_git_blob_sha1": "6f1b7a1cbc6b7cfa60b3f1ce6a9ed2b62af08ab4",
+          "comparison": "same_path_blob_diff",
+          "bytes": 5957,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/FT-600K.model",
+          "source_git_blob_sha1": "671a4bba6fd517a2f3a303b9dfa012a8fa47a9d6",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 13075227,
+          "sha256": "6829d16e68bdd1238ee4226363f76ceac936d9e7325c9282283d72093e2bb88a",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/FT-600K.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/FT_Multi_T.model",
+          "source_git_blob_sha1": "384bb324503d8340ecd70006acf858f6fabfffef",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 12984205,
+          "sha256": "f61082f629b1f03db12e9b2f34a525790979d831ada3c895cae48eed18cf7588",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/FT_Multi_T.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/Foundation-MACE-matpes-pbe-omat-ft.model",
+          "source_git_blob_sha1": "4a701e1def120a16ad3e0e3d7dbdaa0881d72fa1",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 79471284,
+          "sha256": "e618ad582b84239905b9c3b77ce6e9ce111b0ecd1533223a1a6aac7a696b8aa0",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/Foundation-MACE-matpes-pbe-omat-ft.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/models/Scratch_Multi_T.model",
+          "source_git_blob_sha1": "8ff3cce4fb68342a32853cf3f11c3e698a7be381",
+          "canonical_main_git_blob_sha1": null,
+          "comparison": "path_absent_from_canonical_main",
+          "bytes": 7616287,
+          "sha256": "0d83b39b8ce81a7b7a4a26e5a3dfe51645aee6ca73180d72da4007d701b70fcf",
+          "disposition": "archived_model_excluded_from_import",
+          "rockfish_archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_git_large_assets_20261124/models/Scratch_Multi_T.model"
+        },
+        {
+          "path": "analysis/task2_cross_element/scripts/model_smoke.py",
+          "source_git_blob_sha1": "39930fa9084773e07899de573de95d175dc460ac",
+          "canonical_main_git_blob_sha1": "024261aceab5812b1f36ca5c30eac746cbe0bd1f",
+          "comparison": "same_path_blob_diff",
+          "bytes": 8943,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/scripts/package_gate_outputs.py",
+          "source_git_blob_sha1": "9ef5599e8f45337132b9e0eb964e07b7fdfd05b0",
+          "canonical_main_git_blob_sha1": "724ce32193cb0a0db2b9ebd459bc38c6d49d8313",
+          "comparison": "same_path_blob_diff",
+          "bytes": 9007,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "analysis/task2_cross_element/scripts/run_provisional_mace_profiles.py",
+          "source_git_blob_sha1": "785e8a79fb39c4f8ca936360cd01675f63c8df4e",
+          "canonical_main_git_blob_sha1": "c64d9865932d6b1797fee1b75efbf848d13fbc9b",
+          "comparison": "same_path_blob_diff",
+          "bytes": 5282,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "paper_evidence/scripts/build_release_package.py",
+          "source_git_blob_sha1": "0ca18119df11d0d95a585a6cb7d25ecd39681c54",
+          "canonical_main_git_blob_sha1": "c2fface0bcf588c603647aaf90a4d56d8e99f681",
+          "comparison": "same_path_blob_diff",
+          "bytes": 6390,
+          "disposition": "superseded_source_or_manifest_blob"
+        },
+        {
+          "path": "paper_evidence/templates/section_bidirectional_neb.tex",
+          "source_git_blob_sha1": "70cff05ca9f6f96f6ccc725713202ca95c227209",
+          "canonical_main_git_blob_sha1": "beb239b6e4f265d0c16ef9b2775203deb9ac9dde",
+          "comparison": "same_path_blob_diff",
+          "bytes": 1334,
+          "disposition": "superseded_source_or_manifest_blob"
+        }
+      ],
+      "disposition": "delete_local_ref_after_manifest"
+    }
+  ],
+  "user_data_disposition": "No file/worktree changes. Branch refs may be deleted after this manifest is written; superseded blob bytes are not copied elsewhere because current main contains later replacements. Four large model payloads are preserved in the verified Rockfish archive."
+}
