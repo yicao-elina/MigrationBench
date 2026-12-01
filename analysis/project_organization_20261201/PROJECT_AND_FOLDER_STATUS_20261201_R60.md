@@ -1,6 +1,6 @@
 # 三根个人目录的项目层级与整理状态 — R60
 
-**记录时间：** 2026-12-01 16:43 UTC
+**记录时间：** 2026-12-01 16:47 UTC
 
 **范围：** 仅 `/data/pclancy3/yi`、`/scratch4/pclancy3/yi`、`/scratch16/pclancy3/yi` 这三条用户个人根目录及其已授权项目索引；不遍历其他用户目录或整个挂载点。
 **依据：** R57、R58、R59，PR #100–#102 / PR #39 合并信息，以及 Scratch16 canonical sync R32 / R20 receipts。旧报告保留各自时间点，本文是增量状态图，不重写旧记录。
@@ -65,7 +65,7 @@ R60 曾尝试一次新的三根 metadata-only `scandir`/`lstat` refresh：约 **
 | MigrationBench | `7cd0e23165d5191f0900ffdceaad0c940e3c6c7c`，tree `58cb156d4783f8483eaa6d1aac3c3557d9275978`，PR #102（含 #100/#101） | `0ed803c3c6e5e12e88befb2d881e12e6f81a25e5` | R32 receipt 在 `/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/canonical_mainline_sync_20261201_r32/ROCKFISH_SYNC_RECEIPT_R32.json` 证明 PR #100 后曾 clean/synced 到 `0ed803c3…`; 当前 Rockfish checkout 仍 clean `main` 但落后 GitHub main 的 #101/#102，需后续 verified fast-forward receipt |
 | X-FORCE | `a1a9ccc1fdbfe066083cfc500fd894d479cd3e5`，tree `770ed7690cff82d9eee173f65bf48257d14d1a6f`，PR #39 | `a1a9ccc1fdbfe066083cfc500fd894d479cd3e5` | R20 receipt 在 `/scratch16/pclancy3/yi/X-FORCE_data_archive/storage_audits/canonical_mainline_sync_20261201_r20/ROCKFISH_SYNC_RECEIPT_R20.json` 记录 PR #38/#39 后 verified bundle、fast-forward only、clean `main`；PR #39 guardrails 成功。该 main 的 MB reuse-guide pin 仍是 PR #100 `0ed803c3…`，需要后续 additive X-FORCE 更新到新 MB main `7cd0e231…` |
 
-Rockfish `git/2.42.0` 只读核对显示两个 checkout 都是 clean `main...origin/main`；MB 的本地/remote-tracking HEAD 仍为 `0ed803c3…`，X-FORCE 为 `a1a9ccc1…`。R32/R20 bundle、SHA-256、目标 tree、先前 HEAD 和连接性检查均在各自 receipts。R32 是 MB 在 PR #101/#102 前最后一次 sync，不应引用来声称 checkout 已包含这些 PR；这份状态只标识 stale checkout 与待做 sync。Receipts 不证明非 Git campaign 完整、科学结果被接受或全站 workspace 没有其他内容。
+在 **2026-12-01 16:47:32 UTC**，通过 `ssh rockfish`，先 `source /etc/profile.d/modules.sh` 并 `module load git/2.42.0`，再对两个精确 Scratch16 repo 路径运行 `git status --short --branch` 和 `git rev-parse HEAD`。两者 working tree 均 clean `main...origin/main`；MB HEAD 是 `0ed803c3…`，X-FORCE 是 `a1a9ccc1…`。这是模块加载后的只读 live check，不表示 login 默认 PATH 有 Git。R32/R20 bundle、SHA-256、目标 tree、先前 HEAD 和连接性检查均在各自 receipts。R32 是 MB 在 PR #101/#102 前最后一次 sync，不应引用来声称 checkout 已包含这些 PR；这份状态只标识 stale checkout 与待做 sync。Receipts 不证明非 Git campaign 完整、科学结果被接受或全站 workspace 没有其他内容。
 
 ## Manuscript source identity boundary
 
@@ -111,8 +111,8 @@ PR #101 随后新增独立 `revision1_s4_s5_cell_source_links_r1` sidecar（SQLi
 
 ## 有序下一步
 
-1. 用 verified bundle/fast-forward 将 Scratch16 MigrationBench 从 R32 的 `0ed803c3…` 同步到 GitHub main `7cd0e231…`，记录新的 Rockfish receipt；此报告不修改远端 checkout。
-2. 更新 X-FORCE reuse guide 的 MB current-main pin 到 `7cd0e231…`，以 additive PR 保持历史 source snapshots 不变，并同步 Rockfish X-FORCE checkout/receipt。
+1. PR #103 合并后，用 verified bundle/fast-forward 将 Scratch16 MigrationBench 从 R32 的 `0ed803c3…` 同步到当时 GitHub main（R60 记录时的 pin 是 `7cd0e231…`），记录新的 Rockfish receipt；此报告不修改远端 checkout。
+2. 以 PR #103 合并后的新 MigrationBench main 为 pin，更新 X-FORCE reuse guide 的 MB current-main pointer，通过 additive PR 保持历史 source snapshots 不变，再同步 Rockfish X-FORCE checkout/receipt。
 3. 将 PR #102 的 320.7 MB 历史输入 alias 用于可恢复定位；如要改写 `MODEL_REGISTRY.tsv` 或 run manifest，另行审阅并明确保留历史 source path 与归档恢复 URI 的区别。E3 和 WFC blobs 继续 HOLD。
 4. 等 DUAL-X ws8 终态后做 workspace-level manifest/output reconciliation，解释 ws6 缺失，再移动或归档非活动内容。
 5. 对 grouped-A2 三个源副本补 exact-path 使用/恢复核对与逐项 receipt；不删除历史 provenance 记录。
