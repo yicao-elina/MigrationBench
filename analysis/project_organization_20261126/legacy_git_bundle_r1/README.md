@@ -1,0 +1,3 @@
+# Divergent MigrationBench recovery bundle
+
+`ARCHIVE_RECEIPT.json` records the unchanged 256,342,449-byte bundle moved out of the Scratch16 project root after SHA verification. Its `main` tip (`8fd83b65`) is not an ancestor of current main; 263 commits are unique to the bundle. Whole-tree replacement is unsafe because the endpoint diff has thousands of current-only paths. The bundle is retained at `/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/legacy_git_bundles_20261123_r1/` while paper and own-root evidence is compared selectively. Do not extract or merge bundle content that represents other owners' paths into the current user-scoped inventory.
