@@ -1,0 +1,190 @@
+{
+  "snapshot_id": "cross_element_broad_roster_r2_20261130",
+  "campaign_id": "cross_element_broad_roster_ft_20261004",
+  "campaign_title": "Cross-element broad-roster MACE fine-tuning, three seeds",
+  "campaign_roots": [
+    "/scratch16/pclancy3/yi/cross_element_generalization_final_20261004",
+    "/scratch16/pclancy3/yi/cross_element_generalization_seeds_20261004"
+  ],
+  "local_evidence_root": "analysis/task2_cross_element_broad_roster_final_20261006",
+  "sources": [
+    {
+      "source_id": "seed_plan",
+      "path": "manifests/seed_replica_training_plan_20261004.json",
+      "kind": "training_plan",
+      "notes": "Seed 123 reference and 456/789 array plan; configuration intent, not proof of executed settings."
+    },
+    {
+      "source_id": "model_manifest",
+      "path": "manifests/model_manifest.json",
+      "kind": "final_model_manifest",
+      "notes": "Final model identities, exported model hashes, local/remote paths, and diagnostic-only scientific status."
+    },
+    {
+      "source_id": "validation_metrics",
+      "path": "results/broad_roster/seed_validation_metrics.csv",
+      "kind": "validation_metric_table",
+      "notes": "Validation RMSE rows and checkpoint/export exact-match flag."
+    },
+    {
+      "source_id": "seed123_provenance",
+      "path": "results/provenance/seed123_final_model_provenance.json",
+      "kind": "final_model_provenance",
+      "notes": "Epoch-999 checkpoint, exported model, compiled model hashes and tensor equality evidence."
+    },
+    {
+      "source_id": "seed456_provenance",
+      "path": "results/provenance/seed456_final_model_provenance.json",
+      "kind": "final_model_provenance",
+      "notes": "Epoch-999 checkpoint, exported model, compiled model hashes and tensor equality evidence."
+    },
+    {
+      "source_id": "seed789_provenance",
+      "path": "results/provenance/seed789_final_model_provenance.json",
+      "kind": "final_model_provenance",
+      "notes": "Epoch-999 checkpoint, exported model, compiled model hashes and tensor equality evidence."
+    },
+    {
+      "source_id": "slurm_script_seed123_template",
+      "path": "../cross_element_generalization_repair_20261002/run_broad_roster_finetune.slurm",
+      "kind": "slurm_script_template",
+      "notes": "Script template indicates channels/irreps override, ASE key arguments and multihead configuration. It is not asserted to be the exact final 1000-epoch submission script."
+    },
+    {
+      "source_id": "r1_checkpoint_inventory",
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/training_checkpoint_inventory_snapshots/20261125/cross_element_checkpoint_inventory_r1.sqlite",
+      "kind": "prior_compact_inventory_snapshot_manifest",
+      "size_bytes": 2097152,
+      "sha256": "a88efbf43ae12b58a690d48978ffa2c8780dd33e92b5580ede90ee2270834fe3",
+      "notes": "Pinned R1 metadata snapshot reference; no epoch payloads read or hashed by this importer."
+    },
+    {
+      "source_id": "r1_scheduler_capture",
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scratch16_root_lstat_refresh_20261125/cross_element_checkpoint_retention_20261125/SLURM_STATE_20261125_1934UTC.txt",
+      "kind": "historical_scheduler_capture_transcribed_by_r1",
+      "sha256": "df1998d5deacd70409edf707c770f4dea9c943f00ec10a7f423ea832d5df1ad9",
+      "notes": "R1 importer records COMPLETED/0:0 observations from this source, but the raw capture file is not available in the current checkout for direct reinspection."
+    },
+    {
+      "source_id": "seed123_test_log",
+      "path": "/scratch16/pclancy3/yi/cross_element_generalization_final_20261004/broad_roster_ft_seed123_final_epoch/broad_roster_ft_seed123_final_epoch_run-123.log",
+      "kind": "rockfish_training_log",
+      "size_bytes": 136441,
+      "sha256": "97580459c22452e7710b8ff50a2db36449398fd959c272d6122b026caa83854c",
+      "notes": "Inspected read-only; Test file reports 767 configs at line 22; Error-table on TEST at lines 1079-1084."
+    },
+    {
+      "source_id": "seed456_test_log",
+      "path": "/scratch16/pclancy3/yi/cross_element_generalization_seeds_20261004/broad_roster_ft_seed456_final_epoch/broad_roster_ft_seed456_final_epoch_run-456.log",
+      "kind": "rockfish_training_log",
+      "size_bytes": 136441,
+      "sha256": "c8d95dbff5428a8d6c8bf6978a814ff7f1450e5d75144e318d4b2056d7e3c4fe",
+      "notes": "Inspected read-only; Test file reports 767 configs at line 22; Error-table on TEST at lines 1079-1084."
+    },
+    {
+      "source_id": "seed789_test_log",
+      "path": "/scratch16/pclancy3/yi/cross_element_generalization_seeds_20261004/broad_roster_ft_seed789_final_epoch/broad_roster_ft_seed789_final_epoch_run-789.log",
+      "kind": "rockfish_training_log",
+      "size_bytes": 136441,
+      "sha256": "738f4ba9e70f0dab293bdd86f84a79c8849dfd591ce069635991ac77de6ab4e3",
+      "notes": "Inspected read-only; Test file reports 767 configs at line 22; Error-table on TEST at lines 1079-1084."
+    }
+  ],
+  "foundation_model": {
+    "model_id": "foundation_matpes_pbe_omat_ft",
+    "label": "MatPES-PBE-OMAT-FT Foundation checkpoint",
+    "path": "/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/3.fine-tuning/2-layer/X-FORCE/xforce/models/Foundation-MACE-matpes-pbe-omat-ft.model",
+    "size_bytes": 79471284,
+    "sha256": "e618ad582b84239905b9c3b77ce6e9ce111b0ecd1533223a1a6aac7a696b8aa0",
+    "hash_evidence": "Previously verified exact input hash; not rehashed in this importer."
+  },
+  "shared_inputs": [
+    {
+      "artifact_id": "dataset_train_multit_grouped_a2",
+      "role": "train_dataset",
+      "path": "/scratch16/pclancy3/yi/revision1_migrationbench_runs/multit_grouped_A2_20261001/data_grouped_multiT/train.xyz",
+      "size_bytes": 24950117,
+      "sha256": "b240052d557fb27b41af6fb31ad80b25261d96f9667050ca83fcbdb922694f9b"
+    },
+    {
+      "artifact_id": "dataset_valid_multit_grouped_a2",
+      "role": "validation_dataset",
+      "path": "/scratch16/pclancy3/yi/revision1_migrationbench_runs/multit_grouped_A2_20261001/data_grouped_multiT/valid.xyz",
+      "size_bytes": 3153851,
+      "sha256": "44d2877ccd9d4ddbf3c470d7a6c5f2b794802a9b03444d211b89237df99dd117"
+    },
+    {
+      "artifact_id": "dataset_test_multit_grouped_a2",
+      "role": "test_dataset",
+      "path": "/scratch16/pclancy3/yi/revision1_migrationbench_runs/multit_grouped_A2_20261001/data_grouped_multiT/test.xyz",
+      "size_bytes": 7341974,
+      "sha256": "5adcf16c7220eae90bd2d9a9f792e2dce281e1300bdbb86054ef94e255188648"
+    }
+  ],
+  "test_metrics": {
+    "status": "REMOTE_LOG_TABLE_CAPTURED_NOT_INDEPENDENTLY_RECOMPUTED",
+    "source_note": "Read-only exact log paths and line locators were captured during the R2 audit; no test data or model payloads were read by this search.",
+    "metric_line_range": "1079-1084",
+    "test_configuration_count_line": 22,
+    "sample_count": 767,
+    "rows": [
+      {"seed": 123, "energy_rmse_mev_atom": 27.8, "force_rmse_mev_angstrom": 492.5},
+      {"seed": 456, "energy_rmse_mev_atom": 25.8, "force_rmse_mev_angstrom": 310.8},
+      {"seed": 789, "energy_rmse_mev_atom": 31.8, "force_rmse_mev_angstrom": 1069.7}
+    ]
+  },
+  "checkpoint_inventory_summary": {
+    "source_snapshot_sha256": "a88efbf43ae12b58a690d48978ffa2c8780dd33e92b5580ede90ee2270834fe3",
+    "checkpoint_file_count": 3000,
+    "epochs_per_seed": 1000,
+    "first_epoch": 0,
+    "last_epoch": 999,
+    "intermediate_count_epochs_0_998": 2997,
+    "intermediate_logical_bytes_epochs_0_998": 889524761151,
+    "final_checkpoint_logical_bytes_sum": 890415249,
+    "all_checkpoint_logical_bytes_sum": 890415176400,
+    "intermediate_hash_status": "NOT_COMPUTED",
+    "intermediate_retention_status": "HOLD_PENDING_USER_POLICY"
+  },
+  "runs": [
+    {
+      "run_id": "xe_broad_roster_seed123_job31584299",
+      "seed": 123,
+      "job_id": "31584299",
+      "job_array_parent": null,
+      "other_job_id_reported": null,
+      "job_id_evidence_status": "CONSISTENT_IN_LOCAL_PLAN_PACKAGE_AND_R1_TRANSCRIPTION",
+      "run_path": "/scratch16/pclancy3/yi/cross_element_generalization_final_20261004/broad_roster_ft_seed123_final_epoch",
+      "scheduler_state": "R1_REPORTED_COMPLETED_RAW_CAPTURE_NOT_REINSPECTED",
+      "exit_code": "0:0",
+      "ended_utc": "2026-10-04T20:36:59",
+      "output_prefix": "broad_roster_ft_seed123_final_epoch"
+    },
+    {
+      "run_id": "xe_broad_roster_seed456_job31585322_456",
+      "seed": 456,
+      "job_id": "31585322_456",
+      "job_array_parent": "31585322",
+      "other_job_id_reported": "31585681",
+      "job_id_evidence_status": "CONFLICT_UNRESOLVED_R1_PLAN_ARRAY_TASK_31585322_456_VS_PRIOR_SOURCE_LOG_TOKEN_31585681",
+      "run_path": "/scratch16/pclancy3/yi/cross_element_generalization_seeds_20261004/broad_roster_ft_seed456_final_epoch",
+      "scheduler_state": "R1_REPORTED_COMPLETED_RAW_CAPTURE_NOT_REINSPECTED",
+      "exit_code": "0:0",
+      "ended_utc": "2026-10-04T20:41:37",
+      "output_prefix": "broad_roster_ft_seed456_final_epoch"
+    },
+    {
+      "run_id": "xe_broad_roster_seed789_job31585322_789",
+      "seed": 789,
+      "job_id": "31585322_789",
+      "job_array_parent": "31585322",
+      "other_job_id_reported": null,
+      "job_id_evidence_status": "ARRAY_TASK_ID_31585322_789_IN_PLAN_AND_R1_TRANSCRIPTION_PARENT_ID_31585322",
+      "run_path": "/scratch16/pclancy3/yi/cross_element_generalization_seeds_20261004/broad_roster_ft_seed789_final_epoch",
+      "scheduler_state": "R1_REPORTED_COMPLETED_RAW_CAPTURE_NOT_REINSPECTED",
+      "exit_code": "0:0",
+      "ended_utc": "2026-10-04T20:39:26",
+      "output_prefix": "broad_roster_ft_seed789_final_epoch"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "compact_source_hashes": {
+    "model_manifest": "468afa696cfd749928b427be74a312ab1c244569fe50fc519a45405d6f67121b",
+    "seed123_provenance": "54e09566a2839d964e7274872056c8a11189bb64f9de5b10aed6c710d32a0bb2",
+    "seed456_provenance": "0beed23fdaddaad2bf0531fda4531fb304dc4b719dcc7c3e40bbede6bf40a24a",
+    "seed789_provenance": "8566eb6223a27f03d13cfbcef5aa8c3e08d2766774ba81a62ee4b972261e03a6",
+    "seed_plan": "9f66cf4fd032c719f897ba1ec41e529bd25442600e2009d20b14883c7ec905d9",
+    "slurm_script_seed123_template": "664136dd07fe5b150368d9de18bb756ee7a0a0592675544afa0cc31fa4ddf02e",
+    "validation_metrics": "28d0ee73deef4851f83119a4080930fb226de6787909219e6a307a35c91bc3f7"
+  },
+  "counts": {
+    "artifacts": 13,
+    "metrics": 12,
+    "models": 4,
+    "run_artifact_links": 21,
+    "runs": 3,
+    "sources": 12,
+    "warnings": 15
+  },
+  "database_bytes": 151552,
+  "database_filename": "cross_element_campaign_r2.sqlite",
+  "database_location_note": "Colocate this manifest with database_filename; the builder path is intentionally not pinned to one host.",
+  "database_sha256": "1907acdcf68b5eea62994d5e1275b7ef6e933369a9193d0d682618d70cf3be97",
+  "epoch_0_998_payloads_read_or_hashed": 0,
+  "foreign_key_violations": 0,
+  "limitations": [
+    "Test RMSE values are exact log-table reports with paths, line locators, sizes, and SHA-256 pinned; they were not independently recomputed.",
+    "R1 records historical COMPLETED/0:0 scheduler states, but the raw scheduler capture was not re-inspected; seed456 has a conflicting prior job token 31585681 versus array task 31585322_456.",
+    "The intermediate checkpoint inventory is an aggregate reference to R1; no epoch 0-998 payloads were opened or hashed.",
+    "Scientific status remains diagnostic-only because the downstream DFT SCF gate failed.",
+    "The available Slurm script is a configuration template and is not asserted to be the exact final 1000-epoch script."
+  ],
+  "linked_payload_hashes": 13,
+  "quick_check": "ok",
+  "remote_small_log_hashes": {
+    "seed123_test_log": {
+      "path": "/scratch16/pclancy3/yi/cross_element_generalization_final_20261004/broad_roster_ft_seed123_final_epoch/broad_roster_ft_seed123_final_epoch_run-123.log",
+      "sha256": "97580459c22452e7710b8ff50a2db36449398fd959c272d6122b026caa83854c",
+      "size_bytes": 136441
+    },
+    "seed456_test_log": {
+      "path": "/scratch16/pclancy3/yi/cross_element_generalization_seeds_20261004/broad_roster_ft_seed456_final_epoch/broad_roster_ft_seed456_final_epoch_run-456.log",
+      "sha256": "c8d95dbff5428a8d6c8bf6978a814ff7f1450e5d75144e318d4b2056d7e3c4fe",
+      "size_bytes": 136441
+    },
+    "seed789_test_log": {
+      "path": "/scratch16/pclancy3/yi/cross_element_generalization_seeds_20261004/broad_roster_ft_seed789_final_epoch/broad_roster_ft_seed789_final_epoch_run-789.log",
+      "sha256": "738f4ba9e70f0dab293bdd86f84a79c8849dfd591ce069635991ac77de6ab4e3",
+      "size_bytes": 136441
+    }
+  },
+  "snapshot_id": "cross_element_broad_roster_r2_20261130",
+  "user_version": 2
+}

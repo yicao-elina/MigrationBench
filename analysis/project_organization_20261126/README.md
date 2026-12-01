@@ -6,7 +6,7 @@ This bundle covers only the user's personal Rockfish roots:
 - `/scratch4/pclancy3/yi`
 - `/scratch16/pclancy3/yi`
 
-No other users' directory trees were scanned. Start with the [R30 project and storage map](PROJECT_AND_FOLDER_STATUS_20261201_R30.md) for the dated recursive inventory, canonical repositories, SQL/archive layers, branch/worktree retirements, cleanup status, and remaining author decisions. The [R2 direct-child map](scratch16_top_level_r2/README.md) contains metadata and classification for all 329 direct children of Scratch16; the 2026-11-30 SQLite inventory remains the path-level source of that snapshot. The [Rockfish Git sync receipt](ROCKFISH_CANONICAL_GIT_SYNC_20261201.md) records both canonical checkout fast-forwards and dangling-commit review.
+No other users' directory trees were scanned. Start with the [R31 project and folder map](PROJECT_AND_FOLDER_STATUS_20261201_R31.md) for the post-R2 Scratch16 additions, intercalation audit hierarchy, cross-element checkpoint boundary, and completed read-only MD path-search audit. The [R30 project and storage map](PROJECT_AND_FOLDER_STATUS_20261201_R30.md) remains the dated recursive inventory and canonical-repository baseline. The [R2 direct-child map](scratch16_top_level_r2/README.md) contains metadata and classification for the 329 direct children present at that snapshot; it does not include the three later Scratch16 additions described in R31. The [Rockfish Git sync receipt](ROCKFISH_CANONICAL_GIT_SYNC_20261201.md) records both canonical checkout synchronizations and dangling-commit review.
 
 ## Canonical Scratch16 layout
 
