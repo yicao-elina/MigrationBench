@@ -1,0 +1,59 @@
+{
+  "snapshot_id": "figure_panel_e2e_audit_r1_20261202",
+  "created_utc": "2026-12-02",
+  "database": {
+    "path": "figure_panel_e2e_audit_r1.sqlite",
+    "bytes": 188416,
+    "sha256": "e1777e8c71c5b6a1809481fa2abfb5d93ec5cf140a691d937d690de6fae04fc7",
+    "mode": "0600",
+    "sqlite_user_version": 1,
+    "quick_check": "ok",
+    "foreign_key_violations": 0
+  },
+  "row_counts": {
+    "figure_panel_claim": 30,
+    "strict_e2e_assessment": 30,
+    "partial": 29,
+    "missing": 1,
+    "complete": 0,
+    "related_audit_snapshot": 2
+  },
+  "legacy_claim_inventory_status_counts": {
+    "TRACEABLE": 13,
+    "PARTIAL": 16,
+    "MISSING": 1
+  },
+  "source_pins": {
+    "claim_matrix_tsv": {
+      "path": "analysis/manuscript_claim_evidence_matrix_revision1_20261125/MIGRATIONBENCH_R1_CLAIM_EVIDENCE_MATRIX_20261125.tsv",
+      "sha256": "8373598837d3525a0702c2be85954ad2335dadd29cb2878b3aff6bc0389072e0",
+      "row_count": 639
+    },
+    "submitted_main_tex": {
+      "path": "paper/revision1/sn-article-final.tex",
+      "sha256": "a2252edcf786a4ce575eb6afaa018b1b8aad5b8266874934b3da5fd95566416f"
+    },
+    "submitted_si_tex": {
+      "path": "paper/revision1/sn-article-SI.tex",
+      "sha256": "2e65eb40ca03c0b90332ae64998447f453e33acdfeabfe51be8dcc66b8226ab5"
+    },
+    "claim_source_overlay_r2_validation": {
+      "path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/ROCKFISH_QUERY_VALIDATION.json",
+      "sha256": "175085d0549edca66ecd6b38cbd8a9e2643ea346dbfd290f7c8225e9ec4b8f92",
+      "database_sha256": "9d88d61477e20c3685d8dead8e54f549ef3fa1fc703956c2994f06bd6f626792"
+    },
+    "fig5_identity_audit_manifest": {
+      "path": "analysis/revision1_evidence_bridge_20261126/fig5_checkpoint_identity_audit_r1/snapshot_manifest.json",
+      "sha256": "5132884893a99cca8032713d64c1ceec55b77a6ec1d903d19241feb67c3328bf",
+      "database_sha256": "7e7a50989225ff8e2f9786b92d48bae9661f8531269642d0f8249e6cd14bd4c8"
+    }
+  },
+  "strict_rule": "strict_e2e_v1 requires panel claim -> exact input/model identity -> run/attempt -> processing code and environment -> output hash -> caption/visual validation, with scientific acceptance assessed. A registry pointer, output export, or legacy TRACEABLE label alone is insufficient. The pinned panel-claim inventory has no explicit attempt-link field.",
+  "boundaries": [
+    "No synthetic manuscript claim IDs are created; source_row_key is a deterministic key for an exact source TSV row.",
+    "Attempt links are absent at panel claim grain; absence here does not assert no other external evidence exists.",
+    "The R2 Figure 4 overlay remains summary grain; its 29 present plus 1 missing slots are not 30 complete figure panels.",
+    "The 24 Figure 5 identity conflicts remain in a separate source database and unresolved; no identity is inferred from labels or values.",
+    "Scientific acceptance is NOT_ASSESSED; strict completeness status is not a science pass/fail."
+  ]
+}
