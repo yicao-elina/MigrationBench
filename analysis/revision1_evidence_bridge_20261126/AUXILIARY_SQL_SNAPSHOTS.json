@@ -50,11 +50,23 @@
       "foreign_key_violations": 0,
       "query_package": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r1/queries.sql",
       "quick_check": "ok",
-      "role": "Isolated read-only overlay for explicit Revision 1 figure-panel registry pointers and Fig.4/R05 group summaries; kept outside full federation to preserve SQLite attachment limit and source boundaries.",
+      "role": "Historical R1 sidecar retained for audit; superseded by R2 because registry-row grain, run/attempt linkage semantics, and deterministic 0600 build mode were corrected.",
       "schema_version": "r1",
       "sha256": "eaa5dbe61935bde242b87cbcd910ca7c368896635c41c65e986b47807420bacc",
       "snapshot_manifest_path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r1/snapshot_manifest.json",
       "snapshot_manifest_sha256": "0fc53f84605ced6a9319fb1cb4d0c517b6979a697a71694c245f7b1e1756de1f"
+    },
+    "claim_source_links_20261201_r2": {
+      "archive_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_claim_matrix_snapshots/20261201_r4/panel_source_links_r2.sqlite",
+      "bytes": 184320,
+      "foreign_key_violations": 0,
+      "query_package": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/queries.sql",
+      "quick_check": "ok",
+      "role": "Corrected isolated read-only sidecar: 13 panel-registry rows (may be ranges) plus 30 Fig.4/R05 summary slots; claim inventory links are NOT_LINKED to run/attempt; scientific acceptance not assessed",
+      "schema_version": "r2",
+      "sha256": "9d88d61477e20c3685d8dead8e54f549ef3fa1fc703956c2994f06bd6f626792",
+      "snapshot_manifest_path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/snapshot_manifest.json",
+      "snapshot_manifest_sha256": "28871d173a380b88dabe3968dc60a4d621af4940b9322d80b1ec85f875453f4c"
     }
   }
 }

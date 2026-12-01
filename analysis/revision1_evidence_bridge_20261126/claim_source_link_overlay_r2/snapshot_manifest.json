@@ -1,0 +1,79 @@
+{
+  "snapshot_id": "claim_source_links_20261201_r2",
+  "database_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_claim_matrix_snapshots/20261201_r4/panel_source_links_r2.sqlite",
+  "bytes": 184320,
+  "sha256": "9d88d61477e20c3685d8dead8e54f549ef3fa1fc703956c2994f06bd6f626792",
+  "sqlite_user_version": 2,
+  "quick_check": "ok",
+  "foreign_key_violations": 0,
+  "publication_objects": 43,
+  "panel_registry_objects": 13,
+  "fig4_group_summary_objects": 30,
+  "evidence_links": 145,
+  "fig4_missing_or_excluded": 1,
+  "source_pins": {
+    "claim_matrix_r2_sqlite": "bbc13c16855d54760944ba9b98287ef91e578558a4a9e63bfd580296c8e075d2",
+    "claim_matrix_tsv": "8373598837d3525a0702c2be85954ad2335dadd29cb2878b3aff6bc0389072e0",
+    "r4_lineage_overlay": "d033f47913eaf33d61a2ce7b0b0281b90b385d23190890a97f477e2f901896d7",
+    "r05_coverage_tsv": "753de574b2e73912500385f3edfbbdd088fae95623975a10c3d8ecab93db3cc3",
+    "r05_profile_tsv": "705643bbad0220de074853cf11b94eacbe739f6dc8ca5d5c16921374d2e6d398",
+    "r05_manifest": "d4221a019c3a047da022404e6c31a1f3c5896cf6d1d1cb5d1a48ff3f5f590071",
+    "fig4_pdf": "7b1016535481017801e07694d86e0d3943613c739d20f821dec83663fcf2cc93"
+  },
+  "limitations": [
+    "Panel registry links are panel-grain, not per-run or per-result-cell links.",
+    "Fig. 4 links are aggregate R4/R05 summary-grain; no run or attempt linkage is asserted.",
+    "The missing/excluded Fig. 4 profile row is not interpreted as zero attempts.",
+    "Scientific acceptance is not assessed by this overlay.",
+    "No DUAL-X claim crosswalk is added; exact checkpoint identity alone is insufficient.",
+    "The 13 panel registry rows may cover ranges of figure panels; they are not asserted to be atomic panels.",
+    "Claim-inventory row pointers are explicitly NOT_LINKED to any run or attempt."
+  ],
+  "build_artifacts": {
+    "schema.sql": {
+      "path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/schema.sql",
+      "sha256": "ab8b4e0f5da03b0040bb832e1a4673575cee1c8fbe62c4b738d68bae67061d82"
+    },
+    "queries.sql": {
+      "path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/queries.sql",
+      "sha256": "6226a1f708c72cfc05b58f5242c0bdcf3a600144d2fec4eb735c1e4ec0cc7a50"
+    },
+    "import_panel_source_links.py": {
+      "path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/import_panel_source_links.py",
+      "sha256": "2b20b51d17d6b186706fbdaba7b7388286baf0ce7bab2ea396cff45fa99ea88c"
+    },
+    "README.md": {
+      "path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/README.md",
+      "sha256": "fc22a09f0d2b1ddc910b24d834f1f999a791039329ab5769126e57994cf34dce"
+    },
+    "ROCKFISH_QUERY_VALIDATION.json": {
+      "path": "analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2/ROCKFISH_QUERY_VALIDATION.json",
+      "sha256": "175085d0549edca66ecd6b38cbd8a9e2643ea346dbfd290f7c8225e9ec4b8f92"
+    }
+  },
+  "rebuild_guarantees": {
+    "output_mode": "0600",
+    "overwrite": "refused",
+    "r05_line_key_validation": true,
+    "panel_object_grain": "registry row; may span multiple panels",
+    "claim_inventory_link_run_attempt_status": "NOT_LINKED"
+  },
+  "rockfish_query_validation": {
+    "verified_utc": "2026-12-01T05:08:18Z",
+    "query_results": {
+      "QCE10": 43,
+      "QCE11": 145,
+      "QCE12": 6,
+      "QCE13": 30,
+      "QCE14": 7
+    },
+    "QCE13_source_status_counts": {
+      "PRESENT": 29,
+      "MISSING_OR_EXCLUDED": 1
+    },
+    "quick_check": "ok",
+    "foreign_key_violations": 0,
+    "mode": "0600",
+    "sqlite_user_version": 2
+  }
+}
