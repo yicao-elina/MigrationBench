@@ -19,7 +19,7 @@
 
 ```text
 /scratch16/pclancy3/yi/
-├── MigrationBench/                         canonical Git repo, main @ 2541dbf
+├── MigrationBench/                         canonical Git repo; R30 on main @ 0f6386b
 │   ├── paper/revision1/                    frozen submitted source (Overleaf sync @ 334260c)
 │   ├── paper/revision1_candidates/         separate, older candidate source @ 51cb06f
 │   ├── analysis/.../yi_mix_repro_review_20261123/  65 scoped QE/mixing evidence files + hashes
