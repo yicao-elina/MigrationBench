@@ -18,7 +18,7 @@ No other users' directory trees were scanned. Start with the [R31 project and fo
   X-FORCE_data_archive/         Paper 1, DUAL-X, and X-FORCE payloads and SQL indexes
 ```
 
-As of 2026-12-01, the R30 project map is merged in MigrationBench `main` (`0f6386b01a8da7cb33c749682312e1d8a43f35aa`); X-FORCE `main` is `c617a6732ec1687a4c11042ffaa759a808613bfa`. GitHub exposes only `main` and no open PR in either canonical repo. The separate DUAL-X Safe-core source PR was closed as superseded after its evidence was imported and mapped into X-FORCE.
+As verified on 2026-12-01, the canonical Scratch16 checkouts are synchronized to GitHub `main`: MigrationBench `eb50cc99cb55fc191248218ab6df479ad881e2e0` and X-FORCE `47fa8fd825a426daf75c906059644803cce0275e`. Each canonical checkout is clean and has only its `main` branch. The R30 project map and R31 additions are included in MigrationBench `main`; the separate DUAL-X Safe-core source PR was closed as superseded after its evidence was imported and mapped into X-FORCE. R31 is the current directory-map entry point; R30 remains the dated recursive-inventory baseline, not a live inventory.
 
 Git holds code, schemas, compact manifests, queries, reports, and reviewable figures. Large runs, trajectories, model weights, hidden-state arrays, and immutable catalog snapshots stay in the personal Scratch16 archives and are linked by path and SHA-256 where verified.
 
