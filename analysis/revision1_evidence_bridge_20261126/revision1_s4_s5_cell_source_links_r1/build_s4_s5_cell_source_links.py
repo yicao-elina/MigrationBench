@@ -18,6 +18,10 @@ BASE_COMMIT = "0ed803c3c6e5e12e88befb2d881e12e6f81a25e5"
 R4_PATH = "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_lineage_overlays/20261125_r4/migrationbench_r1_lineage_overlay_20261125_r4.sqlite"
 SI_PATH = "paper/revision1/sn-article-SI.tex"
 CLAIM_PATH = "analysis/manuscript_claim_evidence_matrix_revision1_20261125/MIGRATIONBENCH_R1_CLAIM_EVIDENCE_MATRIX_20261125.tsv"
+OVERLEAF_CAPTURE_MANIFEST_PATH = "analysis/revision1_evidence_bridge_20261126/claim_matrix_r4_overleaf_live/CAPTURE_MANIFEST.json"
+OVERLEAF_CAPTURE_SQLITE_PATH = "analysis/revision1_evidence_bridge_20261126/claim_matrix_r4_overleaf_live/overleaf_revision1_comparison.sqlite"
+OVERLEAF_CAPTURE_COMMIT = "de5adab0f53f0161878d12eb87a7b58b9196a8d4"
+OVERLEAF_SI_BLOB_OID = "7804a5868c1d94aec973235b0fe63158befe0adb"
 
 TABLES = {
     "Table S4": {
@@ -70,7 +74,7 @@ PINS = {
         "sha256": "2e65eb40ca03c0b90332ae64998447f453e33acdfeabfe51be8dcc66b8226ab5",
         "role": "submitted Revision 1 SI source",
         "grain": "table labels, include paths, captions, and manuscript version",
-        "boundary": "the live Overleaf R1 SI was separately captured as blob-identical to the submitted SI; this package pins the submitted SHA",
+        "boundary": "the archived Overleaf capture at 2026-12-01T07:03:51.531562Z recorded the SI blob as identical; this package pins the submitted SI SHA",
     },
     "MB_TABLE_S4_TEX": {
         "path": TABLES["Table S4"]["table_path"],
@@ -85,6 +89,20 @@ PINS = {
         "role": "submitted Table S5 source table",
         "grain": "12 pathway rows by forward/reverse barrier columns; N_img is outside the R4 24-cell scope",
         "boundary": "table coordinates are keyed by pinned row/direction labels; numeric values are not join keys",
+    },
+    "MB_OVERLEAF_CAPTURE_MANIFEST": {
+        "path": OVERLEAF_CAPTURE_MANIFEST_PATH,
+        "sha256": "1b5f7b70dfd064612aa000af5a85156a76c201828e922a6d1b59f6dbb265c968",
+        "role": "archived Overleaf metadata capture manifest",
+        "grain": "capture timestamp, Overleaf commit and file comparison summary",
+        "boundary": "archived capture at 2026-12-01T07:03:51.531562Z; not a live/current Overleaf-tip check",
+    },
+    "MB_OVERLEAF_CAPTURE_SQLITE": {
+        "path": OVERLEAF_CAPTURE_SQLITE_PATH,
+        "sha256": "2b2aeb01e182b4dee6d8552f593a4bfec9a823eb4bda87c4afa56a58942c3b92",
+        "role": "archived Overleaf file comparison snapshot",
+        "grain": "submitted and archived Overleaf file path/blob identities",
+        "boundary": "used only to verify the SI blob identity at the archived capture; not current Overleaf state",
     },
 }
 
@@ -139,6 +157,40 @@ def validate_si(si: pathlib.Path, si_sha: str) -> None:
             raise SystemExit(f"SI does not contain expected label/include for {table}")
     if si_sha != PINS["MB_SUBMITTED_SI"]["sha256"]:
         raise SystemExit("submitted SI source pin mismatch")
+
+
+def validate_archived_overleaf_capture(manifest_path: pathlib.Path, comparison_path: pathlib.Path, si_sha: str) -> dict:
+    manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("captured_at_utc") != "2026-12-01T07:03:51.531562+00:00":
+        raise SystemExit("unexpected archived Overleaf capture timestamp")
+    versions={row["source_id"]:row for row in manifest.get("sources",[])}
+    overleaf=versions.get("overleaf_main",{})
+    if overleaf.get("commit_oid") != OVERLEAF_CAPTURE_COMMIT:
+        raise SystemExit("archived Overleaf commit pin mismatch")
+    if manifest.get("sha256",{}).get("overleaf_revision1_comparison.sqlite") != PINS["MB_OVERLEAF_CAPTURE_SQLITE"]["sha256"]:
+        raise SystemExit("archived Overleaf manifest/database hash mismatch")
+    uri="file:"+comparison_path.resolve().as_posix()+"?mode=ro"
+    con=sqlite3.connect(uri,uri=True)
+    try:
+        if con.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+            raise SystemExit("archived Overleaf comparison SQLite quick_check failed")
+        if con.execute("PRAGMA foreign_key_check").fetchall():
+            raise SystemExit("archived Overleaf comparison SQLite foreign_key_check failed")
+        rows=con.execute(
+            "SELECT comparison_status,submitted_blob_oid,overleaf_blob_oid,submitted_size_bytes,overleaf_size_bytes FROM file_comparison WHERE relative_path='sn-article-SI.tex'"
+        ).fetchall()
+        if len(rows)!=1 or rows[0][0]!="IDENTICAL" or rows[0][1]!=OVERLEAF_SI_BLOB_OID or rows[0][2]!=OVERLEAF_SI_BLOB_OID:
+            raise SystemExit("archived Overleaf SI blob does not match the pinned submitted SI blob")
+        if rows[0][3]!=33697 or rows[0][4]!=33697:
+            raise SystemExit("archived Overleaf SI byte-size check failed")
+    finally:
+        con.close()
+    return {"captured_at_utc":manifest["captured_at_utc"],"overleaf_commit":OVERLEAF_CAPTURE_COMMIT,
+            "si_relative_path":"sn-article-SI.tex","si_comparison_status":"IDENTICAL",
+            "si_git_blob_oid":OVERLEAF_SI_BLOB_OID,"si_sha256":si_sha,
+            "capture_manifest_sha256":PINS["MB_OVERLEAF_CAPTURE_MANIFEST"]["sha256"],
+            "comparison_sqlite_sha256":PINS["MB_OVERLEAF_CAPTURE_SQLITE"]["sha256"],
+            "current_tip_status":"NOT_CHECKED_ARCHIVED_CAPTURE_ONLY"}
 
 
 def validate_claim_anchors(rows: list[dict[str, str]], si_sha: str) -> dict[str, dict]:
@@ -293,6 +345,7 @@ def classify_cells(cells: list[dict], anchors: dict[str, dict], table_paths: dic
 
 
 def build(args: argparse.Namespace) -> dict:
+    repo_root=pathlib.Path(args.repo_root) if args.repo_root else ROOT
     claim_path = pathlib.Path(args.claim_tsv)
     r4_path = pathlib.Path(args.r4_db)
     si_path = pathlib.Path(args.si_source)
@@ -311,8 +364,13 @@ def build(args: argparse.Namespace) -> dict:
         "MB_SUBMITTED_SI": pin_file("MB_SUBMITTED_SI", si_path),
         "MB_TABLE_S4_TEX": pin_file("MB_TABLE_S4_TEX", table_paths["Table S4"]),
         "MB_TABLE_S5_TEX": pin_file("MB_TABLE_S5_TEX", table_paths["Table S5"]),
+        "MB_OVERLEAF_CAPTURE_MANIFEST": pin_file("MB_OVERLEAF_CAPTURE_MANIFEST", repo_root/OVERLEAF_CAPTURE_MANIFEST_PATH),
+        "MB_OVERLEAF_CAPTURE_SQLITE": pin_file("MB_OVERLEAF_CAPTURE_SQLITE", repo_root/OVERLEAF_CAPTURE_SQLITE_PATH),
     }
     validate_si(si_path, pins["MB_SUBMITTED_SI"]["sha256"])
+    overleaf_capture=validate_archived_overleaf_capture(repo_root/OVERLEAF_CAPTURE_MANIFEST_PATH,
+                                                       repo_root/OVERLEAF_CAPTURE_SQLITE_PATH,
+                                                       pins["MB_SUBMITTED_SI"]["sha256"])
     claim_rows = load_tsv(claim_path)
     if len(claim_rows) != 639:
         raise SystemExit(f"expected 639 claim inventory rows; found {len(claim_rows)}")
@@ -382,6 +440,7 @@ def build(args: argparse.Namespace) -> dict:
             "claim_cell_ids":"0; inventory has no S4/S5 TABLE_CELL rows",
             "scientific_acceptance":"NOT_ASSESSED",
             "attempt_linkage":"NOT_LINKED; zero R4 result_run_links for the 52 result IDs",
+            "archived_overleaf_capture":json.dumps(overleaf_capture,sort_keys=True),
             "status_policy":"copy R4 object and result evidence/scientific status fields verbatim",
             "join_policy":"exact table id, registry panel, version-pinned SI/table source hashes, explicit row and column labels, R4 object/result/source_row keys; values are not join keys",
         }
@@ -432,6 +491,7 @@ def build(args: argparse.Namespace) -> dict:
         "database":output.name,"database_bytes":output.stat().st_size,
         "database_mode":format(output.stat().st_mode&0o777,"04o"),"database_sha256":sha256(output),
         "sqlite_user_version":1,"quick_check":"ok","foreign_key_violations":0,"source_pins":pins,
+        "archived_overleaf_capture":overleaf_capture,
         "counts":counts,"cell_scientific_status_counts":{"S4_PROVISIONAL":28,"S5_PROVISIONAL":12,"S5_PROVENANCE_PARTIAL":12},
         "output_boundary":{"S4_cells_with_OUTPUT":0,"S5_cells_with_OUTPUT":12,"S5_distinct_OUTPUT_files":6,"S5_cells_without_OUTPUT":12},
         "link_semantics":{"relation":"CONTAINED_BY_TABLE_OBJECT","TABLE_OBJECT_anchors":2,"TABLE_CELL_claim_ids":0,

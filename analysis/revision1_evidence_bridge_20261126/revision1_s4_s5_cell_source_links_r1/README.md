@@ -6,7 +6,9 @@ The 639-row inventory has no S4/S5 `TABLE_CELL` rows. This sidecar therefore rec
 
 ## Source version and pins
 
-Built from MigrationBench main `0ed803c3c6e5e12e88befb2d881e12e6f81a25e5` (PR #100 merged). The submitted SI is `paper/revision1/sn-article-SI.tex` SHA-256 `2e65eb40ca03c0b90332ae64998447f453e33acdfeabfe51be8dcc66b8226ab5`. The live Overleaf Revision 1 capture recorded the SI as blob-identical to the submitted SI; it is a separate captured tree. This package pins the submitted SI version.
+Built from MigrationBench main `0ed803c3c6e5e12e88befb2d881e12e6f81a25e5` (PR #100 merged). The submitted SI is `paper/revision1/sn-article-SI.tex` SHA-256 `2e65eb40ca03c0b90332ae64998447f453e33acdfeabfe51be8dcc66b8226ab5`.
+
+The archived Overleaf metadata capture at `2026-12-01T07:03:51Z` recorded commit `de5adab0f53f0161878d12eb87a7b58b9196a8d4`; at that capture, `sn-article-SI.tex` had comparison status `IDENTICAL` and the same Git blob OID `7804a5868c1d94aec973235b0fe63158befe0adb` as the submitted SI. The capture manifest SHA-256 is `1b5f7b70dfd064612aa000af5a85156a76c201828e922a6d1b59f6dbb265c968`; its SQLite comparison snapshot SHA-256 is `2b2aeb01e182b4dee6d8552f593a4bfec9a823eb4bda87c4afa56a58942c3b92`. This is an archived capture, not a check of the current Overleaf tip.
 
 | Input | Path | SHA-256 |
 |---|---|---|
@@ -15,6 +17,8 @@ Built from MigrationBench main `0ed803c3c6e5e12e88befb2d881e12e6f81a25e5` (PR #1
 | Submitted SI | `paper/revision1/sn-article-SI.tex` | `2e65eb40ca03c0b90332ae64998447f453e33acdfeabfe51be8dcc66b8226ab5` |
 | Table S4 | `paper/revision1/tables/current_neb_errors.tex` | `2faaab944be402b919b2c05e5225acf1e603ea3add4bdcbd451523ff6f13dd84` |
 | Table S5 | `paper/revision1/tables/dft_neb_barriers.tex` | `0820631f15ed2aebf54224e996b4d743a97b8d20b0144bab7617802d10ad08fc` |
+| Archived Overleaf capture manifest | `analysis/revision1_evidence_bridge_20261126/claim_matrix_r4_overleaf_live/CAPTURE_MANIFEST.json` | `1b5f7b70dfd064612aa000af5a85156a76c201828e922a6d1b59f6dbb265c968` |
+| Archived Overleaf comparison SQLite | `analysis/revision1_evidence_bridge_20261126/claim_matrix_r4_overleaf_live/overleaf_revision1_comparison.sqlite` | `2b2aeb01e182b4dee6d8552f593a4bfec9a823eb4bda87c4afa56a58942c3b92` |
 
 The R4 database was read through SQLite read-only mode and SHA-256 verified before link generation. It contains 52 distinct table cell objects and 52 distinct `result_id`/`source_row_key` pairs. The submitted SI embeds S4 with `tab:current_neb_errors` and S5 with `tab:dft_neb_barriers_revised`. The claim inventory has one matching `TABLE_OBJECT` row for each exact `(sql_item_id, sql_panel, source_document, source_sha256)` tuple.
 
@@ -45,7 +49,7 @@ python3 analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_
   --output-db analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/revision1_s4_s5_cell_source_links_r1.sqlite
 ```
 
-The builder pins the claim TSV, R4 SQLite, SI source and both table TeX files; validates the SI label/include links, row/column vocabulary and exact R4 composite keys; checks source database integrity; creates the SQLite atomically with mode `0600`; and records the resulting database hash in `snapshot_manifest.json`.
+The builder pins the claim TSV, R4 SQLite, SI source, both table TeX files, and the archived Overleaf capture manifest/comparison snapshot; verifies the archived SI blob identity without claiming current Overleaf state; validates the SI label/include links, row/column vocabulary and exact R4 composite keys; checks source database integrity; creates the SQLite atomically with mode `0600`; and records the resulting database hash in `snapshot_manifest.json`.
 
 Run the read-only queries with SQLite `-readonly`:
 

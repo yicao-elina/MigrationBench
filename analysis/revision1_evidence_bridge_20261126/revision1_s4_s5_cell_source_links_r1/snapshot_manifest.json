@@ -1,12 +1,23 @@
 {
+  "archived_overleaf_capture": {
+    "capture_manifest_sha256": "1b5f7b70dfd064612aa000af5a85156a76c201828e922a6d1b59f6dbb265c968",
+    "captured_at_utc": "2026-12-01T07:03:51.531562+00:00",
+    "comparison_sqlite_sha256": "2b2aeb01e182b4dee6d8552f593a4bfec9a823eb4bda87c4afa56a58942c3b92",
+    "current_tip_status": "NOT_CHECKED_ARCHIVED_CAPTURE_ONLY",
+    "overleaf_commit": "de5adab0f53f0161878d12eb87a7b58b9196a8d4",
+    "si_comparison_status": "IDENTICAL",
+    "si_git_blob_oid": "7804a5868c1d94aec973235b0fe63158befe0adb",
+    "si_relative_path": "sn-article-SI.tex",
+    "si_sha256": "2e65eb40ca03c0b90332ae64998447f453e33acdfeabfe51be8dcc66b8226ab5"
+  },
   "build_artifacts": {
     "README.md": {
       "path": "analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/README.md",
-      "sha256": "0edb6c9cb08aa9374d4e0f909186e2a32d44e4665bcb2a4fb86b136dd21485cc"
+      "sha256": "a994a440d73b106c05f0276bbbeb0fe15b7d6e28486305690feec8e3f4440a9c"
     },
     "build_s4_s5_cell_source_links.py": {
       "path": "analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/build_s4_s5_cell_source_links.py",
-      "sha256": "1799ab19a426326d96a5d24e3b1a7f46deeb460fc3ac2ea15738675afb97d588"
+      "sha256": "30d9c0ce91b89a48d0c6d951f9bd5cf6c7e83a5d7c98eff635581832b4aebb15"
     },
     "queries.sql": {
       "path": "analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/queries.sql",
@@ -46,7 +57,7 @@
   "database": "revision1_s4_s5_cell_source_links_r1.sqlite",
   "database_bytes": 139264,
   "database_mode": "0600",
-  "database_sha256": "df4824b277dab22867d9882c6ae9bfa35774a24bafe9b06d5cb0df135968a18f",
+  "database_sha256": "631de0f4701d77d05d451ff203d8b8a4c9f1df56cb404771cafcd722c18c24a9",
   "foreign_key_violations": 0,
   "join_boundary": "No result value is used as a join key. R4 statuses are preserved verbatim.",
   "join_keys": [
@@ -75,6 +86,24 @@
   "quick_check": "ok",
   "snapshot_id": "revision1_s4_s5_cell_source_links_r1",
   "source_pins": {
+    "MB_OVERLEAF_CAPTURE_MANIFEST": {
+      "boundary": "archived capture at 2026-12-01T07:03:51.531562Z; not a live/current Overleaf-tip check",
+      "byte_size": 1586,
+      "grain": "capture timestamp, Overleaf commit and file comparison summary",
+      "path": "analysis/revision1_evidence_bridge_20261126/claim_matrix_r4_overleaf_live/CAPTURE_MANIFEST.json",
+      "role": "archived Overleaf metadata capture manifest",
+      "sha256": "1b5f7b70dfd064612aa000af5a85156a76c201828e922a6d1b59f6dbb265c968",
+      "source_id": "MB_OVERLEAF_CAPTURE_MANIFEST"
+    },
+    "MB_OVERLEAF_CAPTURE_SQLITE": {
+      "boundary": "used only to verify the SI blob identity at the archived capture; not current Overleaf state",
+      "byte_size": 1675264,
+      "grain": "submitted and archived Overleaf file path/blob identities",
+      "path": "analysis/revision1_evidence_bridge_20261126/claim_matrix_r4_overleaf_live/overleaf_revision1_comparison.sqlite",
+      "role": "archived Overleaf file comparison snapshot",
+      "sha256": "2b2aeb01e182b4dee6d8552f593a4bfec9a823eb4bda87c4afa56a58942c3b92",
+      "source_id": "MB_OVERLEAF_CAPTURE_SQLITE"
+    },
     "MB_R1_CLAIM_TSV": {
       "boundary": "only the unique parent TABLE_OBJECT row is linked; no synthetic TABLE_CELL claim IDs",
       "byte_size": 589522,
@@ -94,7 +123,7 @@
       "source_id": "MB_R4_LINEAGE_SQLITE"
     },
     "MB_SUBMITTED_SI": {
-      "boundary": "the live Overleaf R1 SI was separately captured as blob-identical to the submitted SI; this package pins the submitted SHA",
+      "boundary": "the archived Overleaf capture at 2026-12-01T07:03:51.531562Z recorded the SI blob as identical; this package pins the submitted SI SHA",
       "byte_size": 33697,
       "grain": "table labels, include paths, captions, and manuscript version",
       "path": "paper/revision1/sn-article-SI.tex",
