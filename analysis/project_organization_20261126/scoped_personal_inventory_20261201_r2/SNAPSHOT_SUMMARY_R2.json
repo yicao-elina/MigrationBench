@@ -1,0 +1,79 @@
+{
+  "snapshot_id": "personal-roots-r1-20261201-r2",
+  "started_utc": "2026-12-01T09:53:13Z",
+  "finished_utc": "2026-12-01T10:18:09Z",
+  "host": "login02",
+  "completion_state": "COMPLETE",
+  "scan_method": "sequential lstat metadata inventory; file contents not read; symlink targets not followed",
+  "database": {
+    "rockfish_path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_r2/scoped_personal_root_inventory_r1.sqlite",
+    "bytes": 518832128,
+    "mode": "0600",
+    "sha256": "496a801ddb9b9b95af8198bede57ac3427abba9cc77ce258062eacbedc42eb4d",
+    "quick_check": "ok",
+    "foreign_key_violations": 0
+  },
+  "roots": {
+    "data_yi": {
+      "path": "/data/pclancy3/yi",
+      "files": 673601,
+      "directories": 79150,
+      "symlinks": 22992,
+      "special_entries": 0,
+      "errors": 0,
+      "logical_bytes": 257588816651,
+      "allocated_path_sum_bytes": 270846348800,
+      "allocated_unique_inode_bytes": 257957907456
+    },
+    "scratch4_yi": {
+      "path": "/scratch4/pclancy3/yi",
+      "files": 2875,
+      "directories": 59,
+      "symlinks": 0,
+      "special_entries": 0,
+      "errors": 0,
+      "logical_bytes": 382958312,
+      "allocated_path_sum_bytes": 403117056,
+      "allocated_unique_inode_bytes": 403117056
+    },
+    "scratch16_yi": {
+      "path": "/scratch16/pclancy3/yi",
+      "files": 246336,
+      "directories": 41467,
+      "symlinks": 1273,
+      "special_entries": 0,
+      "errors": 0,
+      "logical_bytes": 1438564855420,
+      "allocated_path_sum_bytes": 1444814187008,
+      "allocated_unique_inode_bytes": 1438460732928
+    }
+  },
+  "largest_scratch16_first_level_roots": [
+    {"path": "cross_element_generalization_seeds_20261004", "logical_bytes": 594104723780, "files": 2023},
+    {"path": "cross_element_generalization_final_20261004", "logical_bytes": 297052346839, "files": 1013},
+    {"path": "dualx_al_20261129", "logical_bytes": 109739957720, "files": 17281},
+    {"path": "MigrationBench_data_archive", "logical_bytes": 87979248490, "files": 10019},
+    {"path": "intercalation_switch_audit_20261130", "logical_bytes": 79891919058, "files": 1768},
+    {"path": "FLARE", "logical_bytes": 42847227741, "files": 4399},
+    {"path": "revision1_migrationbench_runs", "logical_bytes": 24990085914, "files": 8597},
+    {"path": "X-FORCE_data_archive", "logical_bytes": 20466039251, "files": 10579},
+    {"path": "intercalation_r0r1_20261130", "logical_bytes": 14272981914, "files": 996}
+  ],
+  "canonical_project_root_rollups": {
+    "MigrationBench": {"logical_bytes": 3034531522, "files": 16249},
+    "MigrationBench_data_archive": {"logical_bytes": 87979248490, "files": 10019},
+    "X-FORCE": {"logical_bytes": 1113691535, "files": 4245},
+    "X-FORCE_data_archive": {"logical_bytes": 20466039251, "files": 10579},
+    "neb_data_infra": {"logical_bytes": 54717237, "files": 242},
+    "Gen-COMPAS": {"logical_bytes": 6942697945, "files": 36010},
+    "Smoke-Tests": {"logical_bytes": 1433730146, "files": 722}
+  },
+  "important_file_holds": {
+    "intercalation_switch_wfc1_dat": {
+      "count": 8,
+      "bytes_each": 4859111436,
+      "logical_bytes_total": 38872891488
+    }
+  },
+  "scope_note": "Only the three user-authorized personal roots were traversed. A separate Scratch16-only corroborating scan and interrupted scan artifacts are documented in the dated cleanup receipt."
+}

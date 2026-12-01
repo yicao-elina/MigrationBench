@@ -1,0 +1,57 @@
+{
+  "allocated_bytes_or_quota_change": "not measured",
+  "authoritative_snapshot": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_r2/scoped_personal_root_inventory_r1.sqlite",
+  "captured_utc": "2026-12-01T10:35:14Z",
+  "directories_removed_if_empty": [
+    "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_r1",
+    "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_r3",
+    "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_scratch16_r1"
+  ],
+  "logical_bytes_removed": 726268936,
+  "reason": "The complete three-root snapshot R2 supersedes the partial attempts; the separate Scratch16-only database is a redundant subset. SHA-256 and exact metadata recorded before unlink.",
+  "receipt_type": "generated_inventory_scan_artifact_cleanup",
+  "removed_count": 5,
+  "removed_files": [
+    {
+      "bytes": 199598080,
+      "mode_octal": "0600",
+      "mtime_ns": 1796118801706880793,
+      "open_file_check": "lsof returned no process",
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_r1/scoped_personal_root_inventory_r1.sqlite.interrupted01",
+      "sha256": "1bac58b91728bdd238afc5bf1ea68f1f7d51a45b414e1634db64f2b0b6156557"
+    },
+    {
+      "bytes": 10671264,
+      "mode_octal": "0600",
+      "mtime_ns": 1796118801703874707,
+      "open_file_check": "lsof returned no process",
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_r1/scoped_personal_root_inventory_r1.sqlite.interrupted01-journal",
+      "sha256": "c855cbeca0ec20bab690c0c263ab6bebbb66302a38bec3321964466a28fc74ef"
+    },
+    {
+      "bytes": 347521024,
+      "mode_octal": "0600",
+      "mtime_ns": 1796119838361840451,
+      "open_file_check": "lsof returned no process",
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_r3/scoped_personal_root_inventory_r1.sqlite.partial",
+      "sha256": "d787cc511610fc82935093601533898e53c5b02bbc19001b26028d7fb746b9b9"
+    },
+    {
+      "bytes": 5900136,
+      "mode_octal": "0600",
+      "mtime_ns": 1796119838210145574,
+      "open_file_check": "lsof returned no process",
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_r3/scoped_personal_root_inventory_r1.sqlite.partial-journal",
+      "sha256": "11be44bfdfa59c9116bd1f1f08d43da8ff71643c9a97949c7f5d257d803ed04e"
+    },
+    {
+      "bytes": 162578432,
+      "mode_octal": "0600",
+      "mtime_ns": 1796120289705907138,
+      "open_file_check": "lsof returned no process",
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/storage_audits/scoped_personal_root_inventories/20261201_scratch16_r1/scoped_personal_root_inventory_r1.sqlite",
+      "sha256": "39090da12488f4efbba04abcbf169e142b45fd64b81242e6c6cf2586df36e27d"
+    }
+  ],
+  "scope": "Only intermediate SQLite partials/journals from interrupted duplicate metadata scans and one redundant completed Scratch16-only scan. No scientific source file or model artifact was removed."
+}
