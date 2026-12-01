@@ -1,0 +1,125 @@
+{
+  "build_artifacts": {
+    "README.md": {
+      "path": "analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/README.md",
+      "sha256": "0edb6c9cb08aa9374d4e0f909186e2a32d44e4665bcb2a4fb86b136dd21485cc"
+    },
+    "build_s4_s5_cell_source_links.py": {
+      "path": "analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/build_s4_s5_cell_source_links.py",
+      "sha256": "1799ab19a426326d96a5d24e3b1a7f46deeb460fc3ac2ea15738675afb97d588"
+    },
+    "queries.sql": {
+      "path": "analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/queries.sql",
+      "sha256": "1a60520500969c30ca32426e10c196a14d63e84f3a310e97a500d953cdbbf819"
+    },
+    "schema.sql": {
+      "path": "analysis/revision1_evidence_bridge_20261126/revision1_s4_s5_cell_source_links_r1/schema.sql",
+      "sha256": "f99d03e850e898e1405d8529e4f933f8dcb3ce79994d12677d780ead77fbbf03"
+    }
+  },
+  "built_from_mb_main": "0ed803c3c6e5e12e88befb2d881e12e6f81a25e5",
+  "cell_scientific_status_counts": {
+    "S4_PROVISIONAL": 28,
+    "S5_PROVENANCE_PARTIAL": 12,
+    "S5_PROVISIONAL": 12
+  },
+  "counts": {
+    "claim_cell_ids": 0,
+    "claim_inventory_rows": 639,
+    "duplicate_exact_cell_keys": 0,
+    "non_not_assessed_science_rows": 0,
+    "non_unlinked_attempt_rows": 0,
+    "result_cells_with_run_link": 0,
+    "s4_cells": 28,
+    "s4_provisional_cells": 28,
+    "s5_cells": 24,
+    "s5_cells_without_output": 12,
+    "s5_output_artifacts": 6,
+    "s5_output_linked_cells": 12,
+    "s5_provenance_partial_cells": 12,
+    "s5_provisional_cells": 12,
+    "table_object_anchors": 2,
+    "total_cells": 52,
+    "unique_r4_object_keys": 52,
+    "unique_r4_source_row_keys": 52
+  },
+  "database": "revision1_s4_s5_cell_source_links_r1.sqlite",
+  "database_bytes": 139264,
+  "database_mode": "0600",
+  "database_sha256": "df4824b277dab22867d9882c6ae9bfa35774a24bafe9b06d5cb0df135968a18f",
+  "foreign_key_violations": 0,
+  "join_boundary": "No result value is used as a join key. R4 statuses are preserved verbatim.",
+  "join_keys": [
+    "table_id",
+    "registry_panel_id",
+    "pinned manuscript/table SHA-256",
+    "table_row_key",
+    "table_column_key",
+    "r4_object_key",
+    "r4_result_key",
+    "r4_source_row_key"
+  ],
+  "link_semantics": {
+    "TABLE_CELL_claim_ids": 0,
+    "TABLE_OBJECT_anchors": 2,
+    "attempt_linkage": "NOT_LINKED",
+    "relation": "CONTAINED_BY_TABLE_OBJECT",
+    "science_assessment": "NOT_ASSESSED"
+  },
+  "output_boundary": {
+    "S4_cells_with_OUTPUT": 0,
+    "S5_cells_with_OUTPUT": 12,
+    "S5_cells_without_OUTPUT": 12,
+    "S5_distinct_OUTPUT_files": 6
+  },
+  "quick_check": "ok",
+  "snapshot_id": "revision1_s4_s5_cell_source_links_r1",
+  "source_pins": {
+    "MB_R1_CLAIM_TSV": {
+      "boundary": "only the unique parent TABLE_OBJECT row is linked; no synthetic TABLE_CELL claim IDs",
+      "byte_size": 589522,
+      "grain": "mixed-grain manuscript claims; S4/S5 have one TABLE_OBJECT row each and no TABLE_CELL rows",
+      "path": "analysis/manuscript_claim_evidence_matrix_revision1_20261125/MIGRATIONBENCH_R1_CLAIM_EVIDENCE_MATRIX_20261125.tsv",
+      "role": "639-row manuscript claim inventory",
+      "sha256": "8373598837d3525a0702c2be85954ad2335dadd29cb2878b3aff6bc0389072e0",
+      "source_id": "MB_R1_CLAIM_TSV"
+    },
+    "MB_R4_LINEAGE_SQLITE": {
+      "boundary": "all R4 object/result status values are copied verbatim; no scientific or run/attempt status promotion",
+      "byte_size": 8921088,
+      "grain": "52 table cell objects with exact R4 result and source_row_key records",
+      "path": "/scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_lineage_overlays/20261125_r4/migrationbench_r1_lineage_overlay_20261125_r4.sqlite",
+      "role": "R4 source-native lineage snapshot",
+      "sha256": "d033f47913eaf33d61a2ce7b0b0281b90b385d23190890a97f477e2f901896d7",
+      "source_id": "MB_R4_LINEAGE_SQLITE"
+    },
+    "MB_SUBMITTED_SI": {
+      "boundary": "the live Overleaf R1 SI was separately captured as blob-identical to the submitted SI; this package pins the submitted SHA",
+      "byte_size": 33697,
+      "grain": "table labels, include paths, captions, and manuscript version",
+      "path": "paper/revision1/sn-article-SI.tex",
+      "role": "submitted Revision 1 SI source",
+      "sha256": "2e65eb40ca03c0b90332ae64998447f453e33acdfeabfe51be8dcc66b8226ab5",
+      "source_id": "MB_SUBMITTED_SI"
+    },
+    "MB_TABLE_S4_TEX": {
+      "boundary": "table coordinates are keyed by pinned row/column labels; numeric values are not join keys",
+      "byte_size": 584,
+      "grain": "7 model rows by 4 fixed-path discrepancy columns",
+      "path": "paper/revision1/tables/current_neb_errors.tex",
+      "role": "submitted Table S4 source table",
+      "sha256": "2faaab944be402b919b2c05e5225acf1e603ea3add4bdcbd451523ff6f13dd84",
+      "source_id": "MB_TABLE_S4_TEX"
+    },
+    "MB_TABLE_S5_TEX": {
+      "boundary": "table coordinates are keyed by pinned row/direction labels; numeric values are not join keys",
+      "byte_size": 673,
+      "grain": "12 pathway rows by forward/reverse barrier columns; N_img is outside the R4 24-cell scope",
+      "path": "paper/revision1/tables/dft_neb_barriers.tex",
+      "role": "submitted Table S5 source table",
+      "sha256": "0820631f15ed2aebf54224e996b4d743a97b8d20b0144bab7617802d10ad08fc",
+      "source_id": "MB_TABLE_S5_TEX"
+    }
+  },
+  "sqlite_user_version": 1
+}
