@@ -4,6 +4,10 @@
 **Scope:** `/data/pclancy3/yi`, `/scratch4/pclancy3/yi`, and `/scratch16/pclancy3/yi` only. No other users' directory trees were scanned.  
 **R31 method:** targeted post-R2 path checks and a read-only retirement-audit replay; not a recursive replacement for R2 and not a live or atomic inventory.
 
+## Canonical repository refresh
+
+MigrationBench PR [#55](https://github.com/yicao-elina/MigrationBench/pull/55) merged at `5dc899f4b5b5a5617fca55c2d81b463f71f5d694`; its `test-and-audit` check passed. X-FORCE PR [#15](https://github.com/yicao-elina/X-FORCE/pull/15) merged at `47fa8fd825a426daf75c906059644803cce0275e`; GitHub reported no checks for that documentation-only PR. Both existing Rockfish checkouts were clean before applying verified incremental Git bundles and are now clean on only `main`, synchronized to those same heads. The [R2 sync receipt](ROCKFISH_CANONICAL_GIT_SYNC_20261201_R2.md) records bundle hashes, fast-forward method, and removal of the temporary Git build.
+
 ## What changed in the visible map
 
 R2 captured 329 direct children under Scratch16. A later `os.listdir` comparison found exactly three additional direct children. The two loose files and the new dated audit directory are now mapped below; R2's database and family totals remain unchanged and must not be treated as containing them.
