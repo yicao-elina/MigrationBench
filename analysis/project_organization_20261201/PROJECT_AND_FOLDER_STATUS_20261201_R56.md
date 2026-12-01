@@ -3,6 +3,8 @@
 **报告时间：** 2026-12-01 UTC
 **撰写基线：** 初稿基于 MigrationBench `main` `df66235d065672e285334c5bf29b7d971f310547` (tree `9dc1165739a4c37aed754c9f4818f308d8fe3bd7`)。R56 本次更新已将报告覆盖到最新 GitHub 主线。PR #94 `codex/matpes-md-status-sql-r1` 于 2026-12-01 13:46:23Z 合并，`test-and-audit` 通过；其 MatPES 1 ns SQL sidecar 已纳入本报告当前状态描述。X-FORCE PR #33 也已合并。当前 GitHub 主线/tree 见 §3。Rockfish checkout 是否已同步到这些最新 commit，仍以各自最新 sync receipt 为准。
 
+**后续核对：** R2 inventory 在 09:53–10:18Z 扫描时，两个 cross-element 顶层名称仍是普通目录；10:34:02Z 的同文件系统迁移回执随后将其改为指向 archive 的兼容 symlink。当前只读路径核对确认 2/2 链接和目标目录计数与回执相符（该核对在 14:04:14Z 的 Git 同步后、14:07:44Z 前完成，单次命令时间未记录）。因此 §2 中的 891 GB 是迁移前快照，不能作为当前额外副本或可回收空间；§5 对这两个路径的待决项已解除。原始文件未逐个重哈希，依据是同文件系统 rename 回执及相符的 metadata counts。见 [move receipt](../project_organization_20261126/cross_element_generalization_archive_r1/ARCHIVE_MOVE_RECEIPT_R1.json)，SHA-256 `eff11acb204f71a1a9b4dc4458658d9e6efe2ef6331aeeea6e4cbbd7b14b4e1a`。
+
 **范围：** 只汇总用户授权的 `/data/pclancy3/yi`、`/scratch4/pclancy3/yi`、`/scratch16/pclancy3/yi`，以及这三根目录中与 MigrationBench、X-FORCE/DUAL-X 直接相关的项目索引。未扫描其他所有者目录，也没有读取、移动或删除原始科学数据。本报告是 R56 新增版本；R53/R55 保持原样。
 
 ## 1. 当前目录盘点快照
@@ -43,8 +45,8 @@ R2 清单给出的 Scratch16 一级目录体量排序如下：
 
 | 一级路径 | 逻辑字节 | 文件数 | 当前组织含义/下一步 |
 |---|---:|---:|---|
-| `cross_element_generalization_seeds_20261004` | 594,104,723,780 | 2,023 | 训练种子/检查点证据；与 archive 迁移叙述核对每个路径与兼容链接后再归一 |
-| `cross_element_generalization_final_20261004` | 297,052,346,839 | 1,013 | 最终训练产物；保留模型 lineage、checkpoint 策略和复用依据 |
+| `cross_element_generalization_seeds_20261004` | 594,104,723,780 | 2,023 | R2 捕获时是源目录；现为指向 archive 对应目录的兼容 symlink，元数据与迁移回执相符 |
+| `cross_element_generalization_final_20261004` | 297,052,346,839 | 1,013 | R2 捕获时是源目录；现为指向 archive 对应目录的兼容 symlink，元数据与迁移回执相符 |
 | `dualx_al_20261129` | 109,739,957,720 | 17,281 | 暂留原地；ws6 缺失，工作区级 scheduler/path-use 尚未闭环 |
 | `MigrationBench_data_archive` | 87,979,248,490 | 10,019 | MB 大型数据、模型、运行、快照与回执的规范归档候选根 |
 | `intercalation_switch_audit_20261130` | 79,891,919,058 | 1,768 | 新 QE/NEB 试验；WFC 使用/恢复状态待验证 |
@@ -53,7 +55,7 @@ R2 清单给出的 Scratch16 一级目录体量排序如下：
 | `X-FORCE_data_archive` | 20,466,039,251 | 10,579 | DUAL-X 数据与数据库规范归档候选根 |
 | `intercalation_r0r1_20261130` | 14,272,981,914 | 996 | 与 switch audit 分开保留，直到 campaign/输入/作业链核实 |
 
-**对账注记：** R53 记载部分已完成的 cross-element training tree 已移入 MigrationBench archive，并保留兼容 symlink；R2 一级目录统计仍显示上述两个 cross-element 名称有大量逻辑字节和普通文件。两者可能代表未迁移副本、部分迁移或不同子树，当前报告不据此推断重复或已释放空间。后续需以 R2 逐路径 inventory、archive 清单和 symlink 目标建立映射，再决定是否还需清理。
+**对账注记：** R2 是 09:53–10:18Z 的顺序扫描，迁移回执时间为 10:34:02Z，因此 R2 将迁移前的目录记为普通目录是预期结果。回执记录同文件系统目录 rename 并在旧路径创建相对兼容链接；之后只读检查确认两条链接均解析到所列 archive 目标，目标文件数/逻辑字节分别为 2,023 / 594,104,723,780 和 1,013 / 297,052,346,839，遍历错误为 0。两路径现状映射为 2/2；旧路径的 R2 字节不能再加计为额外副本。此项不需要清理决定，保留兼容链接即可。回执未包含逐文件内容 hash，故本核对不声称对每个 payload 做了新哈希。
 
 ## 3. 两个规范主仓库及证据工作流
 
@@ -102,7 +104,6 @@ MB 的 Revision 1 SQL 层目前是有版本和哈希的 source-native snapshots 
 | `dualx_al_20261129/`，约 109.74 GB | ws1–ws8 workspace snapshot 中 ws6 缺失；旧 cancellation 仅是历史状态 | **HOLD**；逐 workspace 对运行输入/输出、current queue、manifest 后才能迁移或删 |
 | 历史 provenance catalog snapshots，约 72.56 GB | 审计链依赖历史快照 | **保留**；需要完整备份、保留周期与回滚规则，不做粗粒度清理 |
 | 桌面旧 MigrationBench clone，约 17.17 GB / 12,739 个展开路径 | dirty 且与 canonical history 不具备可直接合并的共同基础 | **保留原地**；仅按路径/hash/claim 选择迁移，完成后再讨论空间回收 |
-| cross-element 顶层遗留目录 | R2 数字仍有大量文件，和部分“已移入 archive”的报告需要对账 | **HOLD**；先生成逐路径 move/copy/symlink 映射和 payload hash 对照 |
 | MigrationBench Git 历史格式诊断 | connectivity 检查通过，保留历史 dangling objects | 不重写历史、不 prune 旧对象；先核对 unreachable object 的内容和可达引用 |
 
 这些 hold 不要求用户立即决策。对 checkpoint keep-all 与历史快照保留政策按现有明确策略执行；其余项目可先完成只读使用/重复/路径映射，再集中呈报真正改变保留策略的选择。
