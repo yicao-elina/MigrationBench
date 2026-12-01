@@ -26,7 +26,7 @@ python3 analysis/revision1_evidence_bridge_20261126/claim_source_link_overlay_r2
   --output /scratch16/pclancy3/yi/MigrationBench_data_archive/revision1_claim_matrix_snapshots/20261201_r4/panel_source_links_r2.sqlite
 ```
 
-The importer verifies all seven immutable source pins, R2 SQLite integrity, the 13/30 source row counts, R05 coverage/profile source line keys, output integrity and foreign keys. It creates the output atomically with mode `0600` and refuses to overwrite its output. It emits only explicit source-row pointers; it never imports the results themselves.
+The importer verifies all seven immutable source pins, R2 SQLite integrity, the 13/30 source row counts, R05 coverage/profile source line keys, output integrity and foreign keys. It exclusively creates the output with mode `0600` and refuses to overwrite an existing path. A failed build may leave an incomplete file; rebuild to a new path after inspecting and removing only that known failed output. It emits only explicit source-row pointers; it never imports the results themselves.
 
 ## Queries
 
