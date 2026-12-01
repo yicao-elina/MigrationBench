@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "capture_utc": "2026-12-01T08:04:08Z",
+  "source_manifest": "SOURCE_CAPTURE_MANIFEST.json",
+  "source_manifest_sha256": "26d7dfd312660696af997784383a3f5afb0e0495fb1dce3d4c3ebb34da8e8740",
+  "schema_sha256": "539410ede0d48443202b447b944e4bb50231960b0cc7864234ee00c21201c903",
+  "builder_sha256": "b612e79c5a9f1fe46e6a4bf7ff0be40a6c6b6beee4a0211ea5e6c30526afdd48",
+  "query_file_sha256": "982b23fe574d8241b2f4ff176ce5e915fa266a56b8bedae76d4d9c4a8921899e",
+  "qe_hash_bridge_sha256": "c6cc8cd8d08c614ca501cc1f6892e70322c2b84dc9c1371f73d0529fac705e8a",
+  "reconstruction_hashes_sha256": "49cb03dc8aef7b3fe37ddf346c828d22c51c8da0f212943f0beb6b0bc6639654",
+  "snapshot_file": "neb_data_infra_reconciliation_r1.sqlite",
+  "snapshot_sha256": "1d88d412ea3e0be8a61c6e46039bf2dc54e1854a69a66ccabc72a8d42b7be736",
+  "snapshot_size_bytes": 1429504,
+  "quick_check": "ok",
+  "foreign_key_violations": 0,
+  "row_counts": {
+    "source_variant": 3,
+    "calculation_record": 135,
+    "record_comparison": 135,
+    "record_field_difference": 20,
+    "source_metadata_difference": 7,
+    "input_locator": 2410,
+    "r1_qe_artifact": 15,
+    "r1_qe_identity_bridge": 45,
+    "reconstruction_artifact": 5,
+    "reconciliation_note": 3
+  },
+  "source_variants": [
+    {
+      "variant_id": "COMMITTED_HEAD",
+      "sha256": "09e571828271a81ebcdedc013b434a194243b6f3f60e68c641bc347af2e30e7a",
+      "rows": 45
+    },
+    {
+      "variant_id": "WORKING_TRACKED",
+      "sha256": "0e11b08022e5c6a8af863bf0ac728996762110b81d54ecef8b57563282f62052",
+      "rows": 45
+    },
+    {
+      "variant_id": "UNTRACKED_UPDATED",
+      "sha256": "f11208b25bc536259d4709ff6d9ef0e8b7a360561cacc97fb2ceb4f1fe8e1237",
+      "rows": 45
+    }
+  ],
+  "identity_bridge": {
+    "rockfish_source_artifact_rows": 15,
+    "variant_bridge_rows": 45,
+    "scientific_validation": "NOT_ASSESSED"
+  },
+  "payload_boundary": "Metadata and per-calculation summaries only; no source JSON, QE output, geometry, image arrays, or iteration arrays copied into Git."
+}
