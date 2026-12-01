@@ -14,7 +14,7 @@
 - 旧 `/data` X-FORCE checkout 的 E1 精确重复副本于 `2026-12-01T15:08:44Z` 清理：44 个文件、678,929,792 logical B；哈希核验均与集中 archive 的对应 manifest 条目一致；删除前 44/44 lstat 与 hash 后快照一致；9 个相关 Slurm IDs 无当前队列记录且已终态；login02 `lsof -a`/`fuser` 未发现路径持有者。文件删除后 44/44 缺失，非目标 Git status 没有变化。
 - 文件系统分配估算 680,722,432 B；quota/free-space delta 未测。登录节点使用检查不是对所有计算节点、未受 Slurm 管理进程或未来 restart 的绝对证明。
 - Rockfish receipt 与 44 行 manifest 在 `/scratch16/pclancy3/yi/X-FORCE_data_archive/storage_audits/legacy_checkout_cleanup_20261201_E1/`；GitHub X-FORCE PR #38 又以 SQLite 表 `cleanup_batch`/`cleanup_file`、只读 Q01–Q05 登记。`quick_check=ok`、FK violations=0，44/44 exact-hash match 与 path-missing verified。清理只覆盖这些 44 个路径，未删整个 clone。
-- 旧 X-FORCE 的 E3 517 个文件虽同 hash，作业/restart 关系未闭环；两份约 9.84 GB staged WFC Git blobs 还不在 archive；继续 HOLD。旧 MigrationBench clone 的 ignored 大文件仍在逐路径与 archive 对账，暂不删整个 clone。
+- 旧 X-FORCE 的 E3 517 个文件虽同 hash，作业/restart 关系未闭环；两份约 9.84 GB staged WFC Git blobs 还不在 archive；继续 HOLD。旧 MigrationBench clone `/data/pclancy3/yi/flare-data/1-Cr-Sb2Te3/3.fine-tuning/AI4MAT25/mlff-benchmark-cr-sb2te3` 已分解：`.git` 约 22,903 KiB，worktree 约 1,708,760 KiB；313 个 tracked 文件约 90,242,198 B，78 个符合 `.gitignore` 的 payload 约 1,650,691,047 B，另有 13 个小型 untracked 项约 30,611 B。20 个 >10 MB 文件的 lstat/status 见 [large-file inventory](legacy_mb_clone_r2/OLD_MIGRATIONBENCH_CLONE_LARGE_FILES.tsv)。其中只有一个在 archive manifest 中命中 exact path+size 且 source/archive streaming SHA-256 相同：`results/MD/3-multi_T-fine-tuning/2L_octo_Cr2_v2_relax_maceMD_eval_5x5x1_T600K.xyz`，320,656,648 B，SHA-256 `e2f72e149940af7fd9016d2e1d58545cbe4734f935d91d9e4dc84c2e7645e454`。当前 MB `MODEL_REGISTRY.tsv` 仍以 `/data/...` 路径引用它；尽管相关作业已终态且 login02 当前无打开 FD，需先把重跑路径改为可恢复的 archive pointer，再决定删除源副本。其余 19 个大文件没有 exact path+size archive-manifest 命中，未重哈希，保留；不删除整个旧 clone。
 - intercalation 的 8 个 WFC（约 38.87 GB）处于单独的新试验范围；待用户定保留策略。既有 Revision 1 删除许可不外推到这些 WFC。
 
 ## 论文单元与模型矩阵的精确覆盖
@@ -33,7 +33,7 @@ R4 source-native lineage overlay 的 pinned database SHA-256 为 `d033f47913eaf3
 
 ## 继续工作的次序与真正的决策项
 
-1. 完成旧 MigrationBench clone ignored 大文件与 archive 的 exact path/hash 映射，只有逐项复制证据和 path-use 足够时才清理源副本。
+1. 将 MB `MODEL_REGISTRY.tsv` 中仍引用旧 `/data` 的同哈希 MD 输入改为可恢复的 archive pointer；完成路径重跑/读取策略记录后，再评估清理这一个 320.7 MB 源副本。旧 clone 其余 19 个大文件先保留。
 2. 将 76 个已有 result pointer 补到各自原始 attempt/输出，并按冲突/部分状态呈现；再为其余 151 个 numeric cells 查找精确 source row。未找到时保留 `MISSING`。
 3. 对 594 个无 R4 coverage row 的模型×任务设计单元，区分未执行、失败、未收录、协议不兼容和身份未知，不填零或默认完成。
 4. 运行中的 ws8 终态后再核查 input/output 与 workspace 清单；解释 ws6 缺失。之后才考虑移动 workspace 内容。
