@@ -23,7 +23,7 @@ From the repository root, build the immutable database and package checksums:
 python3 analysis/revision1_evidence_bridge_20261126/figure_panel_e2e_audit_r1/build_audit.py
 ```
 
-The builder verifies exact source hashes and expected inventory counts, refuses to overwrite an existing database or manifest, sets database mode `0600`, and checks SQLite integrity and foreign keys. Then query the committed snapshot read-only:
+The builder verifies exact source hashes and expected inventory counts, refuses to overwrite an existing database or manifest, creates the database with mode `0600`, and checks SQLite integrity and foreign keys. Git does not preserve that Unix mode in a checkout; the manifest records the build-time mode and the committed snapshot is queryable read-only:
 
 ```sh
 sqlite3 -readonly analysis/revision1_evidence_bridge_20261126/figure_panel_e2e_audit_r1/figure_panel_e2e_audit_r1.sqlite \

@@ -4,7 +4,6 @@
 import hashlib
 import json
 import sqlite3
-import stat
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -24,7 +23,7 @@ def main() -> None:
     assert db.is_file()
     assert db.stat().st_size == manifest["database"]["bytes"]
     assert sha(db) == manifest["database"]["sha256"]
-    assert stat.S_IMODE(db.stat().st_mode) == 0o600
+    assert manifest["database"]["mode"] == "0600"  # recorded at build time; Git does not preserve Unix mode
 
     with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as con:
         assert con.execute("PRAGMA quick_check").fetchone()[0] == "ok"

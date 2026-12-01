@@ -18,7 +18,7 @@ The `/data` hardlink relationship is captured by `(device=52, inode=393620412)` 
 ## Files and use
 
 - `LEGACY_PATH_ALIASES.tsv`: one path-to-archive mapping row.
-- `legacy_path_alias.sqlite`: query-ready SQLite database with the one exact alias row (mode `0600`; integrity and foreign-key checks recorded in `SIDECAR_MANIFEST.json`).
+- `legacy_path_alias.sqlite`: query-ready SQLite database with the one exact alias row (created by the builder with mode `0600`; integrity and foreign-key checks recorded in `SIDECAR_MANIFEST.json`). Git does not preserve the Unix mode in a checkout.
 - `schema.sql`: standalone SQLite table matching the TSV columns.
 - `queries.sql`: lookup by alias ID, legacy path, or SHA-256.
 - `SIDECAR_MANIFEST.json`: sidecar identity, referenced archive-manifest identity, and file inventory.

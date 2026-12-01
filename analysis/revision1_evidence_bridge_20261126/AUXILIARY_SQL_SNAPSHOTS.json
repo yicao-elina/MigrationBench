@@ -227,6 +227,46 @@
         }
       },
       "source_boundary": "Metadata/summary rows only; full JSON arrays, raw QE payloads, and untracked tutorial outputs remain in the source directory; exact byte identity does not establish convergence or paper acceptance."
+    },
+    "figure_panel_e2e_audit_r1": {
+      "archive_path": "/scratch16/pclancy3/yi/MigrationBench/analysis/revision1_evidence_bridge_20261126/figure_panel_e2e_audit_r1/figure_panel_e2e_audit_r1.sqlite",
+      "bytes": 188416,
+      "foreign_key_violations": 0,
+      "query_package": "analysis/revision1_evidence_bridge_20261126/figure_panel_e2e_audit_r1/queries.sql",
+      "quick_check": "ok",
+      "role": "Strict 30-panel E2E completeness audit; 0 complete, 29 partial, 1 missing. Preserves legacy status and source fields; no attempt links at panel-claim grain, no science acceptance. Fig. 5 identity conflicts remain unresolved.",
+      "row_counts": {
+        "figure_panel_claim": 30,
+        "strict_e2e_assessment": 30,
+        "partial": 29,
+        "missing": 1,
+        "complete": 0,
+        "related_audit_snapshot": 2
+      },
+      "schema_version": "1",
+      "sha256": "e1777e8c71c5b6a1809481fa2abfb5d93ec5cf140a691d937d690de6fae04fc7",
+      "snapshot_manifest_path": "analysis/revision1_evidence_bridge_20261126/figure_panel_e2e_audit_r1/snapshot_manifest.json",
+      "snapshot_manifest_sha256": "754e6b74f1e1ff5aec3ba3014baaec427be936da836bdb7720c206b0cd44a462",
+      "source_repo_commit": "30e99406086aaec85a35ae9867f692e889986dce"
+    },
+    "revision1_table_cell_source_inventory_r1": {
+      "archive_path": "/scratch16/pclancy3/yi/MigrationBench/analysis/revision1_evidence_bridge_20261126/revision1_table_cell_source_inventory_r1/revision1_table_cell_source_inventory_r1.sqlite",
+      "bytes": 536576,
+      "foreign_key_violations": 0,
+      "query_package": "analysis/revision1_evidence_bridge_20261126/revision1_table_cell_source_inventory_r1/queries.sql",
+      "quick_check": "ok",
+      "role": "202 non-S3 TABLE_CELL rows, all PARTIAL; 73 source/generator pins and explicit mapping-status gaps. 180 rows remain generator-input-set rule only; no exact per-cell source-row or run/attempt links claimed.",
+      "row_counts": {
+        "publication_cell": 202,
+        "source_pin": 73,
+        "table_generator": 12,
+        "cell_source_pin": 1314
+      },
+      "schema_version": "1",
+      "sha256": "a497f460d0e966749ea89e59c5144cc099feabedfb4130e89be86e5191d6e340",
+      "snapshot_manifest_path": "analysis/revision1_evidence_bridge_20261126/revision1_table_cell_source_inventory_r1/snapshot_manifest.json",
+      "snapshot_manifest_sha256": "21fd51b3de0ffba8034f6cbd810bde15ecc420e30597dd5ce8c27e6c7a89db03",
+      "source_repo_commit": "30e99406086aaec85a35ae9867f692e889986dce"
     }
   }
 }
