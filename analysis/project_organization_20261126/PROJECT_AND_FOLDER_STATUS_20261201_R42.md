@@ -35,6 +35,12 @@ The `/data` and `/scratch4` catalog is a metadata-only snapshot captured at 03:2
 
 `MigrationBench/` and `X-FORCE/` are the two canonical checkouts. Their adjacent `_data_archive/` trees are non-Git data roots. Dated campaign directories are working/output roots, not competing repositories; they should be connected to code, exact model, input, job/attempt, output, figure and claim by IDs, hashes and manifests. The 330 immediate children show that the *physical* campaign hierarchy is still fragmented even though the logical categories and two Git mainlines are explicit.
 
+### X-FORCE / DUAL-X archive detail
+
+The X-FORCE code repository has a coherent application layout under `xforce/` (`src`, `configs`, `daily`, `docs`, `dualx_safe_core`, `paper1_active_patch`, `reproducibility`, `results`, `tests`, and `web`). Its separate data archive is versioned by project purpose and date: base DUAL-X, Safe-core, Paper 1, legacy checkout/payloads, SQLite sources, and storage receipts. A read-only metadata walk reports approximate allocated sizes of 5.69 GB for the base archive, 0.55 GB Safe-core, 0.23 GB Paper 1, 4.86 GB `sqlite_sources`, 6.21 GB X-FORCE package, and 2.22 GB legacy payload. These are different archive categories that can include linked/copy payloads; do not sum them as unique storage without hardlink/overlap accounting.
+
+The DUAL-X results databases are preserved as versioned snapshots: v12 is 920,064,000 B; v13 and v14 are 960,086,016 B each. The v14 DB has `user_version=14`; the ws2 input manifest points to its exact SHA. The workspace index at `workspace_index_20261201/INDEX_R1.json` covers seven roots (`ws1`–`ws5`, `ws7`, `ws8`), omits ws6, and records 65 metadata/history paths without hashing model/geometry/trajectory payloads. This manifest-of-manifests is a useful locator, not an attempt-complete scientific matrix.
+
 ## Canonical Git state and cross-project bridge
 
 | Repository | GitHub `main` / Scratch16 checkout | Remote branches / open PRs | Evidence |
@@ -82,13 +88,15 @@ This is not yet a physically consolidated experiment archive. Remaining exact-pa
 
 The separate dirty desktop copy is a damaged historical working tree, not a valid branch to merge or push: it has no remotes, local `master` at `ffa168c7`, old local `main` at divergent `8fd83b65`, 0 commits ahead and 261 behind that old local ref, and two tracked paths missing from disk. It contains 20 modified tracked paths and 12,719 untracked paths (~17.17 GB logical). Of the untracked paths, 2,862 also exist at the same path on current canonical main but have not all been content-hash compared; 9,857 paths do not exist there and need campaign/provenance classification. Six of the 20 modified paths exactly match canonical content, 12 are present but differ, and two are missing. Do not merge this branch, run Git cleanup/repack, or delete the copy. Port coherent, reviewed campaign packages through fresh worktrees from canonical main; retain the old tree until each unique item has a verified destination/receipt.
 
+Two recent local topic worktrees are also mapped: PR #49 (`codex/legacy-worktree-delta-archive-map-20261130`) and PR #50 (`codex/fig1-r06-rerun-archive-map-20261130`) are merged; their commits are reachable from current main and their remote branches are gone. The clean Fig. 1 worktree had no ignored files, so its worktree and local branch were removed. The PR #49 checkout had a 483 MiB ignored `.venv`, ignored compiled manuscript PDFs, and build caches; its local topic branch was removed and the checkout detached at current main, but the ignored environment/output files remain. Remove that duplicate checkout only after deciding whether those generated files are still useful or safely reproducible.
+
 ## Decisions to collect together
 
 1. **Fig. 5 authority:** should the live Overleaf “Barrier” version supersede the submitted “Forward peak” rendering? Recommendation: keep both pinned until the panel source table, plot command, and NEB result definition are matched.
 2. Retain or remove the 2,997 unhashed intermediate cross-element checkpoints.
 3. Retain or remove the eight intercalation WFC restarts.
 4. Retire the three exact-duplicate grouped-A2 MD source paths after process checks.
-5. Reconcile the dirty desktop copy selectively (recommended), or keep it as an untouched historical source until a later audit.
+5. Reconcile the dirty desktop copy selectively (recommended), or keep it as an untouched historical source until a later audit; separately decide whether to remove the detached PR #49 checkout after reviewing its ignored environment and PDF outputs.
 6. Archive the separate `pclancy-lab/DUAL-X` repository, if it is still needed; X-FORCE is the sole canonical Scratch16 code root.
 
 Until those choices are resolved, the independent work can continue: refresh the X-FORCE MB source pin; repair the branch/worktree evidence map; complete campaign-level links for the full MigrationBench model matrix; and classify loose Scratch16 files into archive targets without moving unresolved science payloads.
