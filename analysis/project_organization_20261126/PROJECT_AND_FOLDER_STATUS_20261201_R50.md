@@ -68,7 +68,28 @@ This makes the two requested repositories the only canonical Git homes. The thre
 
 ## Evidence and SQL architecture
 
-Keep evidence sources versioned at their natural grain. The current layers are:
+Keep evidence sources versioned at their natural grain. The storage and query path should read as:
+
+```mermaid
+flowchart LR
+  Paper[Submitted manuscript and Overleaf source] --> Claims[Claim / figure / table-cell SQL bridge]
+  Claims --> Campaign[Campaign and run records]
+  Campaign --> Inputs[Input and dataset hashes]
+  Campaign --> Models[Model / checkpoint hashes]
+  Campaign --> Outputs[Result and failure artifacts]
+  Outputs --> Figures[Figure and table source data]
+  Models --> DUALX[DUAL-X reuse pointers]
+  Inputs --> Archive[Rockfish project data archives]
+  Models --> Archive
+  Outputs --> Archive
+  Claims --> SQL[Read-only query packs and SQLite sidecars]
+  Campaign --> SQL
+  SQL --> Figures
+```
+
+The Git repositories hold code, schemas, compact evidence tables, query packs and manifests. Rockfish archives hold large structures, trajectories, weights and run databases; SQL links both with stable identifiers, exact paths and hashes. The current evidence has partial coverage at several joins, so an unlinked artifact remains an unresolved source rather than silently becoming a claim input.
+
+The current layers are:
 
 1. **Manuscript/release layer:** `revision1_claim_evidence_sql_r1` holds 639 submitted-source claim rows and 120 Figure 5 task observations, with QCE01–QCE12 and exact correction/source links. R49 establishes that the included Figure 5 is the unchanged “Forward peak” PDF; the changed auxiliary PDF is not included by the manuscript TeX. The 639-row bridge is lineage coverage, not scientific acceptance.
 2. **Campaign/run layer:** Task3 R01 stores 171 result rows and 1,590 image profiles for one campaign subset. It is not the whole model-by-task matrix. Attempt UUIDs, some trajectory/path hashes and some failures remain unlinked.
