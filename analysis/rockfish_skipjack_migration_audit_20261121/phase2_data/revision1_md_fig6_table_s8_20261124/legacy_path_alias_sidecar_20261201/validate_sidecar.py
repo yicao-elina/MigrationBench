@@ -4,6 +4,7 @@
 import csv
 import hashlib
 import json
+import stat
 import sqlite3
 from pathlib import Path
 
@@ -53,6 +54,24 @@ def main():
     assert manifest["referenced_archive_manifest"]["sha256"] == EXPECTED_MANIFEST_SHA256
     assert manifest["referenced_archive_manifest"]["sha256_payload"] == EXPECTED_SHA256
 
+    database_info = manifest.get("database")
+    assert database_info, "query-ready SQLite snapshot is not registered"
+    database = HERE / database_info["path"]
+    assert database.is_file(), "query-ready SQLite snapshot is missing"
+    assert database.stat().st_size == database_info["bytes"]
+    assert hashlib.sha256(database.read_bytes()).hexdigest() == database_info["sha256"]
+    assert database_info["mode"] == "0600"
+    assert stat.S_IMODE(database.stat().st_mode) == 0o600
+    with sqlite3.connect(f"file:{database}?mode=ro", uri=True) as connection:
+        assert connection.execute("PRAGMA quick_check").fetchone()[0] == "ok"
+        assert connection.execute("PRAGMA foreign_key_check").fetchall() == []
+        assert connection.execute("SELECT count(*) FROM legacy_path_alias").fetchone()[0] == 1
+        stored = connection.execute(
+            "SELECT archive_uri, byte_size, sha256 FROM legacy_path_alias WHERE alias_id=?",
+            (EXPECTED_ALIAS,),
+        ).fetchone()
+        assert stored == (row["archive_uri"], int(row["byte_size"]), EXPECTED_SHA256)
+
     with sqlite3.connect(":memory:") as connection:
         connection.executescript((HERE / "schema.sql").read_text(encoding="utf-8"))
         columns = list(row)
@@ -75,7 +94,7 @@ def main():
         actual = hashlib.sha256((HERE / name).read_bytes()).hexdigest()
         assert actual == digest, "checksum mismatch: " + name
 
-    print("PASS: one alias row, preserved source, hardlink identity, archive identity, and package checksums")
+    print("PASS: TSV, query-ready SQLite, preserved source, hardlink identity, archive identity, and package checksums")
 
 
 if __name__ == "__main__":
