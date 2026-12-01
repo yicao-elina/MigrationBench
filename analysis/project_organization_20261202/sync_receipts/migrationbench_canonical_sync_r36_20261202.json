@@ -1,0 +1,47 @@
+{
+  "receipt_id": "canonical_mainline_sync_20261202_r36",
+  "captured_utc": "2026-12-01T18:02:33Z",
+  "repo": "MigrationBench",
+  "path": "/scratch16/pclancy3/yi/MigrationBench",
+  "branch": "main",
+  "previous_commit": "7e540ccbe7c96b7e5dff6f9c89fd69bf4cd52b84",
+  "current_commit": "706ec3eb391c78f547b238e5df3d29c51f002196",
+  "current_tree": "005fe697456c892c0723759f1c3e8cf8d1851687",
+  "sync_method": "locally fetched/verified GitHub main; transferred a self-contained Git pack and pack index, checked-incremental tracked-file archive, clean-tree Git index, and matching main/origin-main refs over SSH; Rockfish has no Git CLI/module, so no remote git fetch was run",
+  "merged_prs_in_sync": [
+    108,
+    109
+  ],
+  "transferred_pack": {
+    "file": "pack-a5dab5a9835d519a5c7c57bd4426f3fcf73571f8.pack",
+    "bytes": 139612,
+    "sha256": "695c15f1016b3ab50d1e798c5686eefa85ca4d7e715f583d665d4bb987104c02",
+    "pack_index_bytes": 2052,
+    "pack_index_sha256": "509ed43b98c146d6c0c50c94ac314446bd92c75ebc51a9e92473f0cd99e5de1f",
+    "local_verify_pack": "PASS",
+    "local_git_fsck_connectivity": "PASS",
+    "removed_after_remote_verification": false
+  },
+  "tracked_delta": {
+    "path_count": 21,
+    "archive_bytes": 778240,
+    "archive_sha256": "1ca1eebda03e1961716ed1c2fed131cf709005a37fd1bb5ed96e017b9a8f6c0a",
+    "per_file_sha256_manifest_sha256": "57386b449ada9c69261a6fd210222e21ac7ebbf778cbb2999501fd29dfbe93cb",
+    "remote_per_file_sha256": "PASS"
+  },
+  "git_index_sha256": "9d9f4914fa0ed75c789ae5a097ffc564db906f8226e658cba7f8fb026d3c57c0",
+  "refs": {
+    "HEAD": "refs/heads/main",
+    "refs/heads/main": "706ec3eb391c78f547b238e5df3d29c51f002196",
+    "refs/remotes/origin/main": "706ec3eb391c78f547b238e5df3d29c51f002196"
+  },
+  "remote_git_status_command_available": false,
+  "validation": {
+    "tracked_delta_file_hashes": "PASS",
+    "main_refs_equal": "PASS",
+    "matrix_sqlite_quick_check": "ok",
+    "matrix_sqlite_foreign_key_violations": 0
+  },
+  "working_tree_status": "Tracked file delta and Git index match the merged commit; a full git status command cannot be run on Rockfish because Git is unavailable.",
+  "note": "Only the canonical repository delta was applied. No campaign workspaces, archive payloads, model weights, or trajectories were moved. PRs #108 and #109 are merged on GitHub main. Small transfer pack/index/archive and clean index artifacts are retained in this dated sync-audit folder as reconstruction evidence; imported pack objects remain in the repository object store."
+}
