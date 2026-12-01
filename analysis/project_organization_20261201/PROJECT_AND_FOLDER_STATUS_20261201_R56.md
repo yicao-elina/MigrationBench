@@ -1,7 +1,7 @@
 # MigrationBench 项目与目录层级、清理状态 — R56
 
 **报告时间：** 2026-12-01 UTC
-**撰写基线：** 初稿基于 MigrationBench `main` `df66235d065672e285334c5bf29b7d971f310547` (tree `9dc1165739a4c37aed754c9f4818f308d8fe3bd7`)。R56 本次更新已将报告覆盖到最新 GitHub 主线。PR #94 `codex/matpes-md-status-sql-r1` 于 2026-12-01 13:46:23Z 合并，`test-and-audit` 通过；其 MatPES 1 ns SQL sidecar 已纳入本报告当前状态描述。X-FORCE PR #33 也已合并。当前 GitHub 主线/tree 见 §3。Rockfish checkout 是否已同步到这些最新 commit，仍以各自最新 sync receipt 为准。
+**撰写基线：** 初稿基于 MigrationBench `main` `df66235d065672e285334c5bf29b7d971f310547` (tree `9dc1165739a4c37aed754c9f4818f308d8fe3bd7`)。PR #94 `codex/matpes-md-status-sql-r1` 于 2026-12-01 13:46:23Z 合并，`test-and-audit` 通过；其 MatPES 1 ns SQL sidecar 已纳入本报告当前状态描述。X-FORCE PR #33 也已合并。PR #95 于 13:51:22Z 合并，加入本报告。以下 GitHub refs 是 PR #96 基线 `d70b3bc` 时查询的主线状态；Rockfish checkout 是否已同步到这些 commit，以 §3 所链接的最新 sync receipt 为准。
 
 **后续核对：** R2 inventory 在 09:53–10:18Z 扫描时，两个 cross-element 顶层名称仍是普通目录；10:34:02Z 的同文件系统迁移回执随后将其改为指向 archive 的兼容 symlink。当前只读路径核对确认 2/2 链接和目标目录计数与回执相符（该核对在 14:04:14Z 的 Git 同步后、14:07:44Z 前完成，单次命令时间未记录）。因此 §2 中的 891 GB 是迁移前快照，不能作为当前额外副本或可回收空间；§5 对这两个路径的待决项已解除。原始文件未逐个重哈希，依据是同文件系统 rename 回执及相符的 metadata counts。见 [move receipt](../project_organization_20261126/cross_element_generalization_archive_r1/ARCHIVE_MOVE_RECEIPT_R1.json)，SHA-256 `eff11acb204f71a1a9b4dc4458658d9e6efe2ef6331aeeea6e4cbbd7b14b4e1a`。
 
@@ -71,7 +71,7 @@ Scratch16
 
 | 仓库 | 当前 GitHub `main` | Git tree | 本次实时核验 |
 |---|---|---|---|
-| MigrationBench | `cc1afc1c44bcb193121702d93b6bc013a9348921` | `12fbbf3624c187aed7dee5bfc351f5569a6ed332` | GitHub API `repos/yicao-elina/MigrationBench/commits/main`，PR #94 已并入 |
+| MigrationBench | `d70b3bc44297091519aaeb07dd1be04a36748fb2` | `5e2910f9e63961d8dd6b89ac565e0f784ebbc082` | GitHub API `repos/yicao-elina/MigrationBench/commits/main`，PR #94 与 #95 已并入 |
 | X-FORCE / DUAL-X | `9ba1e14f156fc244165676d5717cfb3d39c385b7` | `cfa091628a8985b4c97a81eca5eef5fe88975829` | GitHub API `repos/yicao-elina/X-FORCE/commits/main`，PR #33 已并入 |
 
 以上是 GitHub live refs/tree；Scratch16 checkout 的当前状态须另用同步回执核实。R2 对目录层级做盘点，不构成 Git checkout clean/branch/ref 的证明。
@@ -127,4 +127,4 @@ MB 的 Revision 1 SQL 层目前是有版本和哈希的 source-native snapshots 
 - Rockfish metadata inventory 继续限定在上述三个 owner 根；重新盘点时记录开始/结束时间、遍历错误、扫描器与输出 SHA，勿把顺序扫描写成原子快照。
 - 大文件清理账本要区分路径/owner、大小、inode/hash、科学项目/体系、创建与作业结束/最后包装时间、当前作业/重启依赖、删除收据、逻辑字节、分配字节和 quota delta。
 - 任何归档移动先验证源/目标 hash 和 manifest，再记录兼容指针、Git PR 与 Rockfish receipt；先完成映射和恢复证据，再讨论源副本清理。
-- 本报告反映 2026-12-01 R2 inventory；初稿撰写于 `df66235` 基线，本次 R56 更新覆盖 GitHub 主线 `cc1afc1c` / tree `12fbbf36` 和 X-FORCE `9ba1e14f` / tree `cfa09162`。之后的主线提交应继续更新本报告或加 addendum。
+- 本报告反映 2026-12-01 R2 inventory；初稿撰写于 `df66235` 基线，PR #96 基线核验的 GitHub 主线为 MigrationBench `d70b3bc` / tree `5e2910f9`、X-FORCE `9ba1e14f` / tree `cfa09162`。之后的主线提交应继续更新本报告或加 addendum。
