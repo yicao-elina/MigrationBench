@@ -15,6 +15,10 @@
 - DUAL-X Safe-core is part of X-FORCE main. The two raw inputs, three checkpoint identities, 74 hidden-state arrays, and five raw evidence files have SHA-verified Rockfish pointers and a clean SQL snapshot. The standalone DUAL-X Safe-core checkout was retired after a 2,056-path disposition audit and history-bundle preservation.
 - **Scientific coverage remains incomplete:** the DUAL-X v14 design has 414 planned cells (23×18) and 80 run rows; these are DUAL-X records, not MigrationBench results. MigrationBench R4 has 44 model identities, 16 task definitions, 110 sparse coverage rows, 229 mixed-grain result summaries, and 16 lineage-run rows. The submitted Revision 1 paper separately reports 15×8=120 finite records. These source grains must remain distinct.
 
+## Canonical Git checkout synchronization
+
+The two Scratch16 canonical checkouts were clean but stale at the R30 baseline. Their current synchronization and unreachable-object disposition are documented in the [Rockfish canonical Git sync receipt](ROCKFISH_CANONICAL_GIT_SYNC_20261201.md). Both were fast-forwarded to the recorded GitHub `main` heads using verified incremental Git bundles; native status is clean and each has only its `main` branch ref.
+
 ## Canonical Scratch16 layout
 
 ```text
